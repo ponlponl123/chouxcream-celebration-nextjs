@@ -13,6 +13,7 @@ FROM base AS builder
 COPY --from=installer /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN bun run build
 
 # Production runtime image: install only production deps here to keep final
