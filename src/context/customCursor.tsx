@@ -1,5 +1,6 @@
-import { SmoothCursor, SmoothCursorProps } from "@/components/ui/smooth-cursor";
 import React from "react";
+
+import { SmoothCursor, SmoothCursorProps } from "@/components/ui/smooth-cursor";
 
 const CustomCursorContext = React.createContext<{
   active: boolean;
@@ -40,6 +41,7 @@ export const CustomCursorProvider: React.FC<{ children: React.ReactNode }> = ({
     React.useState<SmoothCursorProps["springConfig"]>(undefined);
   const [force_rotation, setForceRotation] =
     React.useState<SmoothCursorProps["force_rotation"]>(undefined);
+
   return (
     <CustomCursorContext.Provider
       value={{
@@ -55,8 +57,8 @@ export const CustomCursorProvider: React.FC<{ children: React.ReactNode }> = ({
     >
       <SmoothCursor
         cursor={cursorActive ? (customCursor ?? undefined) : <></>}
-        springConfig={springConfig}
         force_rotation={force_rotation}
+        springConfig={springConfig}
       />
       {children}
     </CustomCursorContext.Provider>

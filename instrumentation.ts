@@ -4,8 +4,8 @@
 export async function register() {
   // Fix for Node.js v25+ experimental localStorage that's incomplete
   // Override the broken localStorage object with undefined
-  if (typeof globalThis.localStorage !== 'undefined') {
-    Object.defineProperty(globalThis, 'localStorage', {
+  if (typeof globalThis.localStorage !== "undefined") {
+    Object.defineProperty(globalThis, "localStorage", {
       get() {
         return undefined;
       },

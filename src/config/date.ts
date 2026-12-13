@@ -28,9 +28,9 @@ export function getCelebrationDateString(year: number): string {
 }
 
 export const debugDate: typeof celebrationDate = {
-  day: 17,
-  month: 3,
-  hour: 15,
-  minute: 58,
-  second: 0,
+  day: 14,
+  month: 12,
+  hour: 3,
+  minute: 56,
+  second: 30,
 };

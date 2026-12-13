@@ -8,11 +8,12 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-
-import { Dock, DockIcon } from "@/components/ui/dock";
 import { usePathname } from "next/navigation";
 import { twMerge } from "tailwind-merge";
+
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+
+import { Dock, DockIcon } from "@/components/ui/dock";
 
 export const RecapSelector = () => {
   const pathname = usePathname();
@@ -23,17 +24,18 @@ export const RecapSelector = () => {
       ? String(new Date().getFullYear())
       : null;
   const totalRecapCount = new Date().getFullYear() - 2025 + 1;
+
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       {Array.from({ length: totalRecapCount }, (_, index) => (
         <Link
           key={index}
-          href={index === totalRecapCount - 1 ? "/" : `/recap/${2025 + index}`}
           className={twMerge(
             "bg-amber-400/10 text-amber-400 px-1 py-0.5 rounded-sm text-sm",
             RecapYear === String(2025 + index) &&
               "bg-amber-400 text-white pointer-events-none",
           )}
+          href={index === totalRecapCount - 1 ? "/" : `/recap/${2025 + index}`}
         >
           <span>{2025 + index}</span>
         </Link>
@@ -44,6 +46,7 @@ export const RecapSelector = () => {
 
 function Footer() {
   const [visible, setVisible] = React.useState(false);
+
   React.useEffect(() => {
     window.addEventListener("scroll", () => {
       if (window.scrollY > 100) {
@@ -52,6 +55,7 @@ function Footer() {
         setVisible(false);
       }
     });
+
     return () => {
       window.removeEventListener("scroll", () => {});
     };
@@ -79,21 +83,21 @@ function Footer() {
           <Link
             isExternal
             className="flex items-center gap-1 text-current text-lg"
-            href="https://www.youtube.com/@ChouxCreamii"
+            href="https://ponl.link/chouxcream-youtube"
             title="ChouxCreamii YouTube channel"
           >
             <img
-              src="/favicon.ico"
               alt="ChouxCreamii Logo"
-              width="24"
               height="24"
+              src="/favicon.ico"
+              width="24"
             />
             <span>ChouxCreamii</span>
           </Link>
           <Link
             isExternal
             className="flex items-center gap-1 text-current/60 text-xs opacity-40"
-            href="https://ponlponl123.com"
+            href="https://ponl.link"
             title="ponlponl123.com homepage"
           >
             <span className="text-default-400">Made with 💛 by</span>
@@ -104,43 +108,43 @@ function Footer() {
           <RecapSelector />
         </div>
         <div className="lg:flex-1 min-w-0 flex items-center md:justify-end gap-6">
-          <Dock direction="middle" className="m-0 border-0 p-0">
+          <Dock className="m-0 border-0 p-0" direction="middle">
             {[
               {
-                href: "https://discord.gg/W4WwqRXSVN",
+                href: "https://ponl.link/chouxcream-disgd",
                 title: "ChouxCreamii Discord server",
-                icon: <DiscordLogoIcon weight="fill" size={24} />,
+                icon: <DiscordLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://x.com/ChouxCreamii",
+                href: "https://ponl.link/chouxcream-twitter",
                 title: "ChouxCreamii Twitter",
-                icon: <XLogoIcon weight="regular" size={24} />,
+                icon: <XLogoIcon size={24} weight="regular" />,
               },
               {
-                href: "https://www.tiktok.com/@chouxcreamii",
+                href: "https://ponl.link/chouxcream-tiktok",
                 title: "ChouxCreamii TikTok",
-                icon: <TiktokLogoIcon weight="fill" size={24} />,
+                icon: <TiktokLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://www.facebook.com/ChouxCreamii",
+                href: "https://ponl.link/chouxcream-facebook",
                 title: "ChouxCreamii Facebook",
-                icon: <FacebookLogoIcon weight="fill" size={24} />,
+                icon: <FacebookLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://www.youtube.com/@ChouxCreamii",
+                href: "https://ponl.link/chouxcream-youtube",
                 title: "ChouxCreamii YouTube channel",
-                icon: <YoutubeLogoIcon weight="fill" size={24} />,
+                icon: <YoutubeLogoIcon size={24} weight="fill" />,
               },
             ].map((item, index) => (
               <DockIcon key={index}>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Link
-                      href={item.href}
                       isExternal
-                      className="flex items-center gap-1 text-current text-lg"
-                      title="ChouxCreamii Discord server"
                       aria-label={item.title}
+                      className="flex items-center gap-1 text-current text-lg"
+                      href={item.href}
+                      title="ChouxCreamii Discord server"
                     >
                       {item.icon}
                     </Link>

@@ -1,11 +1,11 @@
 "use server";
 import React from "react";
-import Link from "next/link";
 import { Metadata, ResolvingMetadata } from "next";
-import { HouseIcon } from "@phosphor-icons/react/dist/ssr";
-import { dateBuilder } from "@/lib/utils";
-import DefaultPage from "./[year]/page";
 import { headers } from "next/headers";
+
+import DefaultPage from "./[year]/page";
+
+import { dateBuilder } from "@/lib/utils";
 import { celebrationDate } from "@/config/date";
 
 export async function generateMetadata(

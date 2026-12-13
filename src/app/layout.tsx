@@ -1,12 +1,14 @@
 import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
+import { JetBrains_Mono } from "next/font/google";
+import clsx from "clsx";
+
+import { Providers } from "./providers";
+
 import { siteConfig } from "@/config/site";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
-import { JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/footer";
-import { Providers } from "./providers";
 import { cn } from "@/lib/utils";
-import clsx from "clsx";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -39,20 +41,21 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
+      className={cn("font-mono dark left-0 top-0 w-dvw", jetbrainsMono.variable)}
       lang="en"
-      className={cn("font-mono dark", jetbrainsMono.variable)}
     >
       <head>
         <link
-          rel="preload"
           as="video"
           href="https://static.ponlponl123.com/h.264/chouxproject/Comp%203.mp4"
+          rel="preload"
           type="video/mp4"
         />
       </head>
       <body
+        suppressHydrationWarning
         className={clsx(
-          "min-h-screen text-foreground bg-background font-sans antialiased apply-custom-cursor",
+          "min-h-screen text-foreground bg-background font-sans antialiased apply-custom-cursor left-0 top-0 w-dvw overflow-x-hidden",
           fontSans.variable,
           fontThai.variable,
           fontJapanese.variable,

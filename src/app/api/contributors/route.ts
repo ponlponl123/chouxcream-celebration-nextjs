@@ -15,6 +15,7 @@ const getGitHubHeaders = () => {
   // Use a GitHub token when available to increase rate limits.
   const token =
     process.env.GITHUB_TOKEN ?? process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+
   if (token) {
     headers.Authorization = `token ${token}`;
   }
@@ -32,6 +33,7 @@ export async function GET() {
 
   if (!response.ok) {
     const errorText = await response.text();
+
     return NextResponse.json(
       {
         message: "Failed to fetch contributors from GitHub",

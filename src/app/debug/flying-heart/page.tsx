@@ -1,9 +1,10 @@
 "use client";
-import { randomInRange } from "@/lib/utils";
 import confetti from "canvas-confetti";
 import React, { useEffect } from "react";
 
-function page() {
+import { randomInRange } from "@/lib/utils";
+
+function Page() {
   useEffect(() => {
     const heart = confetti.shapeFromPath({
       path: "M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z",
@@ -16,6 +17,7 @@ function page() {
     (function frame() {
       const timeLeft = animationEnd - Date.now();
       const ticks = Math.max(64, 256 * (timeLeft / duration));
+
       skew = Math.max(0.8, skew - 0.001);
 
       confetti({
@@ -38,7 +40,8 @@ function page() {
       }
     })();
   }, []);
+
   return <div>page</div>;
 }
 
-export default page;
+export default Page;

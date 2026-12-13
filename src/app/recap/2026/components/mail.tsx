@@ -1,12 +1,13 @@
 "use client";
 import React, { useEffect } from "react";
-import { useCustomCursor } from "@/context/customCursor";
 import { HeartIcon } from "@phosphor-icons/react/dist/ssr";
 import { twMerge } from "tailwind-merge";
 import SplitText from "gsap/SplitText";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import gsap from "gsap";
+
+import { useCustomCursor } from "@/context/customCursor";
 
 gsap.registerPlugin(SplitText);
 
@@ -47,6 +48,7 @@ function Mail({
         intervalId = window.setInterval(() => {
           if (Date.now() > end) {
             if (intervalId) window.clearInterval(intervalId);
+
             return;
           }
 
@@ -155,7 +157,7 @@ function Mail({
       <div
         className="relative w-[calc(100%-6rem)] max-w-2xl mx-auto"
         onMouseEnter={() => {
-          onMailHovered && onMailHovered(true),
+          (onMailHovered && onMailHovered(true),
             setIsMailHovered(true),
             setForceRotation(0),
             setCustomCursor(
@@ -171,17 +173,17 @@ function Mail({
                 }}
               >
                 <svg
-                  width="40"
+                  className="text-amber-500"
+                  fill="none"
                   height="40"
                   viewBox="0 0 40 40"
-                  fill="none"
+                  width="40"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="text-amber-500"
                 >
                   <motion.path
+                    animate={{ scale: [1, 1.2, 1] }}
                     d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
                     fill="currentColor"
-                    animate={{ scale: [1, 1.2, 1] }}
                     transition={{
                       duration: 0.8,
                       repeat: Infinity,
@@ -190,13 +192,13 @@ function Mail({
                   />
                 </svg>
               </motion.div>,
-            );
+            ));
         }}
         onMouseLeave={() => {
-          onMailHovered && onMailHovered(false),
+          (onMailHovered && onMailHovered(false),
             setIsMailHovered(false),
             setForceRotation(undefined),
-            setCustomCursor(undefined);
+            setCustomCursor(undefined));
         }}
       >
         <motion.div
@@ -218,7 +220,7 @@ function Mail({
               />
             </div>
             <span className="mx-auto block text-center text-white text-sm text-shadow-lg opacity-80 mt-4 pointer-events-none">
-              Click to open the card and see the message inside!
+              คลิกเพื่อเปิดการ์ดและดูข้อความด้านใน!
             </span>
           </div>
         </motion.div>
@@ -235,41 +237,40 @@ function Mail({
           />
           <div className="w-full h-full bg-white/90 text-black text-center px-4 py-6 sm:px-12 rounded-sm">
             <motion.h3
+              key={"thank-you-title-" + isMailOpened}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               className="text-2xl font-semibold mb-4"
               initial={{ opacity: 0, y: -12, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 1 }}
-              key={"thank-you-title-" + isMailOpened}
             >
               Thank You!
             </motion.h3>
             <div className="flex items-center justify-start gap-1 mb-2">
               <span className="text-base dear-thank-you-message">ถึง</span>
               <motion.a
-                href="https://www.youtube.com/@ChouxCreamii"
-                target="_blank"
-                rel="noreferrer"
-                className="text-amber-600 font-semibold hover:underline"
-                initial={{ opacity: 0 }}
-                animate={isMailDearWritten ? { opacity: 1 } : {}}
-                transition={{ duration: 0.64, delay: 0.42 }}
                 key={"dear-thank-you-link-" + isMailDearWritten}
+                animate={isMailDearWritten ? { opacity: 1 } : {}}
+                className="text-amber-600 font-semibold hover:underline"
+                href="https://www.youtube.com/@ChouxCreamii"
+                initial={{ opacity: 0 }}
+                rel="noreferrer"
+                target="_blank"
+                transition={{ duration: 0.64, delay: 0.42 }}
               >
                 ChouxCreamii
               </motion.a>
             </div>
             <div
+              key={"thank-you-message-" + isMailContentWritten}
               className={twMerge(
                 "text-base mb-2 thank-you-message text-start",
                 !isMailDearWritten && "opacity-0",
               )}
-              key={"thank-you-message-" + isMailContentWritten}
             >
-              <div className="inline mx-3"/>สุขสันต์วันครบรอบ 3 ปีนะ!
-              ขอบคุณสำหรับทุกรอยยิ้ม เสียงหัวเราะ
+              <div className="inline mx-3" />
+              สุขสันต์วันครบรอบ 3 ปีนะ! ขอบคุณสำหรับทุกรอยยิ้ม เสียงหัวเราะ
               <br />
-              และความอบอุ่นที่คอยมอบให้
-              กันมาตลอดทั้งปี 2026 ไม่ว่าจะไลฟ์ร้องเพลง
+              และความอบอุ่นที่คอยมอบให้ กันมาตลอดทั้งปี 2026 ไม่ว่าจะไลฟ์ร้องเพลง
               <br />
               เล่นเกมผี หรือทำอาหารดึกๆ ถึงจะไม่ได้โผล่ไปทักทายเลย
               <br />
@@ -280,24 +281,24 @@ function Mail({
             </div>
             <br />
             <span
+              key={"closing-thank-you-message-" + isMailClosingWritten}
               className={twMerge(
                 "text-base mb-2 closing-thank-you-message",
                 !isMailContentWritten && "opacity-0",
               )}
-              key={"closing-thank-you-message-" + isMailClosingWritten}
             >
               เป็นกำลังใจและติดตามเสมอ
             </span>
             <br />
             <motion.a
-              href="https://ponlponl123.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-amber-600 font-semibold hover:underline"
-              initial={{ opacity: 0, y: -12 }}
-              animate={isMailClosingWritten ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.64, delay: 1 }}
               key={"closing-thank-you-link-" + isMailClosingWritten}
+              animate={isMailClosingWritten ? { opacity: 1, y: 0 } : {}}
+              className="text-amber-600 font-semibold hover:underline"
+              href="https://ponlponl123.com"
+              initial={{ opacity: 0, y: -12 }}
+              rel="noreferrer"
+              target="_blank"
+              transition={{ duration: 0.64, delay: 1 }}
             >
               ポーン
             </motion.a>
@@ -305,11 +306,11 @@ function Mail({
         </motion.div>
       </div>
       <motion.span
+        key={"after-mail-hbd-" + isMailClosingWritten}
+        animate={isMailClosingWritten ? { opacity: 1, y: 0 } : {}}
         className="mt-4"
         initial={{ opacity: 0, y: -12 }}
-        animate={isMailClosingWritten ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.64, delay: 2.64 }}
-        key={"after-mail-hbd-" + isMailClosingWritten}
       >
         สุขสันต์วันเกิดนะ
       </motion.span>

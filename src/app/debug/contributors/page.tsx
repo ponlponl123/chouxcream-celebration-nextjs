@@ -1,16 +1,17 @@
 "use client";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import {
   CircleNotchIcon,
   HandHeartIcon,
   XIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import React from "react";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 function Page() {
   const [contributors, setContributors] = React.useState<
@@ -22,9 +23,11 @@ function Page() {
     const load = async () => {
       try {
         const api = await fetch("/api/contributors");
+
         if (!api.ok) throw new Error(`HTTP ${api.status}`);
 
         const json = await api.json();
+
         setContributors(Array.isArray(json) && json.length > 0 ? json : null);
       } catch (err) {
         console.error("Error while fetching contributors", err);
@@ -39,7 +42,7 @@ function Page() {
   return (
     <>
       <div className="w-full flex flex-col gap-3 items-center justify-center mt-3">
-        <HandHeartIcon className="text-amber-300" weight="fill" size={48} />
+        <HandHeartIcon className="text-amber-300" size={48} weight="fill" />
         <h1 className="text-2xl md:text-3xl font-bold -mt-2 text-center text-amber-400">
           ขอขอบคุณ
         </h1>
@@ -50,7 +53,7 @@ function Page() {
       <div className="flex flex-wrap justify-center items-start gap-3 my-6">
         {error || contributors === null ? (
           <div className="text-foreground/60 flex flex-col justify-center items-center">
-            <XIcon weight="bold" size={26} />
+            <XIcon size={26} weight="bold" />
             <span>ไม่สามารถโหลดรายการผู้พัฒนาได้</span>
             {error && (
               <>
@@ -62,7 +65,7 @@ function Page() {
           </div>
         ) : contributors === undefined ? (
           <div className="text-foreground/60 flex flex-col justify-center items-center">
-            <CircleNotchIcon weight="bold" size={26} className="animate-spin" />
+            <CircleNotchIcon className="animate-spin" size={26} weight="bold" />
             <span>กำลังโหลด</span>
           </div>
         ) : (

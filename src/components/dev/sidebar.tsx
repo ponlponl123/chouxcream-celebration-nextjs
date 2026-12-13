@@ -25,10 +25,10 @@ export function SidebarActiveButton({
 }) {
   const pathname = usePathname();
   const isActive = pathname === href;
+
   return (
-    <Link href={href} className="contents">
+    <Link className="contents" href={href}>
       <button
-        data-active={isActive}
         className={twMerge(
           "text-foreground/80 rounded-lg px-3 py-2 text-sm flex items-center justify-start w-full gap-2 apply-default-transition",
           "hover:bg-foreground/10",
@@ -36,6 +36,7 @@ export function SidebarActiveButton({
           isActive && "bg-amber-400 hover:bg-amber-400 text-white",
           className,
         )}
+        data-active={isActive}
       >
         {children}
       </button>
@@ -58,7 +59,7 @@ function Sidebar() {
         )}
         onClick={() => setVisible(!visible)}
       >
-        <ListIcon weight="bold" size={16} />
+        <ListIcon size={16} weight="bold" />
       </button>
       <div
         className={twMerge(
@@ -73,17 +74,17 @@ function Sidebar() {
           <div className="flex-1 min-w-0 h-0.5 bg-foreground/10" />
         </div>
         <SidebarActiveButton
-          href={"/debug/workspace" + refQuery}
           className="w-full"
+          href={"/debug/workspace" + refQuery}
         >
-          <HouseIcon weight="fill" size={16} />
+          <HouseIcon size={16} weight="fill" />
           หน้าแรก
         </SidebarActiveButton>
         <SidebarActiveButton
-          href={"/debug/contributors" + refQuery}
           className="w-full"
+          href={"/debug/contributors" + refQuery}
         >
-          <HandHeartIcon weight="fill" size={16} />
+          <HandHeartIcon size={16} weight="fill" />
           ผู้มีส่วนร่วม
         </SidebarActiveButton>
         <div className="flex flex-row w-full items-center justify-center gap-1">
@@ -105,30 +106,30 @@ function Sidebar() {
             </div>
           )}
           <SidebarActiveButton
-            href={"/debug/flying-heart" + refQuery}
             className="w-full"
+            href={"/debug/flying-heart" + refQuery}
           >
-            <HeartIcon weight="fill" size={16} />
+            <HeartIcon size={16} weight="fill" />
             Flying Heart
           </SidebarActiveButton>
           <SidebarActiveButton
-            href={"/debug/2026-intro" + refQuery}
             className="w-full"
+            href={"/debug/2026-intro" + refQuery}
           >
-            <AirplaneLandingIcon weight="fill" size={16} />
+            <AirplaneLandingIcon size={16} weight="fill" />
             2026 Intro
           </SidebarActiveButton>
           <SidebarActiveButton
-            href={"/debug/2026-mail" + refQuery}
             className="w-full"
+            href={"/debug/2026-mail" + refQuery}
           >
-            <EnvelopeSimpleOpenIcon weight="fill" size={16} />
+            <EnvelopeSimpleOpenIcon size={16} weight="fill" />
             2026 Mail
           </SidebarActiveButton>
         </div>
         <div className="mt-auto" />
-        <SidebarActiveButton href={"/"} className="w-full">
-          <CaretLeftIcon weight="bold" size={16} />
+        <SidebarActiveButton className="w-full" href={"/"}>
+          <CaretLeftIcon size={16} weight="bold" />
           กลับหน้าแรก
         </SidebarActiveButton>
         <button
@@ -139,7 +140,7 @@ function Sidebar() {
           )}
           onClick={() => window.location.reload()}
         >
-          <ArrowClockwiseIcon weight="bold" size={16} />
+          <ArrowClockwiseIcon size={16} weight="bold" />
           รีเฟรช
         </button>
       </div>

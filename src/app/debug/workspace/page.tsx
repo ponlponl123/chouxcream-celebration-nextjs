@@ -1,5 +1,15 @@
 "use client";
 import React from "react";
+import {
+  CheckCircleIcon,
+  CircleNotchIcon,
+  CraneTowerIcon,
+  WrenchIcon,
+  XCircleIcon,
+  XIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { twMerge } from "tailwind-merge";
+
 import { celebrationDate } from "@/config/date";
 import { dateBuilder, formatRemaining } from "@/lib/utils";
 import {
@@ -20,15 +30,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  CheckCircleIcon,
-  CircleNotchIcon,
-  CraneTowerIcon,
-  WrenchIcon,
-  XCircleIcon,
-  XIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import { twMerge } from "tailwind-merge";
 import {
   Tooltip,
   TooltipContent,
@@ -59,8 +60,11 @@ function Page() {
 
   React.useEffect(() => {
     if (targetYear < 2026) {
-      setDevTasks([]);
-      setDevTaskCount(0);
+      queueMicrotask(() => {
+        setDevTasks([]);
+        setDevTaskCount(0);
+      });
+
       return;
     }
     fetch(
@@ -123,8 +127,8 @@ function Page() {
         <div className="flex items-center gap-2">
           <span className="text-foreground/40 text-sm">ข้อมูลปี</span>
           <Select
-            value={targetYear.toString()}
             defaultValue={targetYear.toString()}
+            value={targetYear.toString()}
             onValueChange={(value) => {
               Number(value) && setTargetYear(Number(value));
             }}
@@ -138,8 +142,9 @@ function Page() {
                   length: new Date().getFullYear() - 2025 + 1,
                 }).map((_, index) => {
                   const year = 2025 + index;
+
                   return (
-                    <SelectItem value={year.toString()} key={index}>
+                    <SelectItem key={index} value={year.toString()}>
                       {year}
                     </SelectItem>
                   );
@@ -169,7 +174,7 @@ function Page() {
             <TableRow>
               <TableCell className="text-center" colSpan={5}>
                 <div className="flex items-center justify-center gap-2 text-foreground/40 font-medium w-full">
-                  <XCircleIcon weight="fill" size={16} />
+                  <XCircleIcon size={16} weight="fill" />
                   ไม่สามารถโหลดงานก่อนวันที่{" "}
                   {new Date("2026-03-17T21:03:00+07:00").toLocaleDateString(
                     "th-TH",
@@ -188,9 +193,9 @@ function Page() {
                 <TableCell className="text-center" colSpan={5} rowSpan={2}>
                   <div className="text-foreground/60 flex flex-col justify-center items-center gap-1">
                     <CircleNotchIcon
-                      weight="bold"
-                      size={20}
                       className="animate-spin"
+                      size={20}
+                      weight="bold"
                     />
                     <span>กำลังโหลด</span>
                   </div>
@@ -199,7 +204,7 @@ function Page() {
             </>
           ) : (
             devTasks.map((task: DevTask, index) => (
-              <TableRow className="h-12" key={"task-" + index}>
+              <TableRow key={"task-" + index} className="h-12">
                 <TableCell align="center" className="font-medium">
                   {index + 1}
                 </TableCell>
@@ -251,22 +256,22 @@ function Page() {
                   >
                     {task.state === 3 ? (
                       <>
-                        <CheckCircleIcon weight="bold" size={16} />
+                        <CheckCircleIcon size={16} weight="bold" />
                         ดำเนินการแล้ว
                       </>
                     ) : task.state === 2 ? (
                       <>
-                        <XIcon weight="bold" size={16} />
+                        <XIcon size={16} weight="bold" />
                         ยกเลิกแล้ว
                       </>
                     ) : task.state === 1 ? (
                       <>
-                        <WrenchIcon weight="bold" size={16} />
+                        <WrenchIcon size={16} weight="bold" />
                         กำลังดำเนินการ
                       </>
                     ) : (
                       <>
-                        <CraneTowerIcon weight="bold" size={16} />
+                        <CraneTowerIcon size={16} weight="bold" />
                         อยู่ในแผน
                       </>
                     )}

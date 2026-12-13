@@ -1,22 +1,25 @@
 "use client";
 import React from "react";
 import Countdown from "react-countdown";
-import CountdownRenderer from "@/app/countdown";
 import { AnimatePresence, motion } from "framer-motion";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { gsap } from "gsap";
 
 import RecapPage from "./recap/2026/page";
+
+import CountdownRenderer from "@/app/countdown";
 import { dateBuilder } from "@/lib/utils";
 import {
   debugDate,
   getBangkokYear,
   getCelebrationDateString,
 } from "@/config/date";
+import GhostFibers from "@/components/GhostFibers";
 
 function Page() {
   const initialTarget = React.useMemo(() => {
     const year = getBangkokYear();
+
     return process.env.NODE_ENV === "development" &&
       process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
       ? dateBuilder(year, debugDate).getTime()
@@ -26,19 +29,21 @@ function Page() {
   const [targetTime, setTargetTime] = React.useState<number>(initialTarget);
   const [clockOffset, setClockOffset] = React.useState<number>(0);
   const [timeleft, setTimeleft] = React.useState<number>(
-    initialTarget - Date.now(),
+    () => initialTarget - Date.now(),
   );
   const [isCompleted, setIsCompleted] = React.useState<boolean>(timeleft <= 0);
   const [showRecap, setShowRecap] = React.useState<boolean>(timeleft <= 0);
 
   React.useEffect(() => {
     let active = true;
+
     fetch("/api/countdown", { cache: "no-store" })
       .then((res) => res.json())
       .then((data: { targetTime: number; serverNow: number }) => {
         if (!active || !data?.targetTime || !data?.serverNow) return;
         const offset = data.serverNow - Date.now();
         const remaining = data.targetTime - (Date.now() + offset);
+
         setClockOffset(offset);
         setTargetTime(data.targetTime);
         setTimeleft(remaining);
@@ -46,6 +51,7 @@ function Page() {
         setShowRecap(remaining <= 0);
       })
       .catch(() => {});
+
     return () => {
       active = false;
     };
@@ -56,6 +62,7 @@ function Page() {
       setIsCompleted(true);
       setTimeleft(0);
       let tl = gsap.timeline();
+
       tl.to(".countdown-text:not(.countdown-by)", {
         opacity: 0,
         delay: 2,
@@ -80,56 +87,95 @@ function Page() {
     return (
       <main className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
         <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 h-full">
+          <div className="absolute inset-0">
+            <GhostFibers
+                glowColor="#ffeab3"
+                layers={3}
+                twist={1.2}
+                threads={72}
+                fiberStyle="dots"
+                depthOfField={0.85}
+                hoverEffect="focus"
+                intro
+                mouseInteraction
+                lineColor="#eab308"
+                secondaryColor="#ffecb4"
+                gradient="depth"
+                waves={1}
+                volume={0.7}
+                spread={1}
+                scale={1}
+                rotation={18}
+                perspective={0.65}
+                density={1}
+                thickness={1}
+                tips={0}
+                foldGlow={1}
+                speed={0.15}
+                flow={0.1}
+                rollSpeed={0.15}
+                focusDepth={0}
+                particles={0.5}
+                sparkle={0.5}
+                glow={0.8}
+                brightness={1}
+                vignette={0.3}
+                grain={0.06}
+                mouseStrength={1}
+                pulseOnClick
+                lightMode={false}
+            />
+          </div>
           <div className="flex flex-col max-w-xl text-center items-center justify-center gap-1">
             <AnimatePresence
               key="countdown-timer-container"
-              mode="popLayout"
               initial={true}
+              mode="popLayout"
             >
               {timeleft > 60 * 1000 && (
                 <motion.div
+                  key="hero-countdown-container"
+                  className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
                   exit={{
                     opacity: 0,
                   }}
-                  key="hero-countdown-container"
                   layoutId="hero-countdown-container"
-                  className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
                 >
                   <div className="-mt-24" />
                   <motion.h1
                     key="countdown-title"
-                    layoutId="countdown-title"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
                     className="text-9xl max-lg:text-8xl max-md:text-7xl max-sm:text-6xl countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
                     data-apply-default-transitions="false"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-title"
+                    transition={{ duration: 1 }}
                   >
                     シュークリーム
                   </motion.h1>
                   <motion.h2
                     key="countdown-description"
-                    layoutId="countdown-description"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                     className="text-4xl max-lg:text-3xl max-md:text-2xl max-sm:text-xl countdown-description countdown-text mt-20"
                     data-apply-default-transitions="false"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-description"
+                    transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                   >
-                    Join us on Dec 16, {new Date().getFullYear()} for a special
+                    Join us on Dec 22, {new Date().getFullYear()} for a special
                     celebration!
                   </motion.h2>
                   <motion.a
                     key="countdown-link"
-                    layoutId="countdown-link"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
                     className="mt-3 countdown-text"
                     data-apply-default-transitions="false"
-                    href="https://www.youtube.com/@ChouxCreamii"
-                    target="_blank"
+                    href="https://ponl.link/chouxcream-youtube"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-link"
                     rel="noopener noreferrer"
+                    target="_blank"
+                    transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
                   >
                     <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                       Subscribe
@@ -140,18 +186,19 @@ function Page() {
               {!isCompleted && (
                 <motion.div
                   key="completionist"
-                  layoutId="countdown-completionist"
-                  initial={{ opacity: 1, scale: 1 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 1 }}
                   data-apply-default-transitions="false"
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 1, scale: 1 }}
+                  layoutId="countdown-completionist"
+                  transition={{ duration: 1 }}
                 >
                   <Countdown
                     key={targetTime}
                     date={targetTime}
                     now={() => Date.now() + clockOffset}
                     renderer={CountdownRenderer}
+                    onComplete={onCountdownComplete}
                     onTick={(d) => {
                       setTimeleft(d.total);
                       if (d.total === 60 * 1000) {
@@ -162,7 +209,6 @@ function Page() {
                         });
                       }
                     }}
-                    onComplete={onCountdownComplete}
                   />
                   <h3 className="mt-6">
                     {timeleft < 60 * 1000 ? "ไกล้จะถึงเวลาแล้ว!" : ""}
@@ -171,48 +217,48 @@ function Page() {
               )}
               {timeleft > 60 * 1000 && (
                 <motion.div
+                  key="group-countdown"
+                  className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
                   exit={{
                     opacity: 0,
                   }}
-                  key="group-countdown"
                   layoutId="group-countdown"
-                  className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
                 >
-                  <DiscordLogoIcon weight="fill" size={100} />
+                  <DiscordLogoIcon size={100} weight="fill" />
                   <motion.h1
                     key="countdown-group-title"
-                    layoutId="countdown-group-title"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
-                    className="text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-5xl countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
+                    className="text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-3xl countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
                     data-apply-default-transitions="false"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-group-title"
+                    transition={{ duration: 1 }}
                   >
                     Join a community group
                   </motion.h1>
                   <motion.h2
                     key="countdown-group-description"
-                    layoutId="countdown-group-description"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                     className="text-3xl max-lg:text-2xl max-md:text-xl max-sm:text-lg countdown-description countdown-text mt-8"
                     data-apply-default-transitions="false"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-group-description"
+                    transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                   >
                     Connect with other fans and get the latest updates on our
                     Discord server!
                   </motion.h2>
                   <motion.a
                     key="countdown-group-link"
-                    layoutId="countdown-group-link"
-                    initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
                     className="mt-3"
                     data-apply-default-transitions="false"
-                    href="https://discord.gg/W4WwqRXSVN"
-                    target="_blank"
+                    href="https://ponl.link/chouxcream-disgd"
+                    initial={{ opacity: 0, y: -12 }}
+                    layoutId="countdown-group-link"
                     rel="noopener noreferrer"
+                    target="_blank"
+                    transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
                   >
                     <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                       Browse the Discord Server
@@ -222,11 +268,11 @@ function Page() {
               )}
               <motion.h3
                 key="countdown-by"
-                layoutId="countdown-by"
-                initial={{ opacity: 0 }}
-                transition={{ duration: 1, delay: 0.5 }}
                 className="text-4xl max-lg:text-3xl max-md:text-2xl max-sm:text-xl text-center countdown-by countdown-text opacity-0 absolute"
                 data-apply-default-transitions="false"
+                initial={{ opacity: 0 }}
+                layoutId="countdown-by"
+                transition={{ duration: 1, delay: 0.5 }}
               >
                 Ponlponl123 Presents
               </motion.h3>

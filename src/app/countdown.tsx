@@ -8,13 +8,13 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
   return (
     <motion.div
       key="countdown-timer"
-      layoutId="countdown-timer"
-      initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ duration: 0.64, delay: 0.2 }}
       className="flex flex-col items-center justify-center pb-[32vh]"
       data-apply-default-transitions="false"
+      exit={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: -12 }}
+      layoutId="countdown-timer"
+      transition={{ duration: 0.64, delay: 0.2 }}
     >
       <span className="text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-5xl mb-12">
         🥯
@@ -28,20 +28,20 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
             {days > 0 && (
               <motion.div
                 key="countdown-days"
-                layoutId="countdown-days"
-                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.32 }}
                 className="flex flex-col"
                 data-apply-default-transitions="false"
+                exit={{ opacity: 0, y: -6 }}
+                initial={{ opacity: 0, y: 6 }}
+                layoutId="countdown-days"
+                transition={{ duration: 0.32 }}
               >
                 <span className="countdown font-mono text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-4xl">
                   <span
-                    data-apply-default-fonts="false"
+                    suppressHydrationWarning
                     aria-label={counter}
                     aria-live="polite"
-                    suppressHydrationWarning
+                    data-apply-default-fonts="false"
                     style={{ "--value": days } as React.CSSProperties}
                   >
                     {days}
@@ -53,20 +53,20 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
             {hours > 0 && (
               <motion.div
                 key="countdown-hours"
-                layoutId="countdown-hours"
-                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.32 }}
                 className="flex flex-col"
                 data-apply-default-transitions="false"
+                exit={{ opacity: 0, y: -6 }}
+                initial={{ opacity: 0, y: 6 }}
+                layoutId="countdown-hours"
+                transition={{ duration: 0.32 }}
               >
                 <span className="countdown font-mono text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-4xl">
                   <span
-                    data-apply-default-fonts="false"
+                    suppressHydrationWarning
                     aria-label={counter}
                     aria-live="polite"
-                    suppressHydrationWarning
+                    data-apply-default-fonts="false"
                     style={{ "--value": hours } as React.CSSProperties}
                   >
                     {hours}
@@ -78,20 +78,20 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
             {minutes > 0 && (
               <motion.div
                 key="countdown-minutes"
-                layoutId="countdown-minutes"
-                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.32 }}
                 className="flex flex-col"
                 data-apply-default-transitions="false"
+                exit={{ opacity: 0, y: -6 }}
+                initial={{ opacity: 0, y: 6 }}
+                layoutId="countdown-minutes"
+                transition={{ duration: 0.32 }}
               >
                 <span className="countdown font-mono text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-4xl">
                   <span
-                    data-apply-default-fonts="false"
+                    suppressHydrationWarning
                     aria-label={counter}
                     aria-live="polite"
-                    suppressHydrationWarning
+                    data-apply-default-fonts="false"
                     style={{ "--value": minutes } as React.CSSProperties}
                   >
                     {minutes}
@@ -103,10 +103,10 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
             <div className="flex flex-col">
               <span className="countdown font-mono text-8xl max-lg:text-7xl max-md:text-6xl max-sm:text-4xl">
                 <span
-                  data-apply-default-fonts="false"
+                  suppressHydrationWarning
                   aria-label={counter}
                   aria-live="polite"
-                  suppressHydrationWarning
+                  data-apply-default-fonts="false"
                   style={{ "--value": seconds } as React.CSSProperties}
                 >
                   {seconds}

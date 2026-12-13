@@ -49,8 +49,10 @@ function Page() {
   useEffect(() => {
     const introVideo = introVideoRef.current;
     const video = videoRef.current;
+
     if (!introVideo || !video) return;
     let tl = gsap.timeline();
+
     tl.to("body", { overflow: "hidden", duration: 0 });
     introVideo.play().catch((error) => {
       console.error("Error playing intro video:", error);
@@ -63,13 +65,14 @@ function Page() {
       introVideo.classList.add("hidden");
       video.classList.remove("hidden");
       setTimeout(() => {
-        tl.to("body", { overflow: "auto", duration: 0 });
+        tl.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
         setContentIsReady(true);
       }, 2400);
       video.play().catch((error) => {
         console.error("Error playing main video:", error);
       });
     };
+
     introVideo.addEventListener("ended", handleIntroEnded);
 
     return () => {
@@ -85,8 +88,8 @@ function Page() {
           className="absolute w-full h-screen z-0 pointer-events-none"
         >
           <video
-            ref={introVideoRef}
             key="background-video-intro"
+            ref={introVideoRef}
             muted
             playsInline
             className="absolute top-0 left-0 w-full h-full object-cover z-0"
@@ -98,10 +101,10 @@ function Page() {
             Your browser does not support the video tag.
           </video>
           <video
-            ref={videoRef}
             key="background-video"
-            muted
+            ref={videoRef}
             loop
+            muted
             playsInline
             className="absolute top-0 left-0 w-full h-full object-cover z-0 hidden"
           >
@@ -114,36 +117,36 @@ function Page() {
         </div>
         {contentIsReady && (
           <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.64 }}
             key="main"
+            animate={{ opacity: 1 }}
             className="flex flex-col gap-6 items-center justify-center min-h-screen h-full w-full z-10 bg-linear-to-t from-black to-transparent"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            transition={{ duration: 0.64 }}
           >
             <Fireworks key="fireworks" onInit={onInitHandler} />
             <motion.h1
-              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.64 }}
               className="text-2xl font-semibold"
+              initial={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.64 }}
             >
               🎂 Happy birthday 🎉
             </motion.h1>
             <motion.h2
-              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.64, delay: 0.16 }}
               className="text-8xl text-center"
+              initial={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.64, delay: 0.16 }}
             >
               シュークリーム
             </motion.h2>
             <motion.span
-              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.64, delay: 0.32 }}
             >
-              2 Year's Anniversary
+              2 Year&apos;s Anniversary
             </motion.span>
           </motion.main>
         )}
@@ -155,40 +158,38 @@ function Page() {
             >
               <div className="flex flex-col gap-6 max-w-lg w-full">
                 <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="text-4xl font-bold mb-12 text-white drop-shadow-md"
+                  initial={{ opacity: 0, y: 20 }}
+                  viewport={{ once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
                 >
                   🎋 วันทานาบาตะ
                 </motion.h2>
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="text-white text-lg drop-shadow-sm"
+                  initial={{ opacity: 0, y: 20 }}
+                  viewport={{ once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
                 >
-                  ในวันทานาบาตะปีนี้ シュークリーム ได้จัดกิจกรรมพิเศษ
-                  เชิญชวนก้อนมีมี่ ร่วมเขียนคำอธิษฐานและแขวนไว้บนต้นไผ่ (สมุด)
-                  เพื่อเป็นการขอพรในวันทานาบาตะ
+                  ในวันทานาบาตะปีนี้ シュークリーム ได้จัดกิจกรรมพิเศษ เชิญชวนก้อนมีมี่
+                  ร่วมเขียนคำอธิษฐานและแขวนไว้บนต้นไผ่ (สมุด) เพื่อเป็นการขอพรในวันทานาบาตะ
                 </motion.p>
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="text-white text-lg drop-shadow-sm"
+                  initial={{ opacity: 0, y: 20 }}
+                  viewport={{ once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
                 >
-                  คำอธิษฐานที่เหล่าก้อนมีมี่ ได้เขียนไว้นั้น
-                  ล้วนเต็มไปด้วยความปรารถนาดี ความสุข และความหวังดีต่อตนเอง และ
-                  シュークリーム ทั้งสิ้น 💖
+                  คำอธิษฐานที่เหล่าก้อนมีมี่ ได้เขียนไว้นั้น ล้วนเต็มไปด้วยความปรารถนาดี ความสุข
+                  และความหวังดีต่อตนเอง และ シュークリーム ทั้งสิ้น 💖
                 </motion.p>
                 <motion.span>7 กรกฎาคม 2025</motion.span>
               </div>
               <div className="mt-8 md:mt-12 w-full max-w-md flex justify-center">
                 <img
-                  src="/memory/1IMG_6915.jpg"
                   alt="Tanabata Wishes"
                   className="w-full h-max object-cover rounded-sm shadow-lg"
+                  src="/memory/1IMG_6915.jpg"
                 />
               </div>
             </section>
@@ -198,29 +199,28 @@ function Page() {
             >
               <div className="mt-8 md:mt-12 w-full max-w-md flex justify-center">
                 <img
-                  src="/memory/Choux_Goods_1.png"
                   alt="Tanabata Wishes"
                   className="w-full h-max object-cover rounded-sm shadow-lg"
+                  src="/memory/Choux_Goods_1.png"
                 />
               </div>
               <div className="flex flex-col gap-6 max-w-lg w-full text-end">
                 <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="text-4xl font-bold mb-12 text-white drop-shadow-md"
+                  initial={{ opacity: 0, y: 20 }}
+                  viewport={{ once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
                 >
                   ✨ ของที่ระลึกสุดพิเศษ
                 </motion.h2>
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="text-white text-lg drop-shadow-sm"
+                  initial={{ opacity: 0, y: 20 }}
+                  viewport={{ once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
                 >
-                  ในโอกาสกลับมาไทย1 อาทิตย์ シュークリーム
-                  ได้จัดทำของที่ระลึกสุดพิเศษ เพื่อเป็นการขอบคุณก้อนมีมี่ ชาวไทย
-                  ที่คอยสนับสนุนและติดตามมาโดยตลอด
+                  ในโอกาสกลับมาไทย1 อาทิตย์ シュークリーム ได้จัดทำของที่ระลึกสุดพิเศษ
+                  เพื่อเป็นการขอบคุณก้อนมีมี่ ชาวไทย ที่คอยสนับสนุนและติดตามมาโดยตลอด
                 </motion.p>
                 <ul>
                   <li>🥯สแตนดี้</li>
@@ -238,10 +238,10 @@ function Page() {
               className="min-h-screen h-full flex flex-col items-center w-full z-10 py-12 px-4 bg-black"
             >
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 className="text-4xl font-bold mb-12 text-white drop-shadow-md"
+                initial={{ opacity: 0, y: 20 }}
+                viewport={{ once: true }}
+                whileInView={{ opacity: 1, y: 0 }}
               >
                 🧩 เหตุการณ์ในปีนี้
               </motion.h2>
@@ -321,15 +321,15 @@ function Page() {
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                    whileInView={{ opacity: 1, scale: 1 }}
                   >
                     <motion.div
                       key={index}
+                      className="bg-white p-3 rounded-sm shadow-lg transform transition-transform cursor-pointer"
                       initial={{ scale: 1, rotate: item.rotate }}
                       whileHover={{ scale: 1.05, rotate: 0 }}
-                      className="bg-white p-3 rounded-sm shadow-lg transform transition-transform cursor-pointer"
                       onClick={() =>
                         setSelectedMemory({ name: item.name, img: item.img })
                       }
@@ -338,9 +338,9 @@ function Page() {
                         <span className="text-4xl">🖼️</span>
                         {item.img && (
                           <img
-                            src={item.img}
                             alt={item.name || `Photo ${index}`}
                             className="w-full h-full object-cover absolute top-0 left-0"
+                            src={item.img}
                           />
                         )}
                       </div>
@@ -365,11 +365,11 @@ function Page() {
                 ].map((stat, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
                     className="flex flex-col items-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    transition={{ delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                    whileInView={{ opacity: 1, y: 0 }}
                   >
                     <span className="text-4xl font-bold text-white mb-2">
                       {stat.value}
@@ -393,17 +393,17 @@ function Page() {
                   <h3 className="text-2xl font-semibold mb-4">Thank You!</h3>
                   <p className="text-base">
                     ขอบคุณสำหรับรอยยิ้มและเสียงหัวเราะที่มอบให้พวกเราเสมอมา
-                    ดีใจที่ได้ติดตามและเป็นกำลังใจให้ ขอให้มีความสุขมากๆ
-                    และผลิตผลงานดีๆ ออกมาให้พวกเราได้รับชมกันอีกเรื่อยๆ น้าา
+                    ดีใจที่ได้ติดตามและเป็นกำลังใจให้ ขอให้มีความสุขมากๆ และผลิตผลงานดีๆ
+                    ออกมาให้พวกเราได้รับชมกันอีกเรื่อยๆ น้าา
                     <br />
                     <br />
                     รักและติดตามเสมอ
                     <br />
                     <a
-                      href="https://www.youtube.com/@ChouxCreamii"
-                      target="_blank"
-                      rel="noreferrer"
                       className="text-amber-600 font-semibold hover:underline"
+                      href="https://www.youtube.com/@ChouxCreamii"
+                      rel="noreferrer"
+                      target="_blank"
                     >
                       ChouxCreamii
                     </a>
@@ -411,12 +411,12 @@ function Page() {
                 </div>
               </motion.div>
               <Button
-                size="sm"
-                color="warning"
-                className="mt-8"
-                radius="full"
-                variant="flat"
                 isIconOnly
+                className="mt-8"
+                color="warning"
+                radius="full"
+                size="sm"
+                variant="flat"
                 onPress={handleSendLove}
               >
                 💛
@@ -428,21 +428,21 @@ function Page() {
             >
               <GitMergeIcon size={32} weight="fill" />
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 className="text-sm font-bold mb-6 mt-4"
+                initial={{ opacity: 0, y: 20 }}
+                viewport={{ once: true }}
+                whileInView={{ opacity: 1, y: 0 }}
               >
                 มีส่วนร่วมในการสร้าง ChouxCream Celebration ในปีหน้า!
               </motion.h2>
               <Button
                 as="a"
-                href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
-                size="sm"
-                color="warning"
                 className="-mt-2"
-                target="_blank"
+                color="warning"
+                href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
                 rel="noreferrer"
+                size="sm"
+                target="_blank"
               >
                 Fork now!
               </Button>
@@ -454,12 +454,12 @@ function Page() {
         {hearts.map((heart) => (
           <motion.div
             key={heart.id}
-            initial={{ opacity: 0, y: 40, scale: 0.5 }}
             animate={{ opacity: 1, y: -120, scale: 1 }}
-            exit={{ opacity: 0, y: -160, scale: 0.6 }}
-            transition={{ duration: 2, ease: "easeOut" }}
             className={`fixed bottom-24 left-1/2 -translate-x-1/2 text-4xl ${heart.color} z-30 pointer-events-none`}
+            exit={{ opacity: 0, y: -160, scale: 0.6 }}
+            initial={{ opacity: 0, y: 40, scale: 0.5 }}
             style={{ x: heart.x }}
+            transition={{ duration: 2, ease: "easeOut" }}
           >
             <HeartIcon weight="fill" />
           </motion.div>
@@ -469,31 +469,31 @@ function Page() {
         {selectedMemory && (
           <motion.div
             key="memory-modal"
-            className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur"
-            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur"
             exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
             onClick={() => setSelectedMemory(null)}
           >
             <motion.div
-              className="relative bg-black/80 border border-white/10 rounded-lg max-w-lg w-[90%] p-4"
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
+              className="relative bg-black/80 border border-white/10 rounded-lg max-w-lg w-[90%] p-4"
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={selectedMemory.img}
                 alt={selectedMemory.name}
                 className="w-full rounded-md mb-4"
+                src={selectedMemory.img}
               />
               <p className="text-white font-semibold mb-4 text-center">
                 {selectedMemory.name}
               </p>
               <Button
-                size="sm"
-                color="warning"
                 className="mx-auto block"
+                color="warning"
+                size="sm"
                 onPress={() => setSelectedMemory(null)}
               >
                 Close

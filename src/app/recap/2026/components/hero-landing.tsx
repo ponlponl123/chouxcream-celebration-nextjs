@@ -1,22 +1,21 @@
 "use client";
 import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import React, { useEffect, useRef } from "react";
+import { twMerge } from "tailwind-merge";
+import { motion } from "framer-motion";
+import { WarningIcon } from "@phosphor-icons/react/dist/ssr";
+
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { SplitText } from "gsap/SplitText";
-import React, { useEffect, useRef } from "react";
-import { twMerge } from "tailwind-merge";
-import { motion } from "framer-motion";
-import { WarningIcon } from "@phosphor-icons/react/dist/ssr";
 
 gsap.registerPlugin(SplitText);
 
@@ -31,8 +30,10 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
 
   useEffect(() => {
     const introVideo = introVideoRef.current;
+
     if (!introVideo) {
       setIsIntroVideoFailed(true);
+
       return;
     }
 
@@ -43,12 +44,13 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
       process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true"
     ) {
       introVideo.classList.add("hidden");
-      setIsIntroPlayed(true);
+      queueMicrotask(() => setIsIntroPlayed(true));
       setTimeout(() => {
-        introTlRef.current?.to("body", { overflow: "auto", duration: 0 });
+        introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
         setIsContentReady(true);
         onContentReady && onContentReady();
       }, 3000);
+
       return;
     }
 
@@ -66,11 +68,11 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
     const handleIntroEnded = () => {
       if (hasTransitionedRef.current) return;
       hasTransitionedRef.current = true;
-      setIsIntroPlayed(true);
+      queueMicrotask(() => setIsIntroPlayed(true));
 
       introVideo.classList.add("hidden");
       setTimeout(() => {
-        introTlRef.current?.to("body", { overflow: "auto", duration: 0 });
+        introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
         setIsContentReady(true);
         onContentReady && onContentReady();
       }, 3000);
@@ -96,6 +98,7 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
       const anniversary_text = SplitText.create(".text-chouxcream-aniversary", {
         type: "chars",
       });
+
       gsap
         .timeline()
         .from(hbd_text.chars, {
@@ -119,6 +122,7 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
           autoAlpha: 0,
           stagger: 0.06,
         });
+
       return () => {
         hbd_text.revert();
         choux_text.revert();
@@ -144,8 +148,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogAction
-                onClick={() => window.location.reload()}
                 className="rounded-md!"
+                onClick={() => window.location.reload()}
               >
                 Reload page
               </AlertDialogAction>
@@ -155,14 +159,14 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
       )}
       <div
         key="video-container"
-        className="absolute w-full h-screen pointer-events-none z-50"
+        className="absolute w-dvw h-screen pointer-events-none z-50"
       >
         <video
-          ref={introVideoRef}
           key="background-video-intro"
+          ref={introVideoRef}
           muted
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover z-50 bg-black"
+          className="absolute top-0 left-0 size-full object-cover z-50 bg-black"
         >
           <source
             src="https://static.ponlponl123.com/h.264/chouxproject/Comp%203.mp4"
@@ -182,15 +186,16 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
             )}
           />
         )}
-        <motion.div
-          key="polaroids-intro-container"
+        <div className="hero-bg-parallax absolute inset-0 z-30 overflow-hidden pointer-events-none">
+          <motion.div
+            key="polaroids-intro-container"
+            animate={isIntroPlayed && { scale: 1 }}
+            className={twMerge(
+              "absolute top-0 left-0 size-full transition-opacity duration-[3s] overflow-hidden mask-gradient blur-[2px] saturate-150 brightness-50",
+              !isIntroPlayed && "opacity-0 pointer-events-none",
+            )}
           initial={{ scale: 1.32 }}
-          animate={isIntroPlayed && { scale: 1 }}
           transition={{ duration: 4.8, delay: 1, ease: "easeOut" }}
-          className={twMerge(
-            "absolute top-0 left-0 w-full h-full z-30 transition-opacity duration-[3s] overflow-hidden mask-gradient blur-[2px] saturate-150 brightness-50",
-            !isIntroPlayed && "opacity-0 pointer-events-none",
-          )}
         >
           <div
             className="absolute top-0 left-0 w-full h-full pointer-events-none saturate-75 brightness-50"
@@ -382,6 +387,13 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
               isIntroPlayed && (
                 <motion.div
                   key={"polaroid-" + index}
+                  animate={{
+                    opacity: 1,
+                    scale: item?.scale || 1,
+                    x: item.to.x + "vw",
+                    y: item.to.y + "vh",
+                    rotateZ: item.to.rotateZ,
+                  }}
                   className={twMerge(
                     "absolute top-0 left-0 pointer-events-none bg-white p-3 pb-16 shadow-xl brightness-75 -translate-1/2 transition-size duration-1600 ease-in-out",
                     item.aspect === "video" &&
@@ -395,13 +407,6 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                     y: item.from.y + "vh",
                     rotateZ: item.from.rotateZ,
                   }}
-                  animate={{
-                    opacity: 1,
-                    scale: item?.scale || 1,
-                    x: item.to.x + "vw",
-                    y: item.to.y + "vh",
-                    rotateZ: item.to.rotateZ,
-                  }}
                   transition={{
                     duration: 1.6,
                     delay: 0.72 + index * 0.36,
@@ -410,13 +415,13 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   }}
                 >
                   <img
-                    src={item.image}
                     alt={`Polaroid #${index}`}
                     className={twMerge(
                       "w-full h-full object-cover bg-black",
                       item.aspect === "video" && "aspect-video",
                       item.aspect === "square" && "aspect-square",
                     )}
+                    src={item.image}
                   />
                 </motion.div>
               )
@@ -424,7 +429,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
           })}
           <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-radial to-black/60 from-white/40" />
           <div className="absolute top-0 right-[27vw] translate-1/2 w-[64vw] h-[32vh] -rotate-32 pointer-events-none bg-radial to-transparent from-amber-500/60 brightness-125 bg-blend-lighten blur-[128px]" />
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </>
   );
