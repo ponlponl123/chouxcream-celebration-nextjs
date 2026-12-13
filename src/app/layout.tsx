@@ -4,8 +4,8 @@ import { JetBrains_Mono } from "next/font/google";
 import clsx from "clsx";
 
 import { Providers } from "./providers";
-import { DeviceCheck } from "@/components/device-check";
 
+import { DeviceCheck } from "@/components/device-check";
 import { siteConfig } from "@/config/site";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
 import Footer from "@/components/footer";
@@ -42,7 +42,10 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
-      className={cn("font-mono dark left-0 top-0 w-dvw", jetbrainsMono.variable)}
+      className={cn(
+        "font-mono dark left-0 top-0 w-dvw",
+        jetbrainsMono.variable,
+      )}
       lang="en"
     >
       <head>

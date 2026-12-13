@@ -44,7 +44,11 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
       process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true"
     ) {
       introVideo.classList.add("hidden");
-      introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
+      introTlRef.current?.to("body", {
+        overflowY: "auto",
+        overflowX: "hidden",
+        duration: 0,
+      });
       queueMicrotask(() => {
         setIsIntroPlayed(true);
         setIsContentReady(true);
@@ -72,7 +76,11 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
 
       introVideo.classList.add("hidden");
       setTimeout(() => {
-        introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
+        introTlRef.current?.to("body", {
+          overflowY: "auto",
+          overflowX: "hidden",
+          duration: 0,
+        });
         setIsContentReady(true);
         onContentReady && onContentReady();
       }, 3000);
@@ -194,241 +202,242 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
               "absolute top-0 left-0 size-full transition-opacity duration-[3s] overflow-hidden mask-gradient blur-[2px] saturate-150 brightness-50",
               !isIntroPlayed && "opacity-0 pointer-events-none",
             )}
-          initial={{ scale: 1.32 }}
-          transition={{ duration: 4.8, delay: 1, ease: "easeOut" }}
-        >
-          <div
-            className="absolute top-0 left-0 w-full h-full pointer-events-none saturate-75 brightness-50"
-            style={{
-              background:
-                "url('/2026/pattern-3371709_1280.jpg') center/cover no-repeat",
-            }}
-          />
-          {[
-            {
-              from: {
-                x: 6,
-                y: 140,
-                rotateZ: 32,
+            initial={{ scale: 1.32 }}
+            transition={{ duration: 4.8, delay: 1, ease: "easeOut" }}
+          >
+            <div
+              className="absolute top-0 left-0 w-full h-full pointer-events-none saturate-75 brightness-50"
+              style={{
+                background:
+                  "url('/2026/pattern-3371709_1280.jpg') center/cover no-repeat",
+              }}
+            />
+            {[
+              {
+                from: {
+                  x: 6,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 9,
+                  y: 18,
+                  rotateZ: -12,
+                },
+                image: undefined,
+                aspect: "square",
               },
-              to: {
-                x: 9,
-                y: 18,
-                rotateZ: -12,
+              {
+                from: {
+                  x: 6,
+                  y: 140,
+                  rotateZ: -32,
+                },
+                to: {
+                  x: 6,
+                  y: 64,
+                  rotateZ: 12,
+                },
+                image: undefined,
+                aspect: "square",
+                scale: 1.04,
               },
-              image: undefined,
-              aspect: "square",
-            },
-            {
-              from: {
-                x: 6,
-                y: 140,
-                rotateZ: -32,
+              {
+                from: {
+                  x: 57,
+                  y: 140,
+                  rotateZ: -32,
+                },
+                to: {
+                  x: 81,
+                  y: 14,
+                  rotateZ: 28,
+                },
+                image: undefined,
+                aspect: "square",
+                scale: 0.94,
               },
-              to: {
-                x: 6,
-                y: 64,
-                rotateZ: 12,
+              {
+                from: {
+                  x: 54,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 43,
+                  y: 13,
+                  rotateZ: 4,
+                },
+                image: undefined,
+                aspect: "video",
+                scale: 0.78,
               },
-              image: undefined,
-              aspect: "square",
-              scale: 1.04,
-            },
-            {
-              from: {
-                x: 57,
-                y: 140,
-                rotateZ: -32,
+              {
+                from: {
+                  x: 32,
+                  y: 140,
+                  rotateZ: -32,
+                },
+                to: {
+                  x: 17,
+                  y: 50,
+                  rotateZ: -5,
+                },
+                image: undefined,
+                aspect: "square",
+                scale: 0.95,
               },
-              to: {
-                x: 81,
-                y: 14,
-                rotateZ: 28,
+              {
+                from: {
+                  x: 54,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 91,
+                  y: 89,
+                  rotateZ: -2,
+                },
+                image: undefined,
+                aspect: "video",
+                scale: 0.9,
               },
-              image: undefined,
-              aspect: "square",
-              scale: 0.94,
-            },
-            {
-              from: {
-                x: 54,
-                y: 140,
-                rotateZ: 32,
+              {
+                from: {
+                  x: 89,
+                  y: 140,
+                  rotateZ: -32,
+                },
+                to: {
+                  x: 94,
+                  y: 46,
+                  rotateZ: -16,
+                },
+                image: undefined,
+                aspect: "square",
               },
-              to: {
-                x: 43,
-                y: 13,
-                rotateZ: 4,
+              {
+                from: {
+                  x: 27,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 34,
+                  y: 80,
+                  rotateZ: 6,
+                },
+                image: undefined,
+                aspect: "video",
+                scale: 0.91,
               },
-              image: undefined,
-              aspect: "video",
-              scale: 0.78,
-            },
-            {
-              from: {
-                x: 32,
-                y: 140,
-                rotateZ: -32,
+              {
+                from: {
+                  x: 27,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 50,
+                  y: 77,
+                  rotateZ: -3,
+                },
+                image: undefined,
+                aspect: "square",
+                scale: 0.97,
               },
-              to: {
-                x: 17,
-                y: 50,
-                rotateZ: -5,
+              {
+                from: {
+                  x: 89,
+                  y: 140,
+                  rotateZ: -32,
+                },
+                to: {
+                  x: 73,
+                  y: 70,
+                  rotateZ: -8,
+                },
+                image: undefined,
+                aspect: "square",
               },
-              image: undefined,
-              aspect: "square",
-              scale: 0.95,
-            },
-            {
-              from: {
-                x: 54,
-                y: 140,
-                rotateZ: 32,
+              {
+                from: {
+                  x: 58,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 65,
+                  y: 42,
+                  rotateZ: 4,
+                },
+                image: undefined,
+                aspect: "square",
+                scale: 0.9,
               },
-              to: {
-                x: 91,
-                y: 89,
-                rotateZ: -2,
+              {
+                from: {
+                  x: 50,
+                  y: 140,
+                  rotateZ: 32,
+                },
+                to: {
+                  x: 43,
+                  y: 49,
+                  rotateZ: -1,
+                },
+                image: undefined,
+                aspect: "video",
+                scale: 1.1,
               },
-              image: undefined,
-              aspect: "video",
-              scale: 0.9,
-            },
-            {
-              from: {
-                x: 89,
-                y: 140,
-                rotateZ: -32,
-              },
-              to: {
-                x: 94,
-                y: 46,
-                rotateZ: -16,
-              },
-              image: undefined,
-              aspect: "square",
-            },
-            {
-              from: {
-                x: 27,
-                y: 140,
-                rotateZ: 32,
-              },
-              to: {
-                x: 34,
-                y: 80,
-                rotateZ: 6,
-              },
-              image: undefined,
-              aspect: "video",
-              scale: 0.91,
-            },
-            {
-              from: {
-                x: 27,
-                y: 140,
-                rotateZ: 32,
-              },
-              to: {
-                x: 50,
-                y: 77,
-                rotateZ: -3,
-              },
-              image: undefined,
-              aspect: "square",
-              scale: 0.97,
-            },
-            {
-              from: {
-                x: 89,
-                y: 140,
-                rotateZ: -32,
-              },
-              to: {
-                x: 73,
-                y: 70,
-                rotateZ: -8,
-              },
-              image: undefined,
-              aspect: "square",
-            },
-            {
-              from: {
-                x: 58,
-                y: 140,
-                rotateZ: 32,
-              },
-              to: {
-                x: 65,
-                y: 42,
-                rotateZ: 4,
-              },
-              image: undefined,
-              aspect: "square",
-              scale: 0.9,
-            },
-            {
-              from: {
-                x: 50,
-                y: 140,
-                rotateZ: 32,
-              },
-              to: {
-                x: 43,
-                y: 49,
-                rotateZ: -1,
-              },
-              image: undefined,
-              aspect: "video",
-              scale: 1.1,
-            },
-          ].map((item, index) => {
-            return (
-              isIntroPlayed && (
-                <motion.div
-                  key={"polaroid-" + index}
-                  animate={{
-                    opacity: 1,
-                    scale: item?.scale || 1,
-                    x: item.to.x + "vw",
-                    y: item.to.y + "vh",
-                    rotateZ: item.to.rotateZ,
-                  }}
-                  className={twMerge(
-                    "absolute top-0 left-0 pointer-events-none bg-white p-3 pb-16 shadow-xl brightness-75 -translate-1/2 transition-size duration-1600 ease-in-out",
-                    item.aspect === "video" &&
-                      "sm:w-[26vw] max-sm:min-w-sm sm:min-w-md aspect-video",
-                    item.aspect === "square" && "min-w-48 sm:w-[13vw] max-w-80",
-                  )}
-                  initial={{
-                    opacity: 0,
-                    scale: 1.1,
-                    x: item.from.x + "vw",
-                    y: item.from.y + "vh",
-                    rotateZ: item.from.rotateZ,
-                  }}
-                  transition={{
-                    duration: 1.6,
-                    delay: 0.72 + index * 0.36,
-                    ease: "easeInOut",
-                    type: "tween",
-                  }}
-                >
-                  <img
-                    alt={`Polaroid #${index}`}
+            ].map((item, index) => {
+              return (
+                isIntroPlayed && (
+                  <motion.div
+                    key={"polaroid-" + index}
+                    animate={{
+                      opacity: 1,
+                      scale: item?.scale || 1,
+                      x: item.to.x + "vw",
+                      y: item.to.y + "vh",
+                      rotateZ: item.to.rotateZ,
+                    }}
                     className={twMerge(
-                      "w-full h-full object-cover bg-black",
-                      item.aspect === "video" && "aspect-video",
-                      item.aspect === "square" && "aspect-square",
+                      "absolute top-0 left-0 pointer-events-none bg-white p-3 pb-16 shadow-xl brightness-75 -translate-1/2 transition-size duration-1600 ease-in-out",
+                      item.aspect === "video" &&
+                        "sm:w-[26vw] max-sm:min-w-sm sm:min-w-md aspect-video",
+                      item.aspect === "square" &&
+                        "min-w-48 sm:w-[13vw] max-w-80",
                     )}
-                    src={item.image}
-                  />
-                </motion.div>
-              )
-            );
-          })}
-          <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-radial to-black/60 from-white/40" />
-          <div className="absolute top-0 right-[27vw] translate-1/2 w-[64vw] h-[32vh] -rotate-32 pointer-events-none bg-radial to-transparent from-amber-500/60 brightness-125 bg-blend-lighten blur-[128px]" />
+                    initial={{
+                      opacity: 0,
+                      scale: 1.1,
+                      x: item.from.x + "vw",
+                      y: item.from.y + "vh",
+                      rotateZ: item.from.rotateZ,
+                    }}
+                    transition={{
+                      duration: 1.6,
+                      delay: 0.72 + index * 0.36,
+                      ease: "easeInOut",
+                      type: "tween",
+                    }}
+                  >
+                    <img
+                      alt={`Polaroid #${index}`}
+                      className={twMerge(
+                        "w-full h-full object-cover bg-black",
+                        item.aspect === "video" && "aspect-video",
+                        item.aspect === "square" && "aspect-square",
+                      )}
+                      src={item.image}
+                    />
+                  </motion.div>
+                )
+              );
+            })}
+            <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-radial to-black/60 from-white/40" />
+            <div className="absolute top-0 right-[27vw] translate-1/2 w-[64vw] h-[32vh] -rotate-32 pointer-events-none bg-radial to-transparent from-amber-500/60 brightness-125 bg-blend-lighten blur-[128px]" />
           </motion.div>
         </div>
       </div>

@@ -56,22 +56,22 @@ export function Section1() {
     >
       <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl">
         <MorphSlider
-          items={items}
-          transition="melt"
-          intensity={1.2}
+          loop
           aberration={1}
-          drift={0.7}
           autoplay={true}
-          overlayColor="#05060a"
+          autoplayDelay={6}
+          drift={0.7}
           duration={1.1}
           ease="power2.inOut"
-          scale={2.4}
-          autoplayDelay={6}
-          loop
+          intensity={1.2}
+          items={items}
+          overlayColor="#05060a"
           radius={16}
+          scale={2.4}
           showCaptions={false}
           showControls={false}
           showIndicators={false}
+          transition="melt"
           onSlideChange={setActiveIndex}
         />
       </div>
@@ -80,11 +80,11 @@ export function Section1() {
           <AnimatePresence mode="wait">
             <motion.h1
               key={`title-${activeIndex}`}
-              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="text-6xl"
+              exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
+              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
               {current.title}
             </motion.h1>
@@ -94,15 +94,15 @@ export function Section1() {
           <AnimatePresence mode="wait">
             <motion.span
               key={`desc-${activeIndex}`}
-              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              className="text-lg block"
               exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
+              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
               transition={{
                 duration: 0.65,
                 delay: 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="text-lg block"
             >
               {current.description}
             </motion.span>

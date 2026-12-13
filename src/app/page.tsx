@@ -88,45 +88,46 @@ function Page() {
       <main className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
         <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 h-full">
           <motion.div
-            initial={{opacity:0}}
-            animate={{opacity: timeleft > 10 * 1000 ? 1 : 0}}
-            className="absolute inset-0">
+            animate={{ opacity: timeleft > 10 * 1000 ? 1 : 0 }}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+          >
             <GhostFibers
-                glowColor="#ffeab3"
-                layers={3}
-                twist={1.2}
-                threads={72}
-                fiberStyle="dots"
-                depthOfField={0.85}
-                hoverEffect="focus"
-                intro
-                mouseInteraction
-                lineColor="#eab308"
-                secondaryColor="#ffecb4"
-                gradient="depth"
-                waves={1}
-                volume={0.7}
-                spread={1}
-                scale={1}
-                rotation={18}
-                perspective={0.65}
-                density={1}
-                thickness={1}
-                tips={0}
-                foldGlow={1}
-                speed={0.15}
-                flow={0.1}
-                rollSpeed={0.15}
-                focusDepth={0}
-                particles={0.5}
-                sparkle={0.5}
-                glow={0.8}
-                brightness={1}
-                vignette={0.3}
-                grain={0.06}
-                mouseStrength={1}
-                pulseOnClick
-                lightMode={false}
+              intro
+              mouseInteraction
+              pulseOnClick
+              brightness={1}
+              density={1}
+              depthOfField={0.85}
+              fiberStyle="dots"
+              flow={0.1}
+              focusDepth={0}
+              foldGlow={1}
+              glow={0.8}
+              glowColor="#ffeab3"
+              gradient="depth"
+              grain={0.06}
+              hoverEffect="focus"
+              layers={3}
+              lightMode={false}
+              lineColor="#eab308"
+              mouseStrength={1}
+              particles={0.5}
+              perspective={0.65}
+              rollSpeed={0.15}
+              rotation={18}
+              scale={1}
+              secondaryColor="#ffecb4"
+              sparkle={0.5}
+              speed={0.15}
+              spread={1}
+              thickness={1}
+              threads={72}
+              tips={0}
+              twist={1.2}
+              vignette={0.3}
+              volume={0.7}
+              waves={1}
             />
           </motion.div>
           <div className="flex flex-col max-w-xl text-center items-center justify-center gap-1">
@@ -190,12 +191,12 @@ function Page() {
                 <motion.div
                   key="completionist"
                   animate={{ opacity: 1, scale: 1 }}
+                  className="mt-48"
                   data-apply-default-transitions="false"
                   exit={{ opacity: 0, scale: 0.8 }}
                   initial={{ opacity: 1, scale: 1 }}
                   layoutId="countdown-completionist"
                   transition={{ duration: 1 }}
-                  className="mt-48"
                 >
                   <Countdown
                     key={targetTime}

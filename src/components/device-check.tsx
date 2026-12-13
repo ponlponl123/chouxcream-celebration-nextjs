@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { Button } from "./ui/button";
 import { RocketLaunchIcon } from "@phosphor-icons/react/dist/ssr/RocketLaunch";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
+
+import { Button } from "./ui/button";
 
 function hasHardwareGpu(): boolean {
   try {
@@ -11,12 +11,15 @@ function hasHardwareGpu(): boolean {
     const gl =
       (canvas.getContext("webgl2") as WebGLRenderingContext | null) ||
       (canvas.getContext("webgl") as WebGLRenderingContext | null);
+
     if (!gl) return false;
     const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+
     if (debugInfo) {
       const renderer = String(
         gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || "",
       ).toLowerCase();
+
       if (
         renderer.includes("swiftshader") ||
         renderer.includes("llvmpipe") ||
@@ -25,6 +28,7 @@ function hasHardwareGpu(): boolean {
         return false;
       }
     }
+
     return true;
   } catch {
     return false;
@@ -43,9 +47,12 @@ export function DeviceCheck({ children }: { children: React.ReactNode }) {
       process.env.NEXT_PUBLIC_DEBUG_DEVICE_NOT_MET_MIN_REQ === "true";
 
     if (debugForceFail) {
-      setUnsupportedReason(
-        "โหมดดีบัก: เปิดใช้งาน NEXT_PUBLIC_DEBUG_DEVICE_NOT_MET_MIN_REQ อยู่",
+      queueMicrotask(() =>
+        setUnsupportedReason(
+          "โหมดดีบัก: เปิดใช้งาน NEXT_PUBLIC_DEBUG_DEVICE_NOT_MET_MIN_REQ อยู่",
+        ),
       );
+
       return;
     }
 
@@ -57,12 +64,16 @@ export function DeviceCheck({ children }: { children: React.ReactNode }) {
     const gpuOk = hasHardwareGpu();
 
     if (isMobileUA || isSmallScreen) {
-      setUnsupportedReason(
-        "หน้านี้ถูกออกแบบมาสำหรับใช้งานบนคอมพิวเตอร์ (หน้าจอกว้าง 1024px ขึ้นไป) เท่านั้น",
+      queueMicrotask(() =>
+        setUnsupportedReason(
+          "หน้านี้ถูกออกแบบมาสำหรับใช้งานบนคอมพิวเตอร์ (หน้าจอกว้าง 1024px ขึ้นไป) เท่านั้น",
+        ),
       );
     } else if (!gpuOk) {
-      setUnsupportedReason(
-        "จำเป็นต้องเปิดใช้งานการเร่งความเร็วด้วยฮาร์ดแวร์ (GPU / WebGL) เพื่อประสบการณ์ที่ลื่นไหล",
+      queueMicrotask(() =>
+        setUnsupportedReason(
+          "จำเป็นต้องเปิดใช้งานการเร่งความเร็วด้วยฮาร์ดแวร์ (GPU / WebGL) เพื่อประสบการณ์ที่ลื่นไหล",
+        ),
       );
     }
   }, []);
@@ -75,17 +86,20 @@ export function DeviceCheck({ children }: { children: React.ReactNode }) {
           <h1 className="text-4xl font-bold">อุปกรณ์ไม่รองรับการใช้งาน</h1>
           <p className="text-lg text-foreground/75">{unsupportedReason}</p>
           <p className="text-base text-foreground/60">
-            กรุณาเปิดหน้านี้บนเบราว์เซอร์คอมพิวเตอร์ที่เปิดใช้งาน Hardware
-            Acceleration
+            กรุณาเปิดหน้านี้บนเบราว์เซอร์คอมพิวเตอร์ที่เปิดใช้งาน Hardware Acceleration
           </p>
           <div className="flex gap-3 mt-2">
             <Button
+              className="px-4 py-2 mt-1 text-sm h-max rounded-lg"
               type="button"
               variant="outline"
               onClick={() => setDismissed(true)}
-              className="px-4 py-2 mt-1 text-sm h-max rounded-lg"
             >
-              <WarningIcon weight="bold" className="mr-1.5 text-amber-600" size={32} />
+              <WarningIcon
+                className="mr-1.5 text-amber-600"
+                size={32}
+                weight="bold"
+              />
               เข้าใช้งานต่อ
             </Button>
           </div>
