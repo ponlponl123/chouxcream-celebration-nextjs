@@ -8,24 +8,48 @@ import { gsap } from "gsap";
 
 import RecapPage from "./recap/2026/page";
 import { dateBuilder } from "@/lib/utils";
-import { celebrationDate, debugDate } from "@/config/date";
+import {
+  debugDate,
+  getBangkokYear,
+  getCelebrationDateString,
+} from "@/config/date";
 
 function Page() {
-  const bkkDate = new Date().toLocaleString("en-US", {
-    timeZone: "Asia/Bangkok",
-  });
-  const date = process.env.NEXT_PUBLIC_COUNTDOWN_TIME
-    ? new Date(process.env.NEXT_PUBLIC_COUNTDOWN_TIME)
-    : process.env.NODE_ENV === "development" &&
-        process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
-      ? dateBuilder(new Date(bkkDate).getFullYear(), debugDate)
-      : dateBuilder(new Date(bkkDate).getFullYear(), celebrationDate);
+  const initialTarget = React.useMemo(() => {
+    const year = getBangkokYear();
+    return process.env.NODE_ENV === "development" &&
+      process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
+      ? dateBuilder(year, debugDate).getTime()
+      : new Date(getCelebrationDateString(year)).getTime();
+  }, []);
 
+  const [targetTime, setTargetTime] = React.useState<number>(initialTarget);
+  const [clockOffset, setClockOffset] = React.useState<number>(0);
   const [timeleft, setTimeleft] = React.useState<number>(
-    date.getTime() - new Date(bkkDate).getTime(),
+    initialTarget - Date.now(),
   );
   const [isCompleted, setIsCompleted] = React.useState<boolean>(timeleft <= 0);
   const [showRecap, setShowRecap] = React.useState<boolean>(timeleft <= 0);
+
+  React.useEffect(() => {
+    let active = true;
+    fetch("/api/countdown", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { targetTime: number; serverNow: number }) => {
+        if (!active || !data?.targetTime || !data?.serverNow) return;
+        const offset = data.serverNow - Date.now();
+        const remaining = data.targetTime - (Date.now() + offset);
+        setClockOffset(offset);
+        setTargetTime(data.targetTime);
+        setTimeleft(remaining);
+        setIsCompleted(remaining <= 0);
+        setShowRecap(remaining <= 0);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const onCountdownComplete = () => {
     setTimeout(() => {
@@ -124,7 +148,9 @@ function Page() {
                   data-apply-default-transitions="false"
                 >
                   <Countdown
-                    date={date}
+                    key={targetTime}
+                    date={targetTime}
+                    now={() => Date.now() + clockOffset}
                     renderer={CountdownRenderer}
                     onTick={(d) => {
                       setTimeleft(d.total);

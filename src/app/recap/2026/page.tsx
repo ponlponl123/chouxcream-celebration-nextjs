@@ -15,6 +15,7 @@ import "@/styles/recap-2026.css";
 import Mail from "./components/mail";
 import HeroLanding from "./components/hero-landing";
 import Link from "next/link";
+import { ConfettiIcon } from "@phosphor-icons/react/dist/ssr/Confetti";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
@@ -229,32 +230,30 @@ function Page() {
                 </Button>
               </div>
               <div className="w-full max-w-xs p-6 flex flex-col items-start justify-start gap-4 bg-foreground/5 rounded-2xl max-md:rounded-t-none md:rounded-l-none">
-                <FlaskIcon size={32} weight="fill" />
+                <ConfettiIcon size={32} weight="fill" />
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="text-sm font-medium"
                 >
-                  รับชมแผนการพัฒนา ChouxCream Celebration 🧪
+                  ย้อนกลับไปดู ChouxCream Celebration 2025
                 </motion.h2>
                 <p className="-mt-2 text-xs text-foreground/60">
-                  นี่คือตารางการพัฒนาของเรา
+                  เราได้สร้าง Recap ของปี 2025 ไว้แล้ว, หากคุณอยากย้อนกลับไปดูความทรงจำดีๆ
+                  สามารถเข้าไปดูได้เลย!
                 </p>
                 <Button
                   as={Link}
                   href={
-                    "/debug/workspace?ref=" +
-                    (process.env
-                      .NEXT_PUBLIC_DEVELOPMENT_WORKSPACE_PUBLIC_ACCESS_TOKEN ||
-                      "choux-edgy")
+                    "http://localhost:3002/recap/2025"
                   }
                   size="sm"
                   color="warning"
                   radius="full"
                   variant="flat"
                 >
-                  ดูแผนการพัฒนา
+                  ไปเลย!
                 </Button>
               </div>
             </section>
