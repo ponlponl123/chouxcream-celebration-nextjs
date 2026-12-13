@@ -12,7 +12,7 @@ import { dateBuilder } from "@/lib/utils";
 import {
   debugDate,
   getBangkokYear,
-  getCelebrationDateString,
+  getNextCelebrationDate,
 } from "@/config/date";
 import GhostFibers from "@/components/GhostFibers";
 
@@ -23,7 +23,7 @@ function Page() {
     return process.env.NODE_ENV === "development" &&
       process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
       ? dateBuilder(year, debugDate).getTime()
-      : new Date(getCelebrationDateString(year)).getTime();
+      : getNextCelebrationDate().getTime();
   }, []);
 
   const [targetTime, setTargetTime] = React.useState<number>(initialTarget);

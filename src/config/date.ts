@@ -27,6 +27,17 @@ export function getCelebrationDateString(year: number): string {
   );
 }
 
+export function getNextCelebrationDate(nowMs = Date.now()): Date {
+  const year = getBangkokYear(nowMs);
+  const currentTarget = new Date(getCelebrationDateString(year));
+
+  if (currentTarget.getTime() <= nowMs) {
+    return new Date(getCelebrationDateString(year + 1));
+  }
+
+  return currentTarget;
+}
+
 export const debugDate: typeof celebrationDate = {
   day: 14,
   month: 12,

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   debugDate,
   getBangkokYear,
-  getCelebrationDateString,
+  getNextCelebrationDate,
 } from "@/config/date";
 import { dateBuilder } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ export async function GET() {
     : process.env.NODE_ENV === "development" &&
         process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
       ? dateBuilder(getBangkokYear(serverNow), debugDate)
-      : new Date(getCelebrationDateString(getBangkokYear(serverNow)));
+      : getNextCelebrationDate(serverNow);
 
   return NextResponse.json(
     {
