@@ -44,12 +44,12 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
       process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true"
     ) {
       introVideo.classList.add("hidden");
-      queueMicrotask(() => setIsIntroPlayed(true));
-      setTimeout(() => {
-        introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
+      introTlRef.current?.to("body", { overflowY: "auto", overflowX: "hidden", duration: 0 });
+      queueMicrotask(() => {
+        setIsIntroPlayed(true);
         setIsContentReady(true);
         onContentReady && onContentReady();
-      }, 3000);
+      });
 
       return;
     }

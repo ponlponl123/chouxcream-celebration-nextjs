@@ -87,7 +87,10 @@ function Page() {
     return (
       <main className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
         <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 h-full">
-          <div className="absolute inset-0">
+          <motion.div
+            initial={{opacity:0}}
+            animate={{opacity: timeleft > 10 * 1000 ? 1 : 0}}
+            className="absolute inset-0">
             <GhostFibers
                 glowColor="#ffeab3"
                 layers={3}
@@ -125,7 +128,7 @@ function Page() {
                 pulseOnClick
                 lightMode={false}
             />
-          </div>
+          </motion.div>
           <div className="flex flex-col max-w-xl text-center items-center justify-center gap-1">
             <AnimatePresence
               key="countdown-timer-container"
@@ -192,6 +195,7 @@ function Page() {
                   initial={{ opacity: 1, scale: 1 }}
                   layoutId="countdown-completionist"
                   transition={{ duration: 1 }}
+                  className="mt-48"
                 >
                   <Countdown
                     key={targetTime}

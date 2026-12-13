@@ -204,11 +204,13 @@ function Page() {
           )}
           {isContentReady && (
           <div key="content">
+            <div id="section-1" aria-label="First Impression">
               <Section1 />
-              <div id="section-2">
+            </div>
+              <div id="section-2" aria-label="Special Moments">
                 <Section2 />
               </div>
-              <div id="section-3">
+              <div id="section-3" aria-label="Quote &amp; Meme Board">
                 <Section3 />
               </div>
               <section

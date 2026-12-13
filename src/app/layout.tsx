@@ -4,6 +4,7 @@ import { JetBrains_Mono } from "next/font/google";
 import clsx from "clsx";
 
 import { Providers } from "./providers";
+import { DeviceCheck } from "@/components/device-check";
 
 import { siteConfig } from "@/config/site";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
@@ -66,7 +67,7 @@ export default function RootLayout({
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <div className="relative flex flex-col min-h-screen">
-            {children}
+            <DeviceCheck>{children}</DeviceCheck>
             <Footer />
           </div>
         </Providers>

@@ -30,7 +30,7 @@ export function getCelebrationDateString(year: number): string {
 export const debugDate: typeof celebrationDate = {
   day: 14,
   month: 12,
-  hour: 3,
-  minute: 56,
-  second: 30,
+  hour: 5,
+  minute: 53,
+  second: 0,
 };
