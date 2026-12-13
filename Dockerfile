@@ -1,39 +1,34 @@
 FROM oven/bun:alpine AS base
 WORKDIR /app
 
-# Install dependencies (including dev) in a separate stage so the builder
-# can run the full build. Dev deps will not be carried into the final image.
-FROM base AS installer
+FROM base AS deps
 COPY package.json bun.lock ./
-ENV NODE_ENV=development
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --ignore-scripts
 
-# Build the Next.js application
 FROM base AS builder
-COPY --from=installer /app/node_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN bun run build
 
-# Production runtime image: install only production deps here to keep final
-# image small. We avoid copying the full `node_modules` tree from the
-# installer/builder stages so dev deps are excluded.
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
+
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+ENV NODE_OPTIONS="--max-old-space-size=512"
 
-# Use Next's standalone output to copy only runtime files
-# (.next/standalone contains server.js and a minimal package.json)
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
+RUN addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs
 
-# Install only production dependencies declared by the standalone package
-RUN apk add --no-cache --virtual .gyp python3 make g++ \
-    && [ -f package.json ] && npm ci --production --silent || true \
-    && apk del .gyp \
-    && rm -rf /tmp/* /var/cache/apk/*
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
+USER nextjs
 EXPOSE 3000
 CMD ["node", "server.js"]
