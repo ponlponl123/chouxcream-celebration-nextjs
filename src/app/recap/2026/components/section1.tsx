@@ -69,7 +69,7 @@ export function Section1() {
           radius={16}
           scale={2.4}
           showCaptions={false}
-          showControls={false}
+          showControls={true}
           showIndicators={false}
           transition="melt"
           onSlideChange={setActiveIndex}

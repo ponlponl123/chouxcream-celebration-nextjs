@@ -1,19 +1,233 @@
 "use client";
 
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SECTIONS = [
+  {
+    title: "title",
+    polaroid: [
+      {
+        from: {
+          x: 128,
+          y: 140,
+          rotateZ: -90,
+        },
+        to: {
+          x: 75,
+          y: 42,
+          rotateZ: 6,
+        },
+        image: undefined,
+        aspect: "square",
+        scale: 0.9,
+      },
+      {
+        from: {
+          x: 128,
+          y: 140,
+          rotateZ: -44,
+        },
+        to: {
+          x: 46,
+          y: 58,
+          rotateZ: -18,
+        },
+        image: undefined,
+        aspect: "square",
+        scale: 1.3,
+      },
+    ],
+  },
+  {
+    title: "title2",
+    polaroid: [
+      {
+        from: {
+          x: 128,
+          y: 48,
+          rotateZ: -90,
+        },
+        to: {
+          x: 82,
+          y: 72,
+          rotateZ: -3,
+        },
+        image: undefined,
+        aspect: "square",
+        scale: 0.9,
+      },
+      {
+        from: {
+          x: 128,
+          y: -16,
+          rotateZ: -44,
+        },
+        to: {
+          x: 56,
+          y: 40,
+          rotateZ: -6,
+        },
+        image: undefined,
+        aspect: "video",
+        scale: 2,
+      },
+      {
+        from: {
+          x: 128,
+          y: 49,
+          rotateZ: -44,
+        },
+        to: {
+          x: 32,
+          y: 66,
+          rotateZ: 5,
+        },
+        image: undefined,
+        aspect: "video",
+        scale: 1.2,
+      },
+    ],
+  },
+  {
+    title: "title3",
+    polaroid: [
+      {
+        from: {
+          x: 128,
+          y: 48,
+          rotateZ: 90,
+        },
+        to: {
+          x: 82,
+          y: 72,
+          rotateZ: -3,
+        },
+        image: undefined,
+        aspect: "square",
+        scale: 0.9,
+      },
+      {
+        from: {
+          x: 128,
+          y: 96,
+          rotateZ: -44,
+        },
+        to: {
+          x: 47,
+          y: 40,
+          rotateZ: -3,
+        },
+        image: undefined,
+        aspect: "square",
+        scale: 1.3,
+      },
+      {
+        from: {
+          x: 128,
+          y: 73,
+          rotateZ: -44,
+        },
+        to: {
+          x: 60,
+          y: 77,
+          rotateZ: 5,
+        },
+        image: undefined,
+        aspect: "video",
+        scale: 1.2,
+      },
+      {
+        from: {
+          x: 128,
+          y: 56,
+          rotateZ: -44,
+        },
+        to: {
+          x: 27,
+          y: 57,
+          rotateZ: 23,
+        },
+        image: undefined,
+        aspect: "video",
+        scale: 0.9,
+      },
+    ],
+  },
+];
+
 export function Section2() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const sections = gsap.utils.toArray<HTMLElement>(".section2-item");
+      sections.forEach((section) => {
+        const polaroids =
+          section.querySelectorAll<HTMLElement>(".section2-polaroid");
+        polaroids.forEach((el, pi) => {
+          const fromX = Number(el.dataset.fromX ?? 120);
+          const toX = Number(el.dataset.toX ?? 50);
+          const fromY = Number(el.dataset.fromY ?? 140);
+          const toY = Number(el.dataset.toY ?? 50);
+          const fromRotate = Number(el.dataset.fromRotate ?? 32);
+          const toRotate = Number(el.dataset.toRotate ?? 0);
+          const targetScale = Number(el.dataset.scale ?? 1);
+
+          gsap.fromTo(
+            el,
+            {
+              left: `${fromX}%`,
+              top: `${fromY}%`,
+              xPercent: -50,
+              yPercent: -50,
+              rotation: fromRotate,
+              scale: targetScale * 0.9,
+              opacity: 0,
+            },
+            {
+              left: `${toX}%`,
+              top: `${toY}%`,
+              xPercent: -50,
+              yPercent: -50,
+              rotation: toRotate,
+              scale: targetScale,
+              opacity: 1,
+              duration: 1.2,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 95%",
+                end: "bottom 40%",
+                scrub: 1.4,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        });
+      });
+      ScrollTrigger.refresh();
+    },
+    { scope: containerRef, dependencies: [SECTIONS], revertOnUpdate: true },
+  );
+
   return (
-    <>
-      {[{ title: "" }, { title: "" }, { title: "" }].map((c, i) => (
+    <div ref={containerRef}>
+      {SECTIONS.map((c, i) => (
         <section
           key={i}
-          className={`w-dvw h-dvh flex p-6 items-center justify-center gap-6`}
+          className="section2-item relative w-dvw h-dvh flex p-6 items-center justify-center gap-6 overflow-x-clip"
           style={{
             marginTop: `${31 - i}vh`,
             marginBottom: `${31 - i}vh`,
           }}
         >
           <div className="min-w-0 flex-2 flex flex-col gap-6">
-            <h1 className="text-6xl">title</h1>
+            <h1 className="text-6xl">{c.title}</h1>
             <span className="text-lg block">
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
               ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam
@@ -21,9 +235,41 @@ export function Section2() {
               quasi dolore nulla. Dignissimos.
             </span>
           </div>
-          <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl" />
+          <div className="relative w-full h-full min-w-0 flex-3 rounded-xl overflow-visible">
+            {c.polaroid.map((p, pi) => (
+              <div
+                key={pi}
+                className="section2-polaroid absolute w-56 sm:w-64 bg-white shadow-black/30 p-3 pb-9 shadow-[0px_0px_48px] will-change-transform"
+                data-from-rotate={p.from.rotateZ}
+                data-from-x={p.from.x}
+                data-from-y={p.from.y}
+                data-scale={p.scale}
+                data-to-rotate={p.to.rotateZ}
+                data-to-x={p.to.x}
+                data-to-y={p.to.y}
+                style={{
+                  left: `${p.to.x}%`,
+                  top: `${p.to.y}%`,
+                }}
+              >
+                <div
+                  className={`w-full bg-zinc-900 overflow-hidden ${
+                    p.aspect === "square" ? "aspect-square" : "aspect-video"
+                  }`}
+                >
+                  {p.image && (
+                    <img
+                      alt={`${c.title} ${pi + 1}`}
+                      className="w-full h-full object-cover"
+                      src={p.image}
+                    />
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       ))}
-    </>
+    </div>
   );
 }
