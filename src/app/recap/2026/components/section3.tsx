@@ -14,8 +14,29 @@ export function Section3() {
 
   useGSAP(
     () => {
+      const videoSources = gsap.utils.toArray<HTMLElement>(
+        '[aria-label="video-source"]',
+      );
+      gsap.set(videoSources, { opacity: 0 });
+
       const sections = gsap.utils.toArray<HTMLElement>(".section3-item");
-      sections.forEach((section) => {
+      sections.forEach((section, i) => {
+        const videoSource = videoSources[i];
+        if (videoSource) {
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: section,
+                start: "top 52%",
+                end: "bottom 48%",
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            })
+            .to(videoSource, { opacity: 1, duration: 0.33, ease: "power2.out" })
+            .to(videoSource, { opacity: 1, duration: 0.34 })
+            .to(videoSource, { opacity: 0, duration: 0.33, ease: "power2.in" });
+        }
         const titleEl = section.querySelector<HTMLElement>(".section3-title");
         if (titleEl) {
           gsap.fromTo(
@@ -61,9 +82,24 @@ export function Section3() {
 
   return (
     <div ref={containerRef}>
-      <div className="h-[500dvh]">
-        <div className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl">
+      <div className="h-[480dvh]">
+        <div
+          aria-label="video-backdrop"
+          className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl overflow-hidden"
+        >
           <div className="absolute inset-0 z-10 bg-linear-90 from-black/80 to-transparent" />
+          <div aria-label="video-source" className="absolute inset-0 opacity-0">
+            <div className="bg-amber-600 size-full" />
+          </div>
+          <div aria-label="video-source" className="absolute inset-0 opacity-0">
+            <div className="bg-emerald-600 size-full" />
+          </div>
+          <div aria-label="video-source" className="absolute inset-0 opacity-0">
+            <div className="bg-sky-600 size-full" />
+          </div>
+          <div aria-label="video-source" className="absolute inset-0 opacity-0">
+            <div className="bg-indigo-600 size-full" />
+          </div>
         </div>
         {[
           { title: "title1" },
