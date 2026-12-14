@@ -27,7 +27,6 @@ function Page() {
   }, []);
 
   const [targetTime, setTargetTime] = React.useState<number>(initialTarget);
-  const [clockOffset, setClockOffset] = React.useState<number>(0);
   const [timeleft, setTimeleft] = React.useState<number>(
     () => initialTarget - Date.now(),
   );
@@ -39,12 +38,10 @@ function Page() {
 
     fetch("/api/countdown", { cache: "no-store" })
       .then((res) => res.json())
-      .then((data: { targetTime: number; serverNow: number }) => {
-        if (!active || !data?.targetTime || !data?.serverNow) return;
-        const offset = data.serverNow - Date.now();
-        const remaining = data.targetTime - (Date.now() + offset);
+      .then((data: { targetTime: number }) => {
+        if (!active || !data?.targetTime) return;
+        const remaining = data.targetTime - Date.now();
 
-        setClockOffset(offset);
         setTargetTime(data.targetTime);
         setTimeleft(remaining);
         setIsCompleted(remaining <= 0);
@@ -201,7 +198,6 @@ function Page() {
                   <Countdown
                     key={targetTime}
                     date={targetTime}
-                    now={() => Date.now() + clockOffset}
                     renderer={CountdownRenderer}
                     onComplete={onCountdownComplete}
                     onTick={(d) => {

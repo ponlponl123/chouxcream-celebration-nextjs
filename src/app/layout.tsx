@@ -43,7 +43,7 @@ export default function RootLayout({
     <html
       suppressHydrationWarning
       className={cn(
-        "font-mono dark left-0 top-0 w-dvw",
+        "font-mono **:dark! left-0 top-0 w-dvw",
         jetbrainsMono.variable,
       )}
       lang="en"

@@ -2,18 +2,25 @@
 
 export function Section3() {
   return (
-    <>
-      {[{ title: "" }, { title: "" }, { title: "" }].map((c, i) => (
+    <div className="h-[500dvh]">
+      <div className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl">
+        <div className="absolute inset-0 z-10 bg-linear-90 from-black/80 to-transparent" />
+      </div>
+      {[
+        { title: "title1" },
+        { title: "title2" },
+        { title: "title3" },
+        { title: "title4" },
+      ].map((c, i) => (
         <section
           key={i}
-          className={`w-dvw h-dvh flex p-6 items-center justify-center gap-6`}
+          className={`absolute w-dvw h-dvh flex p-12 items-center justify-center gap-6`}
           style={{
-            marginTop: `${31 - i}vh`,
-            marginBottom: `${31 - i}vh`,
+            marginTop: `${100 * (i - 0.5)}vh`,
           }}
         >
-          <div className="min-w-0 flex-2 flex flex-col gap-6">
-            <h1 className="text-6xl">title</h1>
+          <div className="min-w-0 max-w-2xl mr-auto flex flex-col gap-6">
+            <h1 className="text-6xl">{c.title}</h1>
             <span className="text-lg block">
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
               ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam
@@ -21,9 +28,8 @@ export function Section3() {
               quasi dolore nulla. Dignissimos.
             </span>
           </div>
-          <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl" />
         </section>
       ))}
-    </>
+    </div>
   );
 }

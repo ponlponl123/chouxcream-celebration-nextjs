@@ -23,6 +23,9 @@ import HeroLanding from "./components/hero-landing";
 import { Section1 } from "./components/section1";
 import { Section2 } from "./components/section2";
 import { Section3 } from "./components/section3";
+import { Section4 } from "./components/section4";
+import { Section5 } from "./components/section5";
+import { Section6 } from "./components/section6";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
@@ -220,6 +223,18 @@ function Page() {
             <div aria-label="Quote &amp; Meme Board" id="section-3">
               <Section3 />
             </div>
+            <div aria-label="Growth Comparison" id="section-4">
+              <Section4 />
+            </div>
+            <div aria-label="Content Mix" id="section-5">
+              <Section5 />
+            </div>
+            <div
+              aria-label="Top 2026 Highlights by Views / Stream Length"
+              id="section-6"
+            >
+              <Section6 />
+            </div>
             <section
               key="section-stats"
               className="w-full py-12 z-10 apply-default-transition"
@@ -333,6 +348,7 @@ function Page() {
                 </p>
                 <Button
                   as={Link}
+                  className="no-underline"
                   color="warning"
                   href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
                   radius="full"
@@ -359,6 +375,7 @@ function Page() {
                 </p>
                 <Button
                   as={Link}
+                  className="no-underline"
                   color="warning"
                   href={"http://localhost:3002/recap/2025"}
                   radius="full"
@@ -386,43 +403,6 @@ function Page() {
             <HeartIcon weight="fill" />
           </motion.div>
         ))}
-      </AnimatePresence>
-      <AnimatePresence>
-        {selectedMemory && (
-          <motion.div
-            key="memory-modal"
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur"
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-            onClick={() => setSelectedMemory(null)}
-          >
-            <motion.div
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              className="relative bg-black/80 border border-white/10 rounded-lg max-w-lg w-[90%] p-4"
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img
-                alt={selectedMemory.name}
-                className="w-full rounded-md mb-4"
-                src={selectedMemory.img}
-              />
-              <p className="text-white font-semibold mb-4 text-center">
-                {selectedMemory.name}
-              </p>
-              <Button
-                className="mx-auto block"
-                color="warning"
-                size="sm"
-                onPress={() => setSelectedMemory(null)}
-              >
-                Close
-              </Button>
-            </motion.div>
-          </motion.div>
-        )}
       </AnimatePresence>
     </div>
   );
