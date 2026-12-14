@@ -1,6 +1,6 @@
 @Library('ci-cd-jenkins-lib@main') _
 
-standardAppPipelineManaged_v2(
+standardAppPipelineManaged_v3(
     appName: 'chouxcream-celebration-nextjs',
     orgName: 'ponlponl123',
 

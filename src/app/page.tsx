@@ -17,37 +17,49 @@ import {
 import GhostFibers from "@/components/GhostFibers";
 
 function Page() {
-  const initialTarget = React.useMemo(() => {
-    const year = getBangkokYear();
-
-    return process.env.NODE_ENV === "development" &&
-      process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
-      ? dateBuilder(year, debugDate).getTime()
-      : getNextCelebrationDate().getTime();
-  }, []);
-
-  const [targetTime, setTargetTime] = React.useState<number>(initialTarget);
-  const [timeleft, setTimeleft] = React.useState<number>(
-    () => initialTarget - Date.now(),
-  );
-  const [isCompleted, setIsCompleted] = React.useState<boolean>(timeleft <= 0);
-  const [showRecap, setShowRecap] = React.useState<boolean>(timeleft <= 0);
+  const [mounted, setMounted] = React.useState(false);
+  const [targetTime, setTargetTime] = React.useState<number | null>(null);
+  const [syncVersion, setSyncVersion] = React.useState(0);
+  const clockOffsetRef = React.useRef<number>(0);
+  const [timeleft, setTimeleft] = React.useState<number>(Infinity);
+  const [isCompleted, setIsCompleted] = React.useState<boolean>(false);
+  const [showRecap, setShowRecap] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     let active = true;
+    const t0 = Date.now();
 
-    fetch("/api/countdown", { cache: "no-store" })
+    const applyTarget = (nextTarget: number, offset: number) => {
+      if (!active) return;
+      clockOffsetRef.current = offset;
+      const remaining = nextTarget - (Date.now() + offset);
+
+      setTargetTime(nextTarget);
+      setTimeleft(remaining);
+      setIsCompleted(remaining <= 0);
+      setShowRecap(remaining <= 0);
+      setSyncVersion((v) => v + 1);
+      setMounted(true);
+    };
+
+    fetch(`/api/countdown?t=${t0}`, { cache: "no-store" })
       .then((res) => res.json())
-      .then((data: { targetTime: number }) => {
-        if (!active || !data?.targetTime) return;
-        const remaining = data.targetTime - Date.now();
+      .then((data: { targetTime?: number; serverNow?: number }) => {
+        if (!data?.targetTime || !data?.serverNow) throw new Error("invalid");
+        const t1 = Date.now();
+        const estimatedServerNow = data.serverNow + (t1 - t0) / 2;
 
-        setTargetTime(data.targetTime);
-        setTimeleft(remaining);
-        setIsCompleted(remaining <= 0);
-        setShowRecap(remaining <= 0);
+        applyTarget(data.targetTime, estimatedServerNow - t1);
       })
-      .catch(() => {});
+      .catch(() => {
+        const fallbackTarget =
+          process.env.NODE_ENV === "development" &&
+          process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
+            ? dateBuilder(getBangkokYear(), debugDate).getTime()
+            : getNextCelebrationDate().getTime();
+
+        applyTarget(fallbackTarget, 0);
+      });
 
     return () => {
       active = false;
@@ -163,8 +175,9 @@ function Page() {
                     layoutId="countdown-description"
                     transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                   >
-                    Join us on Dec 22, {new Date().getFullYear()} for a special
-                    celebration!
+                    Join us on Dec 22,{" "}
+                    {targetTime ? getBangkokYear(targetTime) : 2026} for a
+                    special celebration!
                   </motion.h2>
                   <motion.a
                     key="countdown-link"
@@ -184,7 +197,7 @@ function Page() {
                   </motion.a>
                 </motion.div>
               )}
-              {!isCompleted && (
+              {mounted && targetTime !== null && !isCompleted && (
                 <motion.div
                   key="completionist"
                   animate={{ opacity: 1, scale: 1 }}
@@ -196,8 +209,9 @@ function Page() {
                   transition={{ duration: 1 }}
                 >
                   <Countdown
-                    key={targetTime}
+                    key={`${targetTime}-${syncVersion}`}
                     date={targetTime}
+                    now={() => Date.now() + clockOffsetRef.current}
                     renderer={CountdownRenderer}
                     onComplete={onCountdownComplete}
                     onTick={(d) => {

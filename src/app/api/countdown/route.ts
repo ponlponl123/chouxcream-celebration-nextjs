@@ -8,6 +8,7 @@ import {
 import { dateBuilder } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   const serverNow = Date.now();
@@ -28,7 +29,9 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "no-store, max-age=0",
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        Pragma: "no-cache",
+        "CDN-Cache-Control": "no-store",
       },
     },
   );
