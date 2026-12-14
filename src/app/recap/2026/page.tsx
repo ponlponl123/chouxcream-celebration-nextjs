@@ -8,7 +8,11 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
 import { TConductorInstance } from "react-canvas-confetti/dist/types/index";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
-import { GitMergeIcon, HeartIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  GitMergeIcon,
+  HeartIcon,
+  InfoIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 import { Button } from "@heroui/button";
@@ -26,11 +30,44 @@ import { Section3 } from "./components/section3";
 import { Section4 } from "./components/section4";
 import { Section5 } from "./components/section5";
 import { Section6 } from "./components/section6";
+import { FireworksBackground } from "@/components/animate-ui/backgrounds/fireworks";
+import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic";
+import { Section7 } from "./components/section7";
+import { StarIcon } from "@phosphor-icons/react/dist/ssr/Star";
+import HelpfulRating from "@/components/kokonutui/helpful-rating";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Button as UiButton } from "@/components/ui/button";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
   const [isContentReady, setIsContentReady] = React.useState(false);
   const [isMailHovered, setIsMailHovered] = React.useState(false);
+  const [isRatingOpen, setIsRatingOpen] = React.useState(false);
+  const pageEnteredAtRef = useRef<number>(Date.now());
+
+  React.useEffect(() => {
+    pageEnteredAtRef.current = Date.now();
+    try {
+      if (!sessionStorage.getItem("cc_site_start")) {
+        sessionStorage.setItem("cc_site_start", String(Date.now()));
+      }
+      const raw = sessionStorage.getItem("cc_path_history");
+      const history: string[] = raw ? JSON.parse(raw) : [];
+      const currentPath = window.location.pathname;
+      if (history[history.length - 1] !== currentPath) {
+        history.push(currentPath);
+        sessionStorage.setItem(
+          "cc_path_history",
+          JSON.stringify(history.slice(-15)),
+        );
+      }
+    } catch {}
+  }, []);
   const [hearts, setHearts] = React.useState<
     { id: number; x: number; color: string }[]
   >([]);
@@ -235,6 +272,9 @@ function Page() {
             >
               <Section6 />
             </div>
+            <div aria-label="test" id="section-7">
+              <Section7 />
+            </div>
             <section
               key="section-stats"
               className="w-full py-12 z-10 apply-default-transition"
@@ -330,61 +370,174 @@ function Page() {
             </section>
             <section
               key="section-forcontributions"
-              className="h-max justify-items-center w-max mx-auto z-10 py-12 mt-56 mb-16 apply-default-transition grid grid-cols-1 md:grid-cols-2 relative"
+              className="relative w-dvw min-h-[50dvh] p-12 z-10 apply-default-transition"
             >
-              <div className="w-full max-w-xs p-6 flex flex-col items-start justify-start gap-4 bg-foreground/10 rounded-2xl max-md:rounded-b-none md:rounded-r-none">
-                <GitMergeIcon size={32} weight="fill" />
-                <motion.h2
-                  className="text-sm font-medium"
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                >
-                  มีส่วนร่วมในการสร้าง ChouxCream Celebration ในปีหน้า! 🎉
-                </motion.h2>
-                <p className="-mt-2 text-xs text-foreground/60">
-                  เรากำลังพัฒนา ChouxCream Recap ปี 2027 อยู่เลย, หากมีไอเดียเจ๋งๆ
-                  อย่าลังเลที่จะแชร์กับเรา!
-                </p>
+              <div className="absolute inset-0 mask-t-from-0 -z-1">
+                <FireworksBackground
+                  className="absolute inset-0"
+                  color={"white"}
+                  population={1}
+                />
+              </div>
+              <div className="mx-auto block w-max mt-56">
                 <Button
-                  as={Link}
-                  className="no-underline"
-                  color="warning"
-                  href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
-                  radius="full"
-                  rel="noreferrer"
-                  size="sm"
-                  target="_blank"
+                  className="bg-linear-60 from-amber-400 to-amber-500"
+                  onPress={() => setIsRatingOpen(true)}
                 >
-                  Fork เลย!
+                  <StarIcon size={16} weight="fill" />
+                  ให้คะแนนความพึงพอใจ และข้อเสนอแนะ
                 </Button>
               </div>
-              <div className="w-full max-w-xs p-6 flex flex-col items-start justify-start gap-4 bg-foreground/5 rounded-2xl max-md:rounded-t-none md:rounded-l-none">
-                <ConfettiIcon size={32} weight="fill" />
-                <motion.h2
-                  className="text-sm font-medium"
-                  initial={{ opacity: 0, y: 20 }}
-                  viewport={{ once: true }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                >
-                  ย้อนกลับไปดู ChouxCream Celebration 2025
-                </motion.h2>
-                <p className="-mt-2 text-xs text-foreground/60">
-                  เราได้สร้าง Recap ของปี 2025 ไว้แล้ว, หากคุณอยากย้อนกลับไปดูความทรงจำดีๆ
-                  สามารถเข้าไปดูได้เลย!
-                </p>
-                <Button
-                  as={Link}
-                  className="no-underline"
-                  color="warning"
-                  href={"http://localhost:3002/recap/2025"}
-                  radius="full"
-                  size="sm"
-                  variant="flat"
-                >
-                  ไปเลย!
-                </Button>
-              </div>
+              <Dialog open={isRatingOpen} onOpenChange={setIsRatingOpen}>
+                <DialogContent className="sm:max-w-sm bg-zinc-900">
+                  <HelpfulRating
+                    className="bg-transparent! border-0 m-auto"
+                    onSubmit={async (feedback) => {
+                      const now = Date.now();
+                      let siteStart = now;
+                      let pathHistory: string[] = [window.location.pathname];
+                      try {
+                        siteStart = Number(
+                          sessionStorage.getItem("cc_site_start") || now,
+                        );
+                        const raw = sessionStorage.getItem("cc_path_history");
+                        if (raw) pathHistory = JSON.parse(raw);
+                      } catch {}
+
+                      let gpu = "unknown";
+                      try {
+                        const canvas = document.createElement("canvas");
+                        const gl =
+                          canvas.getContext("webgl") ||
+                          canvas.getContext("experimental-webgl");
+                        if (gl && gl instanceof WebGLRenderingContext) {
+                          const dbg = gl.getExtension(
+                            "WEBGL_debug_renderer_info",
+                          );
+                          gpu = dbg
+                            ? String(
+                                gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL),
+                              )
+                            : String(gl.getParameter(gl.RENDERER));
+                        }
+                      } catch {}
+
+                      const meta = {
+                        pathname: window.location.pathname,
+                        siteDurationMs: Math.max(0, now - siteStart),
+                        pageDurationMs: Math.max(
+                          0,
+                          now - pageEnteredAtRef.current,
+                        ),
+                        pathHistory,
+                        cpuCores: navigator.hardwareConcurrency ?? null,
+                        ramGb:
+                          (
+                            navigator as Navigator & {
+                              deviceMemory?: number;
+                            }
+                          ).deviceMemory ?? null,
+                        gpu,
+                        screen: `${window.screen.width}x${window.screen.height} (dpr ${window.devicePixelRatio})`,
+                        viewport: `${window.innerWidth}x${window.innerHeight}`,
+                        language: navigator.language,
+                        timezone:
+                          Intl.DateTimeFormat().resolvedOptions().timeZone,
+                      };
+
+                      const res = await fetch("/api/feedback", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ ...feedback, meta }),
+                      });
+                      if (!res.ok) {
+                        const data = await res.json().catch(() => ({}));
+                        throw new Error(data?.error || "ส่งไม่สำเร็จ กรุณาลองใหม่");
+                      }
+                    }}
+                  />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="mx-auto inline-flex cursor-help items-center gap-1.5 rounded-full bg-zinc-800/60 px-3 py-1 text-xs text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200">
+                        <InfoIcon size={14} />
+                        ความเป็นส่วนตัว &amp; ข้อมูลที่แนบไป
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs text-xs leading-relaxed rounded-sm">
+                      ระบบจะแนบข้อมูลทางเทคนิคพื้นฐาน (เช่น ประเภทอุปกรณ์ ขนาดหน้าจอ
+                      และหน้าที่ใช้งานอยู่) เพื่อช่วยแก้บั๊กและป้องกันสแปมเท่านั้น — ไม่มีการเก็บชื่อ
+                      ตัวตน หรือข้อมูลส่วนตัวใดๆ และไม่นำไปเผยแพร่ต่อ 💛
+                    </TooltipContent>
+                  </Tooltip>
+                  <a
+                    className="mx-auto text-[11px] text-zinc-500 underline-offset-4 transition-colors hover:text-zinc-300 hover:underline"
+                    href="https://law.ponlponl123.com"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    เอกสารทางกฏหมาย
+                  </a>
+                </DialogContent>
+              </Dialog>
+              <Magnetic
+                className="h-max mx-auto justify-items-center w-max py-6 mt-16 mb-8 grid! grid-cols-1 md:grid-cols-2 z-10"
+                range={640}
+                strength={0.02}
+              >
+                <div className="w-full max-w-sm p-8 flex flex-col items-start justify-start gap-4 bg-zinc-900 rounded-2xl max-md:rounded-b-none md:rounded-r-none">
+                  <GitMergeIcon size={32} weight="fill" />
+                  <motion.h2
+                    className="text-lg font-medium"
+                    initial={{ opacity: 0, y: 20 }}
+                    viewport={{ once: true }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                  >
+                    มีส่วนร่วมในการสร้าง ChouxCream Celebration ในปีหน้า! 🎉
+                  </motion.h2>
+                  <p className="-mt-2 text-sm text-foreground/60">
+                    เรากำลังพัฒนา ChouxCream Recap ปี 2027 อยู่เลย, หากมีไอเดียเจ๋งๆ
+                    อย่าลังเลที่จะแชร์กับเรา!
+                  </p>
+                  <Button
+                    as={Link}
+                    className="no-underline"
+                    color="warning"
+                    href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
+                    radius="full"
+                    rel="noreferrer"
+                    size="md"
+                    target="_blank"
+                  >
+                    Fork เลย!
+                  </Button>
+                </div>
+                <div className="w-full max-w-sm p-8 flex flex-col items-start justify-start gap-4 bg-muted rounded-2xl max-md:rounded-t-none md:-ml-7">
+                  <ConfettiIcon size={32} weight="fill" />
+                  <motion.h2
+                    className="text-lg font-medium"
+                    initial={{ opacity: 0, y: 20 }}
+                    viewport={{ once: true }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                  >
+                    ย้อนกลับไปดู ChouxCream Celebration 2025
+                  </motion.h2>
+                  <p className="-mt-2 text-sm text-foreground/60">
+                    เราได้สร้าง Recap ของปี 2025 ไว้แล้ว,
+                    หากคุณอยากย้อนกลับไปดูความทรงจำดีๆ สามารถเข้าไปดูได้เลย!
+                  </p>
+                  <Button
+                    as={Link}
+                    className="no-underline"
+                    color="warning"
+                    href={"http://localhost:3002/recap/2025"}
+                    radius="full"
+                    size="md"
+                    variant="flat"
+                  >
+                    ไปเลย!
+                  </Button>
+                </div>
+              </Magnetic>
             </section>
           </div>
         )}

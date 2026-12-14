@@ -27,7 +27,7 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
           <RecapSelector />
           <span className="text-sm text-foreground/20 mt-3">หรือ</span>
           <div className="flex flex-col items-center justify-center mt-3 gap-3">
-            <Link href="/">
+            <Link href="/" className="no-underline">
               <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                 <HouseIcon className="mr-2" size={16} weight="fill" />
                 กลับหน้าแรก
@@ -69,7 +69,7 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
             <span className="text-sm text-foreground/20">(เวลาประเทศไทย)</span>
           </p>
           <div className="flex flex-col items-center justify-center mt-6 gap-3">
-            <Link href="/">
+            <Link href="/" className="no-underline">
               <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                 <TimerIcon className="mr-2" size={16} weight="fill" />
                 นับถอยหลัง
@@ -85,13 +85,13 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
     <main>
       <div className="flex flex-col items-center justify-center h-screen p-3">
         <img alt="ChouxCreamii Nani" src="/1261930658469777519.webp" />
-        <h1 className="text-4xl font-bold mt-4 text-center">ยังก่อนฉี่ ชึบๆ</h1>
+        <h1 className="text-4xl font-bold mt-4 text-center">ยังก่อนชี่ ชึบๆ</h1>
         <p className="text-xl mt-2 text-center">
           หน้านี้จะเปิดให้เข้าชมหลังจากวันที่{" "}
           {targetDate.toLocaleDateString("th-TH", { dateStyle: "long" })}
         </p>
         <div className="flex flex-col items-center justify-center mt-6 gap-3">
-          <Link href="/">
+          <Link href="/" className="no-underline">
             <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
               <HouseIcon className="mr-2" size={16} weight="fill" />
               กลับหน้าแรก

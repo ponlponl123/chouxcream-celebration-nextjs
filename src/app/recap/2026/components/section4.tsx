@@ -7,7 +7,7 @@ export function Section4() {
     >
       <div className="min-w-0 flex flex-col gap-6">
         <h1 className="text-6xl">
-          การเปรียบเทียบการเติบโต
+          เปรียบเทียบการเติบโต
           <br />
           ในปี 2025 กับปี 2026
         </h1>

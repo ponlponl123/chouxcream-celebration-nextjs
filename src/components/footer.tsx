@@ -14,16 +14,34 @@ import { twMerge } from "tailwind-merge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 import { Dock, DockIcon } from "@/components/ui/dock";
+import {
+  debugDate,
+  getBangkokYear,
+  getNextCelebrationDate,
+} from "@/config/date";
+import { dateBuilder } from "@/lib/utils";
 
 export const RecapSelector = () => {
   const pathname = usePathname();
   const isRecapPage = pathname.startsWith("/recap/");
+  const currentYear = getBangkokYear();
+  const envTime = process.env.NEXT_PUBLIC_COUNTDOWN_TIME;
+  const activeTarget = envTime
+    ? new Date(envTime).getTime()
+    : process.env.NODE_ENV === "development" &&
+        process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
+      ? dateBuilder(currentYear, debugDate).getTime()
+      : getNextCelebrationDate().getTime();
+  const latestRecapYear =
+    Date.now() >= activeTarget
+      ? currentYear + 1
+      : Math.max(currentYear, getBangkokYear(activeTarget));
   const RecapYear = isRecapPage
     ? pathname.split("/recap/")[1]
     : pathname === "/"
-      ? String(new Date().getFullYear())
+      ? String(currentYear)
       : null;
-  const totalRecapCount = new Date().getFullYear() - 2025 + 1;
+  const totalRecapCount = Math.max(1, latestRecapYear - 2025 + 1);
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
@@ -35,7 +53,7 @@ export const RecapSelector = () => {
             RecapYear === String(2025 + index) &&
               "bg-amber-400 text-white pointer-events-none",
           )}
-          href={index === totalRecapCount - 1 ? "/" : `/recap/${2025 + index}`}
+          href={2025 + index === currentYear ? "/" : `/recap/${2025 + index}`}
         >
           <span>{2025 + index}</span>
         </Link>

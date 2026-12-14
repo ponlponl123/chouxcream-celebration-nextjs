@@ -9,6 +9,7 @@
     "lint": "eslint --fix"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.5.1",
     "@eslint/compat": "^2.1.1",
     "@gsap/react": "^2.1.2",
     "@heroui/accordion": "2.2.29",
@@ -61,10 +62,12 @@
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cn": "^0.5.2",
     "framer-motion": "^15.0.2",
     "gsap": "^3.13.0",
     "gsap-trial": "^3.13.0",
     "intl-messageformat": "12.2.1",
+    "lucide-react": "^1.91.0",
     "motion": "^15.0.2",
     "next": "^16.5.1",
     "next-themes": "0.4.6",
