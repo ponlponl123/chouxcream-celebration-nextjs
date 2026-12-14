@@ -1,6 +1,13 @@
 "use client";
 
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
 import DriftWall from "@/components/DriftWall";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const items = [
   {
@@ -21,9 +28,60 @@ const items = [
 ];
 
 export function Section6() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const titleEl = section.querySelector<HTMLElement>(".section6-title");
+      if (titleEl) {
+        gsap.fromTo(
+          titleEl,
+          { y: 164 },
+          {
+            y: -164,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
+
+      const descEl = section.querySelector<HTMLElement>(".section6-desc");
+      if (descEl) {
+        gsap.fromTo(
+          descEl,
+          { y: 120 },
+          {
+            y: -120,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
+
+      ScrollTrigger.refresh();
+    },
+    { scope: sectionRef, revertOnUpdate: true },
+  );
+
   return (
     <section
-      className={`w-dvw h-dvh flex p-16 items-center justify-center gap-6 relative`}
+      ref={sectionRef}
+      className="w-dvw h-dvh flex p-16 items-center justify-center gap-6 relative"
     >
       <div className="absolute inset-0 mask-t-from-0 mask-b-from-0">
         <DriftWall
@@ -52,8 +110,10 @@ export function Section6() {
       </div>
       <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl" />
       <div className="min-w-0 flex-2 flex flex-col gap-6">
-        <h1 className="text-6xl">ไฮไลท์ยอดนิยมประจำปี 2026 ตามจำนวนการดู</h1>
-        <span className="text-lg block">
+        <h1 className="section6-title text-6xl will-change-transform">
+          ไฮไลท์ยอดนิยมประจำปี 2026 ตามจำนวนการดู
+        </h1>
+        <span className="section6-desc text-lg block will-change-transform">
           Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
           ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam rerum
           harum aliquid, eum placeat ea exercitationem iusto culpa quasi dolore

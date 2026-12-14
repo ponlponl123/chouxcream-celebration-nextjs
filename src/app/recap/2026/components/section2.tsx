@@ -167,6 +167,44 @@ export function Section2() {
     () => {
       const sections = gsap.utils.toArray<HTMLElement>(".section2-item");
       sections.forEach((section) => {
+        const titleEl = section.querySelector<HTMLElement>(".section2-title");
+        if (titleEl) {
+          gsap.fromTo(
+            titleEl,
+            { y: 164 },
+            {
+              y: -164,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+
+        const descEl = section.querySelector<HTMLElement>(".section2-desc");
+        if (descEl) {
+          gsap.fromTo(
+            descEl,
+            { y: 128 },
+            {
+              y: -128,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+
         const polaroids =
           section.querySelectorAll<HTMLElement>(".section2-polaroid");
         polaroids.forEach((el, pi) => {
@@ -227,8 +265,10 @@ export function Section2() {
           }}
         >
           <div className="min-w-0 flex-2 flex flex-col gap-6">
-            <h1 className="text-6xl">{c.title}</h1>
-            <span className="text-lg block">
+            <h1 className="section2-title text-6xl will-change-transform">
+              {c.title}
+            </h1>
+            <span className="section2-desc text-lg block will-change-transform">
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
               ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam
               rerum harum aliquid, eum placeat ea exercitationem iusto culpa

@@ -1,10 +1,66 @@
 "use client";
 
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
 import CircularGallery from "@/components/CircularGallery";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Section3() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const sections = gsap.utils.toArray<HTMLElement>(".section3-item");
+      sections.forEach((section) => {
+        const titleEl = section.querySelector<HTMLElement>(".section3-title");
+        if (titleEl) {
+          gsap.fromTo(
+            titleEl,
+            { y: -90 },
+            {
+              y: 90,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+
+        const descEl = section.querySelector<HTMLElement>(".section3-desc");
+        if (descEl) {
+          gsap.fromTo(
+            descEl,
+            { y: -120 },
+            {
+              y: 120,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+      });
+      ScrollTrigger.refresh();
+    },
+    { scope: containerRef, revertOnUpdate: true },
+  );
+
   return (
-    <>
+    <div ref={containerRef}>
       <div className="h-[500dvh]">
         <div className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl">
           <div className="absolute inset-0 z-10 bg-linear-90 from-black/80 to-transparent" />
@@ -17,14 +73,16 @@ export function Section3() {
         ].map((c, i) => (
           <section
             key={i}
-            className={`absolute w-dvw h-dvh flex p-12 items-center justify-center gap-6`}
+            className="section3-item absolute w-dvw h-dvh flex p-12 items-center justify-center gap-6"
             style={{
               marginTop: `${100 * (i - 0.5)}vh`,
             }}
           >
             <div className="min-w-0 max-w-2xl mr-auto flex flex-col gap-6">
-              <h1 className="text-6xl">{c.title}</h1>
-              <span className="text-lg block">
+              <h1 className="section3-title text-6xl will-change-transform">
+                {c.title}
+              </h1>
+              <span className="section3-desc text-lg block will-change-transform">
                 Lorem ipsum dolor, sit amet consectetur adipisicing elit.
                 Dolores ipsum totam necessitatibus eius, qui blanditiis dolorum
                 aliquam rerum harum aliquid, eum placeat ea exercitationem iusto
@@ -57,6 +115,6 @@ export function Section3() {
           intro
         />
       </div>
-    </>
+    </div>
   );
 }
