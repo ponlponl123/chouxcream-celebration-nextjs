@@ -24,7 +24,8 @@ const SECTIONS = [
           y: 42,
           rotateZ: 6,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260909-qkSx1sJfkIo-live-995.jpg",
         aspect: "square",
         scale: 0.9,
       },
@@ -39,7 +40,8 @@ const SECTIONS = [
           y: 58,
           rotateZ: -18,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261207-ttaLqvDndLo-live-804.jpg",
         aspect: "square",
         scale: 1.3,
       },
@@ -61,7 +63,8 @@ const SECTIONS = [
           y: 72,
           rotateZ: -3,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260624-Z-RXhmWdHH0-live-0.jpg",
         aspect: "square",
         scale: 0.9,
       },
@@ -76,7 +79,8 @@ const SECTIONS = [
           y: 40,
           rotateZ: -6,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260414-aJpBj\_cTgoI-vid-237.jpg",
         aspect: "video",
         scale: 2,
       },
@@ -91,7 +95,8 @@ const SECTIONS = [
           y: 66,
           rotateZ: 5,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260110-sJGtTP-IT5c-vid-1865.jpg",
         aspect: "video",
         scale: 1.2,
       },
@@ -113,7 +118,8 @@ const SECTIONS = [
           y: 72,
           rotateZ: -3,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261009-BCy8eNiu314-live-1490.jpg",
         aspect: "square",
         scale: 0.9,
       },
@@ -128,7 +134,8 @@ const SECTIONS = [
           y: 40,
           rotateZ: -3,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260315-eAFCSI3KAuI-live-133.jpg",
         aspect: "square",
         scale: 1.3,
       },
@@ -143,7 +150,8 @@ const SECTIONS = [
           y: 77,
           rotateZ: 5,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-4F4-eB5_EAQ-live-1280.jpg",
         aspect: "video",
         scale: 1.2,
       },
@@ -158,7 +166,8 @@ const SECTIONS = [
           y: 57,
           rotateZ: 23,
         },
-        image: undefined,
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260708-Q-3bB1OsAYo-live-240.jpg",
         aspect: "video",
         scale: 0.9,
       },
@@ -304,6 +313,7 @@ export function Section2() {
                     <img
                       alt={`${c.title} ${pi + 1}`}
                       className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
                       src={p.image}
                     />
                   )}

@@ -780,6 +780,7 @@ const HalftoneReveal = ({
 
     const image = new Image();
     image.crossOrigin = 'anonymous';
+    image.referrerPolicy = 'no-referrer';
     image.decoding = 'async';
     image.onload = () => {
       if (!alive) return;

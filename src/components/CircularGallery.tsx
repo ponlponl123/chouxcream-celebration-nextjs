@@ -532,6 +532,7 @@ const CircularGallery = ({
       textures.set(url, entry);
       const image = new Image();
       image.crossOrigin = 'anonymous';
+      image.referrerPolicy = 'no-referrer';
       image.decoding = 'async';
       image.onload = () => {
         if (!textures.has(url)) return;
@@ -758,8 +759,13 @@ const CircularGallery = ({
           const edge = fade(cssX / view.width) * fade(1 - cssX / view.width);
           entry.el.style.fontSize = `${size}px`;
           entry.el.style.color = s.textColor;
+          entry.el.style.whiteSpace = "nowrap";
+          entry.el.style.maxWidth = `${Math.max(40, card.w * 0.88)}px`;
+          entry.el.style.overflow = "hidden";
+          entry.el.style.textOverflow = "ellipsis";
           entry.el.style.transform = `translate(${cssX}px, ${cssY}px) translate(-50%, -50%) rotate(${-card.angle}rad)`;
-          entry.el.style.opacity = String(card.alpha * card.labelAlpha * mix(edge, 1, card.focus));
+          const focusAlpha = clamp((card.focus - 0.7) / 0.3, 0, 1);
+          entry.el.style.opacity = String(card.alpha * card.labelAlpha * focusAlpha);
         });
       }
       pool.forEach(entry => {

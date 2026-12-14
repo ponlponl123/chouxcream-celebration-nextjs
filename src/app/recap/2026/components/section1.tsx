@@ -9,26 +9,26 @@ import {
 
 import MorphSlider from "@/components/MorphSlider";
 
+const THUMB_BASE =
+  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg";
+
 const items = [
   {
-    image:
-      "https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=1600&auto=format&fit=crop",
+    image: `${THUMB_BASE}/20261213-WmQhqWGokN8-live-541.jpg`,
     caption: "One",
     title: "ภารกิจจัดห้องที่ไม่มีวันจบ",
     description:
       "ปีที่ตั้งใจจะจัดห้องรูหนูขนาด 110 เซนติเมตรให้เป็นระเบียบสักที แต่สุดท้ายก็มัวแต่ขุดสมบัติที่ทำหายไปทั้งโฟมล้างหน้า ผ้ากันเปื้อนเนียโกะเซนเซ ยันถุงเท้าข้างเดียว จบไลฟ์ตอนเที่ยงคืนด้วยการเคลียร์ทางเดินไประเบียงได้นิดนึง—แล้วก็กลับมารกใหม่เหมือนเดิม",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1781499455083-6ccc3beb20cd?q=80&w=1600&auto=format&fit=crop",
+    image: `${THUMB_BASE}/20261129-beLzwg3a1ig-live-249.jpg`,
     caption: "Two",
     title: "พัสดุทางเรือ 24 กิโลจากไทย",
     description:
       "ศึกหนักประจำปีเริ่มตั้งแต่แกะกล่องเสบียงทางเรือหนัก 24 กิโลกรัมที่ขนของจากไทยมาญี่ปุ่น ต่อด้วยไลฟ์นั่งชอปออนไลน์ทั้งที่ยังมึนคาเฟอีนจากคาราเมลมัคคิอาโต้ เพื่อตามหาราวแขวนผ้าตัว L กับกล่องใต้เตียงมาช่วยชีวิตพื้นที่ในห้อง",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1776394254711-4a0d7345269a?q=80&w=1600&auto=format&fit=crop",
+    image: `${THUMB_BASE}/20261023-11oYcruK18I-live-539.jpg`,
     caption: "Three",
     title: "ครัวคุณชู & ชูชวนชิม",
     description:

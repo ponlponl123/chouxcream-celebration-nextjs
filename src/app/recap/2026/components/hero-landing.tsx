@@ -224,7 +224,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 18,
                   rotateZ: -12,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260528-_WuHxKes44A-live-280.jpg",
                 aspect: "square",
               },
               {
@@ -238,7 +239,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 64,
                   rotateZ: 12,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260911-6Si7e7qmgmA-live-1598.jpg",
                 aspect: "square",
                 scale: 1.04,
               },
@@ -253,7 +255,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 14,
                   rotateZ: 28,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261008-thM8EQ1vJ3o-live-1571.jpg",
                 aspect: "square",
                 scale: 0.94,
               },
@@ -268,7 +271,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 13,
                   rotateZ: 4,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260110-sJGtTP-IT5c-vid-1865.jpg",
                 aspect: "video",
                 scale: 0.78,
               },
@@ -283,7 +287,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 50,
                   rotateZ: -5,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260430-2qFYsZNLYLw-live-196.jpg",
                 aspect: "square",
                 scale: 0.95,
               },
@@ -298,7 +303,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 89,
                   rotateZ: -2,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-WcrMjCSDyYI-vid-204.jpg",
                 aspect: "video",
                 scale: 0.9,
               },
@@ -313,7 +319,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 46,
                   rotateZ: -16,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261029-hqrZu_yg2Ls-live-299.jpg",
                 aspect: "square",
               },
               {
@@ -327,7 +334,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 80,
                   rotateZ: 6,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260826-4aMAi9WsN-Q-live-168.jpg",
                 aspect: "video",
                 scale: 0.91,
               },
@@ -342,7 +350,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 77,
                   rotateZ: -3,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261125-oPnX5GJPrm4-live-154.jpg",
                 aspect: "square",
                 scale: 0.97,
               },
@@ -357,7 +366,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 70,
                   rotateZ: -8,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261129-beLzwg3a1ig-live-249.jpg",
                 aspect: "square",
               },
               {
@@ -371,7 +381,8 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   y: 42,
                   rotateZ: 4,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261011-dRP-gwEWWhs-live-774.jpg",
                 aspect: "square",
                 scale: 0.9,
               },
@@ -384,11 +395,12 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                 to: {
                   x: 43,
                   y: 49,
-                  rotateZ: -1,
+                  rotateZ: -2,
                 },
-                image: undefined,
+                image:
+                  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/YOUTUBE_28.png",
                 aspect: "video",
-                scale: 1.1,
+                scale: 1.24,
               },
             ].map((item, index) => {
               return (

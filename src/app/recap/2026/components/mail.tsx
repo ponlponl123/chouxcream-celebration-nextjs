@@ -103,12 +103,12 @@ function Mail({
           type: "chars",
         });
         await runAnim(dearSplit.chars, {
-          duration: 1,
+          duration: 1.2,
           y: 6,
           filter: "blur(4px)",
           autoAlpha: 0,
           stagger: 0.16,
-          delay: 0.64,
+          delay: 0.86,
         });
         if (!isActive) return;
         setIsMailDearWritten(true);
@@ -250,8 +250,8 @@ function Mail({
               <motion.a
                 key={"dear-thank-you-link-" + isMailDearWritten}
                 animate={isMailDearWritten ? { opacity: 1 } : {}}
-                className="text-amber-600 font-semibold hover:underline"
-                href="https://www.youtube.com/@ChouxCreamii"
+                className="text-amber-600 font-semibold hover:underline no-underline"
+                href="https://ponl.link/chouxcream-youtube?ref=choux-recap-2026-mail"
                 initial={{ opacity: 0 }}
                 rel="noreferrer"
                 target="_blank"
@@ -270,14 +270,16 @@ function Mail({
               <div className="inline mx-3" />
               สุขสันต์วันครบรอบ 3 ปีนะ! ขอบคุณสำหรับทุกรอยยิ้ม เสียงหัวเราะ
               <br />
-              และความอบอุ่นที่คอยมอบให้ กันมาตลอดทั้งปี 2026 ไม่ว่าจะไลฟ์ร้องเพลง
+              และความอบอุ่นที่คอยมอบให้ กันมาตลอดทั้งปี 2026 และที่ผ่านมา ไม่ว่าจะ
               <br />
-              เล่นเกมผี หรือทำอาหารดึกๆ ถึงจะไม่ได้โผล่ไปทักทายเลย
+              ไลฟ์ร้องเพลง เล่นเกมผี หรือทำอาหารดึกๆ ถึงจะไม่ได้โผล่ไปทักทายเลย
               <br />
-              ชูก็ทำให้วันธรรมดาของใครหลายๆคนมีความหมายขึ้นเสมอ
+              แต่รู้ไหม ชูทำให้วันธรรมดาของใครหลายๆคนมีความหมายขึ้นมากเลยนะ ㄟ(≧◇≦)ㄏ
               <br />
               <br />
-              ขอให้ชูมีความสุขมากๆ สุขภาพแข็งแรง สมหวังในทุกก้าวที่เลือกเดิน
+              ขอให้ชูมีความสุขมากๆ สุขภาพร่างกายแข็งแรง
+              <br />
+              สมดั่งใจปราฐนาในทุกก้าวที่เลือกเดิน
             </div>
             <br />
             <span
@@ -293,8 +295,8 @@ function Mail({
             <motion.a
               key={"closing-thank-you-link-" + isMailClosingWritten}
               animate={isMailClosingWritten ? { opacity: 1, y: 0 } : {}}
-              className="text-amber-600 font-semibold hover:underline"
-              href="https://ponlponl123.com"
+              className="text-amber-600 font-semibold hover:underline no-underline"
+              href="https://ponl.link/?ref=choux-recap-2026-mail"
               initial={{ opacity: 0, y: -12 }}
               rel="noreferrer"
               target="_blank"

@@ -390,6 +390,7 @@ class MorphEngine {
       const img = new Image();
 
       img.crossOrigin = "anonymous";
+      img.referrerPolicy = "no-referrer";
       img.src = item.image;
       img.onload = () => {
         const texture = new Texture(this.gl, { generateMipmaps: false });
