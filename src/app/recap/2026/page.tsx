@@ -265,7 +265,11 @@ function Page() {
             <div aria-label="Special Moments" id="section-2">
               <Section2 />
             </div>
-            <div aria-label="Quote &amp; Meme Board" id="section-3">
+            <div
+              aria-label="Quote &amp; Meme Board"
+              className="z-1"
+              id="section-3"
+            >
               <Section3 />
             </div>
             <div aria-label="Growth Comparison" id="section-4">

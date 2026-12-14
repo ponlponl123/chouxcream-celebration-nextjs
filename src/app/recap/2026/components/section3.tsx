@@ -23,7 +23,7 @@ export function Section3() {
       const videoSources = gsap.utils.toArray<HTMLElement>(
         '[aria-label="video-source"]',
       );
-      gsap.set(videoSources, { opacity: 0 });
+      gsap.set(videoSources, { opacity: 0, scale: 1 });
 
       const sections = gsap.utils.toArray<HTMLElement>(".section3-item");
       sections.forEach((section, i) => {
@@ -39,9 +39,19 @@ export function Section3() {
                 invalidateOnRefresh: true,
               },
             })
-            .to(videoSource, { opacity: 1, duration: 0.33, ease: "power2.out" })
-            .to(videoSource, { opacity: 1, duration: 0.34 })
-            .to(videoSource, { opacity: 0, duration: 0.33, ease: "power2.in" });
+            .to(videoSource, {
+              opacity: 1,
+              scale: 1.06,
+              duration: 0.33,
+              ease: "power2.out",
+            })
+            .to(videoSource, { opacity: 1, scale: 1.08, duration: 0.34 })
+            .to(videoSource, {
+              opacity: 0,
+              scale: 1.11,
+              duration: 0.33,
+              ease: "power2.in",
+            });
         }
         const titleEl = section.querySelector<HTMLElement>(".section3-title");
         if (titleEl) {
@@ -96,37 +106,57 @@ export function Section3() {
           aria-label="video-backdrop"
           className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl overflow-hidden"
         >
-          <div className="absolute inset-0 z-10 bg-linear-90 from-black/90 to-transparent" />
-          <div aria-label="video-source" className="absolute inset-0 opacity-0">
-            <img
-              alt="ไลฟ์แนวตั้งสุดปั่น"
+          <div className="absolute inset-0 z-10 bg-linear-90 from-15% to-120% from-black/95 to-transparent" />
+          <div
+            aria-label="video-source"
+            className="absolute inset-0 opacity-0 blur-[2px]"
+          >
+            <video
+              autoPlay
               className="size-full object-cover"
-              referrerPolicy="no-referrer"
-              src={`${EVENT_BASE}/Screenshot 2026-12-15 043243.png`}
+              loop
+              muted
+              playsInline
+              src="https://static.ponlponl123.com/h.264/chouxproject/recap/2026/Sequence%2001.mp4"
             />
           </div>
-          <div aria-label="video-source" className="absolute inset-0 opacity-0">
-            <img
-              alt="เมาคาราเมลมัคคิอาโต้ & อุเมชุอวกาศ"
+          <div
+            aria-label="video-source"
+            className="absolute inset-0 opacity-0 blur-[2px]"
+          >
+            <video
+              autoPlay
               className="size-full object-cover"
-              referrerPolicy="no-referrer"
-              src={`${EVENT_BASE}/Screenshot 2026-12-15 043540.png`}
+              loop
+              muted
+              playsInline
+              src="https://static.ponlponl123.com/h.264/chouxproject/recap/2026/Sequence%2002.mp4"
             />
           </div>
-          <div aria-label="video-source" className="absolute inset-0 opacity-0">
-            <img
-              alt="กระทงปืนใหญ่นีโออาร์มสตรองฯ"
+          <div
+            aria-label="video-source"
+            className="absolute inset-0 opacity-0 blur-[2px]"
+          >
+            <video
+              autoPlay
               className="size-full object-cover"
-              referrerPolicy="no-referrer"
-              src={`${EVENT_BASE}/Screenshot 2026-12-15 043729.png`}
+              loop
+              muted
+              playsInline
+              src="https://static.ponlponl123.com/h.264/chouxproject/recap/2026/Sequence%2003.mp4"
             />
           </div>
-          <div aria-label="video-source" className="absolute inset-0 opacity-0">
-            <img
-              alt="เล่นชิลๆ น่า & ไม้กลองนวดหลัง"
+          <div
+            aria-label="video-source"
+            className="absolute inset-0 opacity-0 blur-[2px]"
+          >
+            <video
+              autoPlay
               className="size-full object-cover"
-              referrerPolicy="no-referrer"
-              src={`${THUMB_BASE}/20260226-QNG6gE7MnpY-live-385.jpg`}
+              loop
+              muted
+              playsInline
+              src="https://static.ponlponl123.com/h.264/chouxproject/recap/2026/Sequence%2004.mp4"
             />
           </div>
         </div>
@@ -173,10 +203,10 @@ export function Section3() {
 
       <div
         style={{ height: "600px", position: "relative" }}
-        className="shadow-transparent shadow-[0px_9rem_32rem_12rem] hover:shadow-black transition-all duration-1000"
+        className="shadow-transparent shadow-[0px_9rem_32rem_12rem] hover:shadow-black transition-all duration-1000 z-10"
       >
         <span className="text-center mx-auto block translate-y-26 text-xl text-muted">
-          คลิกเพื่อดูแกลอรี่
+          กดเพื่อดูแกลเลอรี่ภาพ
         </span>
         <CircularGallery
           items={[
