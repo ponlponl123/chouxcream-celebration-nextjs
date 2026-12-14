@@ -171,7 +171,13 @@ export function Section3() {
         ))}
       </div>
 
-      <div style={{ height: "600px", position: "relative" }}>
+      <div
+        style={{ height: "600px", position: "relative" }}
+        className="shadow-transparent shadow-[0px_9rem_32rem_12rem] hover:shadow-black transition-all duration-1000"
+      >
+        <span className="text-center mx-auto block translate-y-26 text-xl text-muted">
+          คลิกเพื่อดูแกลอรี่
+        </span>
         <CircularGallery
           items={[
             {
@@ -187,24 +193,80 @@ export function Section3() {
               text: "Tier List ผักกกก",
             },
             {
-              image: `${EVENT_BASE}/6.png`,
-              text: "Tier List ผลม้ายยยยย",
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051742.png`,
+              text: "นอน",
             },
             {
               image: `${EVENT_BASE}/IMG_1016.jpg`,
               text: "",
             },
             {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051634.png`,
+              text: "Valentine's Event : ให้ช็อคโกแลต + แปะหัวใจบนตัวชูครีม",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 045753.png`,
+              text: "เปิดตลาด!!! ญี่ปุ่นมาแน้ววววววจ่ะ",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 045342.png`,
+              text: "กองจิ้งโจรจัดห้อง ประกอบราวแขวนผ้า",
+            },
+            {
+              image: `${THUMB_BASE}/20260108-pRsHOeouUPA-live-206.jpg`,
+              text: "เล่าเรื่องกินกันทั้งอาทิตย์ช่วงปีใหม่ญี่ปุ่น",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 050436.png`,
+              text: "ไลฟ์ผ่านมือถือหลังกลับไทยครั้งแรก",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 050306.png`,
+              text: "24 กิโล! แกะกล่องพัสดุทางเรือจากไทย จูกีมขนอะไรมาญี่ปุ่นบ้างนะ",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 052109.png`,
+              text: "ปีนเขากับสาวๆกัน!",
+            },
+            {
               image: `${EVENT_BASE}/vts_2026-06-24_20-09-0790.png`,
               text: "เอาข้าวไข่เจียวมาเสิร์ฟงับบบบ",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051352.png`,
+              text: "RolePlay : น้องเมดชูครีม พร้อมปรนนิบัตินายท่านเจ้าค่ะ",
             },
             {
               image: `${EVENT_BASE}/YOUTUBE_-_2026-07-08T021442.954.png`,
               text: "ที่ระลึกอีเว้นท์ 7.7",
             },
             {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051049.png`,
+              text: "Typing Study 01 ฝึกพิมพ์ไม่มองแป้น",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 050604.png`,
+              text: "เปิดกล้อง ทำแกงกะหรี่ญี่ปุ่น!",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051217.png`,
+              text: "ตั้งวงเล่นไพ่! @NancyGimme2000 @Bitscuits_La_Cielhare",
+            },
+            {
+              image: `${THUMB_BASE}/20260713-b-9EoYUbDB0-live-241.jpg`,
+              text: "หอนเพลง (private)",
+            },
+            {
               image: `${EVENT_BASE}/9115147856a2226b.png`,
               text: "ที่ระลึกเขียนชื่อญี่ปุ่น",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 051518.png`,
+              text: "กลิ้งๆสโนว์บอร์ด",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 050926.png`,
+              text: "วันเกิดกาตุ่ย!!",
             },
             {
               image: `${EVENT_BASE}/Choux_Goods.png`,
@@ -217,6 +279,14 @@ export function Section3() {
             {
               image: `${EVENT_BASE}/HW27kFRbwAABKRc.png`,
               text: "ที่ระลึกป๊อกกี้เดย์คับป๋มมม",
+            },
+            {
+              image: `${EVENT_BASE}/Screenshot 2026-12-15 052327.png`,
+              text: "ทำอาหารกับเชฟญี่ปุ่น!! @yuna_akashima",
+            },
+            {
+              image: `${EVENT_BASE}/6.png`,
+              text: "Tier List ผลม้ายยยยย",
             },
             {
               image: `${EVENT_BASE}/Bouquet-2026-11-24-23-23-55-9d34e72d7d2f49adbb2ed3fe98882f4b.png`,
@@ -240,8 +310,8 @@ export function Section3() {
           borderRadius={0.5}
           scrollEase={0.01}
           onItemClick={(item, index) => console.log(item.text, index)}
-          itemSize={0.56}
-          itemAspect={0.5}
+          itemSize={0.7}
+          itemAspect={0.46}
           gap={0.32}
           wave={1}
           fadeEdges={0.26}

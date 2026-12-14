@@ -760,9 +760,15 @@ const CircularGallery = ({
           entry.el.style.fontSize = `${size}px`;
           entry.el.style.color = s.textColor;
           entry.el.style.whiteSpace = "nowrap";
-          entry.el.style.maxWidth = `${Math.max(40, card.w * 0.88)}px`;
-          entry.el.style.overflow = "hidden";
-          entry.el.style.textOverflow = "ellipsis";
+          if (card.focus < 0.85) {
+            entry.el.style.maxWidth = `${Math.max(40, card.w * 0.88)}px`;
+            entry.el.style.overflow = "hidden";
+            entry.el.style.textOverflow = "ellipsis";
+          } else {
+            entry.el.style.maxWidth = "none";
+            entry.el.style.overflow = "visible";
+            entry.el.style.textOverflow = "clip";
+          }
           entry.el.style.transform = `translate(${cssX}px, ${cssY}px) translate(-50%, -50%) rotate(${-card.angle}rad)`;
           const focusAlpha = clamp((card.focus - 0.7) / 0.3, 0, 1);
           entry.el.style.opacity = String(card.alpha * card.labelAlpha * focusAlpha);
