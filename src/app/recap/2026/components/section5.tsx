@@ -10,44 +10,44 @@ const radarSeries: ChartSeries[] = [
 ];
 
 export const pieData = [
-  { label: "Gaming", value: 65, color: "pink" as const },
-  { label: "Horror", value: 5, color: "red" as const },
-  { label: "FreeTalk", value: 20, color: "blue" as const },
-  { label: "Cooking", value: 29, color: "yellow" as const },
-  { label: "Music / Cover", value: 8, color: "olive" as const },
-  { label: "JP Life & Culture", value: 17, color: "teal" as const },
-  { label: "Member", value: 24, color: "purple" as const },
-  { label: "Clips & Others", value: 10, color: "ink" as const },
+  { label: "เกม", value: 65, color: "pink" as const },
+  { label: "สยองขวัญ", value: 5, color: "red" as const },
+  { label: "พูดคุย", value: 20, color: "blue" as const },
+  { label: "ทำอาหาร", value: 29, color: "yellow" as const },
+  { label: "เพลง / คัฟเวอร์", value: 8, color: "olive" as const },
+  { label: "ชีวิตในญี่ปุ่น", value: 17, color: "teal" as const },
+  { label: "เมมเบอร์", value: 24, color: "purple" as const },
+  { label: "คลิปและอื่นๆ", value: 10, color: "ink" as const },
 ];
 
 export const radarData = [
   {
-    label: "Gaming",
+    label: "เกม",
     lscore: 25,
     cscore: 66,
   },
   {
-    label: "FreeTalk",
+    label: "พูดคุย",
     lscore: 100,
     cscore: 47,
   },
   {
-    label: "Horror",
+    label: "สยองขวัญ",
     lscore: 13,
     cscore: 5,
   },
   {
-    label: "Cooking",
+    label: "ทำอาหาร",
     lscore: 25,
     cscore: 29,
   },
   {
-    label: "Music",
+    label: "เพลง",
     lscore: 5,
     cscore: 8,
   },
   {
-    label: "Member",
+    label: "เมมเบอร์",
     lscore: 20,
     cscore: 24,
   },

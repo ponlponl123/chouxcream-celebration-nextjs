@@ -11,40 +11,40 @@ const series: ChartSeries[] = [
 
 const data = [
   {
-    label: "Videos",
+    label: "วิดีโอ",
     y2025: 1,
     y2026: 3,
   },
   {
-    label: "Shorts",
+    label: "คลิปสั้น",
     y2025: 27,
     y2026: 36,
   },
   {
-    label: "Streams",
+    label: "สตรีม",
     y2025: 159,
     y2026: 139,
   },
   {
-    label: "Stream Hours",
+    label: "ชั่วโมงสตรีม",
     y2025: 468,
     y2026: 399,
   },
 ];
-const data2 = [{ label: "Subscribers", y2025: 3230, y2026: 4930 }];
+const data2 = [{ label: "ผู้ติดตาม", y2025: 3230, y2026: 4930 }];
 const data3 = [
   {
-    label: "Total Views",
+    label: "ยอดรับชม",
     y2025: 69578,
     y2026: 240936,
   },
 ];
 
 const activitySeries: ChartSeries[] = [
-  { key: "gaming", label: "Gaming", color: "pink" },
-  { key: "freetalk", label: "FreeTalk", color: "blue" },
-  { key: "cooking", label: "Cooking", color: "yellow" },
-  { key: "music", label: "Music", color: "olive" },
+  { key: "gaming", label: "เกม", color: "pink" },
+  { key: "freetalk", label: "พูดคุย", color: "blue" },
+  { key: "cooking", label: "ทำอาหาร", color: "yellow" },
+  { key: "music", label: "เพลง", color: "olive" },
 ];
 
 const activityData = [

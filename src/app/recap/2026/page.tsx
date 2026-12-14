@@ -42,6 +42,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button as UiButton } from "@/components/ui/button";
+import {
+  CopyButton,
+  CopyButtonIcon,
+} from "@animate-ui/react/primitives/buttons/copy";
+import { CopyIcon } from "@phosphor-icons/react/dist/ssr/Copy";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { ShareIcon } from "@phosphor-icons/react/dist/ssr/Share";
+import { ShareFatIcon } from "@phosphor-icons/react/dist/ssr/ShareFat";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
@@ -242,7 +250,7 @@ function Page() {
               animate={{ opacity: 1, y: 0 }}
               className="absolute bottom-6 flex items-center gap-1 text-sm text-muted-foreground animate-bounce"
               initial={{ opacity: 0, y: 6 }}
-              transition={{ duration: 1, delay: 4.8 }}
+              transition={{ duration: 1, delay: 8 }}
             >
               <MouseScrollIcon size={20} weight="fill" />
               เลื่อนลงเพื่อดูสถิติและความทรงจำดีๆ ในปีนี้!
@@ -289,8 +297,7 @@ function Page() {
                     year: "numeric",
                     hour: "2-digit",
                     minute: "2-digit",
-                  })}{" "}
-                  ด้วย yt-dlp
+                  })}
                 </span>
               </div>
               <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 text-center">
@@ -402,6 +409,11 @@ function Page() {
                     <span className="text-gray-400">{stat.label}</span>
                   </motion.div>
                 ))}
+              </div>
+              <div className="w-dvw flex mt-12">
+                <span className="mx-auto w-full text-end max-w-4xl text-muted">
+                  แหล่งที่มา Youtube: ChouxCream シュークリーム
+                </span>
               </div>
             </section>
             <section
@@ -600,6 +612,22 @@ function Page() {
                 </div>
               </Magnetic>
             </section>
+            <div className="w-dvw p-6 flex items-center justify-center">
+              <CopyButton
+                className="py-3 px-5 bg-primary text-primary-foreground rounded-4xl flex items-center justify-center gap-3 text-sm"
+                content={
+                  "https://ponl.link/chouxcream-celebration?ref=shared-recap-" +
+                  new Date().getFullYear()
+                }
+                aria-label="Copy"
+              >
+                <CopyButtonIcon
+                  icon={<ShareFatIcon size={18} weight="bold" />}
+                  copiedIcon={<CheckIcon size={18} weight="bold" />}
+                />
+                แชร์ ChouxCreamii Recap {new Date().getFullYear()}
+              </CopyButton>
+            </div>
           </div>
         )}
       </AnimatePresence>
