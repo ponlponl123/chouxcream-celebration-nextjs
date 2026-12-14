@@ -114,10 +114,7 @@ export function Section6() {
           ไฮไลท์ยอดนิยมประจำปี 2026 ตามจำนวนการดู
         </h1>
         <span className="section6-desc text-lg block will-change-transform">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
-          ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam rerum
-          harum aliquid, eum placeat ea exercitationem iusto culpa quasi dolore
-          nulla. Dignissimos.
+          คลิปและสตรีมที่มีมี่แวะเวียนกลับมาดูซ้ำมากที่สุดในปีนี้
         </span>
       </div>
     </section>

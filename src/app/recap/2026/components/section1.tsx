@@ -14,25 +14,25 @@ const items = [
     image:
       "https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=1600&auto=format&fit=crop",
     caption: "One",
-    title: "Title One",
+    title: "ภารกิจจัดห้องที่ไม่มีวันจบ",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae, pariatur officia a tempora nisi fugiat suscipit necessitatibus?",
+      "ปีที่ตั้งใจจะจัดห้องรูหนูขนาด 110 เซนติเมตรให้เป็นระเบียบสักที แต่สุดท้ายก็มัวแต่ขุดสมบัติที่ทำหายไปทั้งโฟมล้างหน้า ผ้ากันเปื้อนเนียโกะเซนเซ ยันถุงเท้าข้างเดียว จบไลฟ์ตอนเที่ยงคืนด้วยการเคลียร์ทางเดินไประเบียงได้นิดนึง—แล้วก็กลับมารกใหม่เหมือนเดิม",
   },
   {
     image:
       "https://images.unsplash.com/photo-1781499455083-6ccc3beb20cd?q=80&w=1600&auto=format&fit=crop",
     caption: "Two",
-    title: "Title Two",
+    title: "พัสดุทางเรือ 24 กิโลจากไทย",
     description:
-      "Aliquam, iure qui dolorem alias perspiciatis excepturi cum reiciendis tempora corporis ex fugit.",
+      "ศึกหนักประจำปีเริ่มตั้งแต่แกะกล่องเสบียงทางเรือหนัก 24 กิโลกรัมที่ขนของจากไทยมาญี่ปุ่น ต่อด้วยไลฟ์นั่งชอปออนไลน์ทั้งที่ยังมึนคาเฟอีนจากคาราเมลมัคคิอาโต้ เพื่อตามหาราวแขวนผ้าตัว L กับกล่องใต้เตียงมาช่วยชีวิตพื้นที่ในห้อง",
   },
   {
     image:
       "https://images.unsplash.com/photo-1776394254711-4a0d7345269a?q=80&w=1600&auto=format&fit=crop",
     caption: "Three",
-    title: "Title Three",
+    title: "ครัวคุณชู & ชูชวนชิม",
     description:
-      "Consectetur adipisicing elit. Voluptatem, quibusdam! Quisquam, voluptatibus, quod, quos, quia.",
+      "อยู่ญี่ปุ่นก็ห้ามขาดความแซ่บ ปีนี้ครัวคุณชูเสิร์ฟครบทั้งก๋วยเตี๋ยวน้ำตกเนื้อ หมาล่าเส้นมันหนึบซุปนมถั่วเหลือง ปูอบวุ้นเส้น ยันตำปลาร้ากุ้งสดครั้งแรกที่ญี่ปุ่น แถมยังมีทริปกลับไทยไปจัดเคเอฟซีและเติมเสบียงของอร่อยให้หายคิดถึงด้วย",
   },
 ];
 

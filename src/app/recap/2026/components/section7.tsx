@@ -11,10 +11,9 @@ export function Section7() {
       <div className="min-w-0 flex-1 flex flex-col gap-6">
         <h1 className="text-8xl max-w-2xl w-full ml-auto">シュークリーム</h1>
         <span className="text-lg max-w-2xl w-full ml-auto block">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
-          ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam rerum
-          harum aliquid, eum placeat ea exercitationem iusto culpa quasi dolore
-          nulla. Dignissimos.
+          ครบอีกหนึ่งปีที่มีครบทุกรสชาติ ทั้งความวุ่นวายในห้องเล็กๆ เสียงหัวเราะจากเกมสุดปั่น
+          และมื้ออร่อยยามดึกที่เราอยู่เป็นเพื่อนกันมาตลอด ก่อนจะก้าวเข้าสู่ปีที่ 4 และฉลองครบรอบ 3
+          ปีไปด้วยกัน ยังมีจดหมายสั้นๆ ด้วยนะ
         </span>
       </div>
       <div className="w-full h-full min-w-0 flex-1 bg-muted rounded-xl relative">
@@ -26,7 +25,7 @@ export function Section7() {
           angle={45}
           inkColor="#f4f1ea"
           paperColor="transparent"
-          revealRadius={96}
+          revealRadius={256}
           dotScale={0.32}
           contrast={1}
           brightness={0}

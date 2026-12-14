@@ -9,7 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SECTIONS = [
   {
-    title: "title",
+    title: "สายกิน & เมนูเด็ดรอบดึก",
+    description:
+      "จากมื้อจริงจังอย่างบูตะด้ง สุกี้แห้ง และไก่ทอดผักชุบแป้งทอด ไปจนถึงไลฟ์เมมเบอร์ชิลๆ ที่นั่งหม่ำสุกี้น้ำดำญี่ปุ่น ชิมเมนูใหม่ Mos Burger หรือโซ้ยพิซซ่ากับแตงโมญี่ปุ่นยามดึก—ไม่ว่าจะไลฟ์ไหนก็ทำเอาคนดูหิวตามกันตลอดทั้งปี",
     polaroid: [
       {
         from: {
@@ -44,7 +46,9 @@ const SECTIONS = [
     ],
   },
   {
-    title: "title2",
+    title: "เพลงคัฟเวอร์ & อีเวนต์ชุดเมด",
+    description:
+      "เปิดปีด้วยผลงานคัฟเวอร์ Daughter of Evil เวอร์ชันไทยพร้อมเซ็ตกูดส์ The Tyrant Princess Choux Cream 悪のシュー ตามด้วยเพลงสั้นน่ารักๆ อย่าง องค์หญิงปิ๊ใหญ่ และ たぬきだもん แถมยังมีโมเมนต์ชุดเมดที่ทุกคนรอคอย ทั้งเปิดกล้องเขียนชื่อบนข้าวห่อไข่และชุดเมดไซซ์ใหญ่สุดรุ่มร่าม",
     polaroid: [
       {
         from: {
@@ -94,7 +98,9 @@ const SECTIONS = [
     ],
   },
   {
-    title: "title3",
+    title: "เกม จังหวะ & งานศิลปะของมีมี่",
+    description:
+      "ครบทุกรสทั้งเกมจังหวะที่เล่น OSU! lazer Mania กับมีมี่จนถึงตี 1 เปิดกล้องตีกลอง Taiko no Tatsujin ลุยเกมหลอน In a Bit of Tales และ It Takes Two (#ChouxBitsTime) ปิดท้ายด้วยความภูมิใจจากการปั้นกระทงใน Puni The Florist จนคว้ารางวัลประกวดลอยกระทงของ GiTEM",
     polaroid: [
       {
         from: {
@@ -269,10 +275,7 @@ export function Section2() {
               {c.title}
             </h1>
             <span className="section2-desc text-lg block will-change-transform">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
-              ipsum totam necessitatibus eius, qui blanditiis dolorum aliquam
-              rerum harum aliquid, eum placeat ea exercitationem iusto culpa
-              quasi dolore nulla. Dignissimos.
+              {c.description}
             </span>
           </div>
           <div className="relative w-full h-full min-w-0 flex-3 rounded-xl overflow-visible">

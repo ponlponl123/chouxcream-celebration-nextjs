@@ -102,10 +102,26 @@ export function Section3() {
           </div>
         </div>
         {[
-          { title: "title1" },
-          { title: "title2" },
-          { title: "title3" },
-          { title: "title4" },
+          {
+            title: "ไลฟ์แนวตั้งสุดปั่น \n(ลืมตั้งค่า OBS)",
+            description:
+              "ตั้งใจจะเปิดไลฟ์คุยไปจัดห้องไปแบบปกติ แต่ดันลืมปรับตั้งค่าจนจอกลายเป็นแนวตั้ง ยืดทั้งโมเดล แฟนอาร์ต และช่องแชทไปหมด แทนที่จะปิดไลฟ์แก้ใหม่ เจ้าตัวก็เลือกสู้ชีวิตด้วยการยืดตัวสู้หน้าจอ พร้อมปั่นมุกว่าสงสัย OBS จะโดนไซเบอร์แอตแท็กหรือไม่ก็โดนภูเขากองขยะในห้องบีบจอเข้าให้แล้ว",
+          },
+          {
+            title: "เมาคาราเมลมัคคิอาโต้ & อุเมชุอวกาศ",
+            description:
+              "วีรกรรมสายแพ้คาเฟอีนที่ยอมไปสั่งเซ็ตแมคโดนัลด์เพื่อเอาโค้ด Genshin ให้เพื่อนจนมึนหัวคลื่นไส้กลางไลฟ์ แถมยังแวะร้านของฝากไปคว้า 'อุเมชุอวกาศ' สีขาวจั๊วะที่ผสมคาลพิสโตะกลับมาลองแบบงงๆ",
+          },
+          {
+            title: "กระทงปืนใหญ่นีโออาร์มสตรองฯ",
+            description:
+              "จากความตั้งใจปั้นกระทงมาริโมะสุดคิ้วท์ กลายเป็นงานศิลปะระดับตำนานอย่างกระทงปืนใหญ่นีโออาร์มสตรองไซโคลนเจ็ตอาร์มสตรอง ที่ส่งประกวดแล้วคว้ารางวัลจาก GiTEM มาแบบงงทั้งคนทำและคนดู",
+          },
+          {
+            title: '"เล่นชิลๆ น่า" & ไม้กลองนวดหลัง',
+            description:
+              "ปากบอกทุกคนว่า *Getting Over It* วันนี้จะเล่นแบบใจเย็นและชิลสุดๆ แต่ก็ร่วงกลับจุดเริ่มต้นซ้ำแล้วซ้ำเล่า ส่วนไลฟ์ตีกลองไทโกะก็พลิกแพลงเอาไม้กลอง Nintendo มานวดหลังและแก้เมื่อยกลางไลฟ์เฉยเลย",
+          },
         ].map((c, i) => (
           <section
             key={i}
@@ -115,14 +131,11 @@ export function Section3() {
             }}
           >
             <div className="min-w-0 max-w-2xl mr-auto flex flex-col gap-6">
-              <h1 className="section3-title text-6xl will-change-transform">
+              <h1 className="section3-title whitespace-break-spaces text-6xl will-change-transform">
                 {c.title}
               </h1>
               <span className="section3-desc text-lg block will-change-transform">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Dolores ipsum totam necessitatibus eius, qui blanditiis dolorum
-                aliquam rerum harum aliquid, eum placeat ea exercitationem iusto
-                culpa quasi dolore nulla. Dignissimos.
+                {c.description}
               </span>
             </div>
           </section>

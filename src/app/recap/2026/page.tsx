@@ -242,7 +242,7 @@ function Page() {
               animate={{ opacity: 1, y: 0 }}
               className="absolute bottom-6 flex items-center gap-1 text-sm text-muted-foreground animate-bounce"
               initial={{ opacity: 0, y: 6 }}
-              transition={{ duration: 1, delay: 3.6 }}
+              transition={{ duration: 1, delay: 4.8 }}
             >
               <MouseScrollIcon size={20} weight="fill" />
               เลื่อนลงเพื่อดูสถิติและความทรงจำดีๆ ในปีนี้!
@@ -370,7 +370,7 @@ function Page() {
             </section>
             <section
               key="section-forcontributions"
-              className="relative w-dvw min-h-[50dvh] p-12 z-10 apply-default-transition"
+              className="relative w-dvw min-h-[50dvh] mt-96 p-12 z-10 apply-default-transition"
             >
               <div className="absolute inset-0 mask-t-from-0 -z-1">
                 <FireworksBackground
