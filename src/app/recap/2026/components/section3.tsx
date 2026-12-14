@@ -10,6 +10,9 @@ import CircularGallery from "@/components/CircularGallery";
 gsap.registerPlugin(ScrollTrigger);
 
 const THUMB_BASE =
+  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg";
+
+const EVENT_BASE =
   "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events";
 
 export function Section3() {
@@ -93,13 +96,13 @@ export function Section3() {
           aria-label="video-backdrop"
           className="sticky top-4 left-4 w-[calc(100dvw-2rem)] h-[calc(100dvh-2rem)] bg-muted rounded-xl overflow-hidden"
         >
-          <div className="absolute inset-0 z-10 bg-linear-90 from-black/80 to-transparent" />
+          <div className="absolute inset-0 z-10 bg-linear-90 from-black/90 to-transparent" />
           <div aria-label="video-source" className="absolute inset-0 opacity-0">
             <img
               alt="ไลฟ์แนวตั้งสุดปั่น"
               className="size-full object-cover"
               referrerPolicy="no-referrer"
-              src={`${THUMB_BASE}/20261108-JLuxy3Xv7U0-live-215.jpg`}
+              src={`${EVENT_BASE}/Screenshot 2026-12-15 043243.png`}
             />
           </div>
           <div aria-label="video-source" className="absolute inset-0 opacity-0">
@@ -107,7 +110,7 @@ export function Section3() {
               alt="เมาคาราเมลมัคคิอาโต้ & อุเมชุอวกาศ"
               className="size-full object-cover"
               referrerPolicy="no-referrer"
-              src={`${THUMB_BASE}/20261121-KtjaE-aVbmk-live-180.jpg`}
+              src={`${EVENT_BASE}/Screenshot 2026-12-15 043540.png`}
             />
           </div>
           <div aria-label="video-source" className="absolute inset-0 opacity-0">
@@ -115,7 +118,7 @@ export function Section3() {
               alt="กระทงปืนใหญ่นีโออาร์มสตรองฯ"
               className="size-full object-cover"
               referrerPolicy="no-referrer"
-              src={`${THUMB_BASE}/20261125-oPnX5GJPrm4-live-154.jpg`}
+              src={`${EVENT_BASE}/Screenshot 2026-12-15 043729.png`}
             />
           </div>
           <div aria-label="video-source" className="absolute inset-0 opacity-0">
@@ -172,63 +175,63 @@ export function Section3() {
         <CircularGallery
           items={[
             {
-              image: `${THUMB_BASE}/qub0jztba33h849mehosmqgmk.webp`,
+              image: `${EVENT_BASE}/qub0jztba33h849mehosmqgmk.webp`,
               text: "【LIMITED Goods】พวงกุญแจซานต้าชู",
             },
             {
-              image: `${THUMB_BASE}/ChouxCream_03.png`,
+              image: `${EVENT_BASE}/ChouxCream_03.png`,
               text: "โหวตกล้วยให้ชูครีม เพื่อให้ชูครีมได้รูปธีมชุดว่ายน้ำ",
             },
             {
-              image: `${THUMB_BASE}/3.png`,
+              image: `${EVENT_BASE}/3.png`,
               text: "Tier List ผักกกก",
             },
             {
-              image: `${THUMB_BASE}/6.png`,
+              image: `${EVENT_BASE}/6.png`,
               text: "Tier List ผลม้ายยยยย",
             },
             {
-              image: `${THUMB_BASE}/IMG_1016.jpg`,
+              image: `${EVENT_BASE}/IMG_1016.jpg`,
               text: "",
             },
             {
-              image: `${THUMB_BASE}/vts_2026-06-24_20-09-0790.png`,
+              image: `${EVENT_BASE}/vts_2026-06-24_20-09-0790.png`,
               text: "เอาข้าวไข่เจียวมาเสิร์ฟงับบบบ",
             },
             {
-              image: `${THUMB_BASE}/YOUTUBE_-_2026-07-08T021442.954.png`,
+              image: `${EVENT_BASE}/YOUTUBE_-_2026-07-08T021442.954.png`,
               text: "ที่ระลึกอีเว้นท์ 7.7",
             },
             {
-              image: `${THUMB_BASE}/9115147856a2226b.png`,
+              image: `${EVENT_BASE}/9115147856a2226b.png`,
               text: "ที่ระลึกเขียนชื่อญี่ปุ่น",
             },
             {
-              image: `${THUMB_BASE}/Choux_Goods.png`,
+              image: `${EVENT_BASE}/Choux_Goods.png`,
               text: "ประมูลตุ๊กตามีมี่ ที่ถูกย่ำยีมาตลอด 1 ปี",
             },
             {
-              image: `${THUMB_BASE}/Illustration2.png`,
+              image: `${EVENT_BASE}/Illustration2.png`,
               text: "ที่ระลึกก้อนผีโง่มีมี่",
             },
             {
-              image: `${THUMB_BASE}/HW27kFRbwAABKRc.png`,
+              image: `${EVENT_BASE}/HW27kFRbwAABKRc.png`,
               text: "ที่ระลึกป๊อกกี้เดย์คับป๋มมม",
             },
             {
-              image: `${THUMB_BASE}/Bouquet-2026-11-24-23-23-55-9d34e72d7d2f49adbb2ed3fe98882f4b.png`,
+              image: `${EVENT_BASE}/Bouquet-2026-11-24-23-23-55-9d34e72d7d2f49adbb2ed3fe98882f4b.png`,
               text: "กระทงชูครีม",
             },
             {
-              image: `${THUMB_BASE}/Bouquet-2026-11-24-23-46-01-38157e38bd05446a9ade39119a7c3f78.png`,
+              image: `${EVENT_BASE}/Bouquet-2026-11-24-23-46-01-38157e38bd05446a9ade39119a7c3f78.png`,
               text: "",
             },
             {
-              image: `${THUMB_BASE}/Bouquet-2026-11-24-23-59-44-4352d4fa54b44fec81a92299baa1dbda.png`,
+              image: `${EVENT_BASE}/Bouquet-2026-11-24-23-59-44-4352d4fa54b44fec81a92299baa1dbda.png`,
               text: "",
             },
             {
-              image: `${THUMB_BASE}/Bouquet-2026-11-25-00-10-47-b0a317a632844a1b881f973d499ca8fc.png`,
+              image: `${EVENT_BASE}/Bouquet-2026-11-25-00-10-47-b0a317a632844a1b881f973d499ca8fc.png`,
               text: "",
             },
           ]}

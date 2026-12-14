@@ -9,163 +9,107 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SECTIONS = [
   {
-    title: "สายกิน & เมนูเด็ดรอบดึก",
+    title: "เปิดโหมดเจ้าหญิง เกมหัวร้อน & ก้าวใหม่ #EchoriaECR",
     description:
-      "จากมื้อจริงจังอย่างบูตะด้ง สุกี้แห้ง และไก่ทอดผักชุบแป้งทอด ไปจนถึงไลฟ์เมมเบอร์ชิลๆ ที่นั่งหม่ำสุกี้น้ำดำญี่ปุ่น ชิมเมนูใหม่ Mos Burger หรือโซ้ยพิซซ่ากับแตงโมญี่ปุ่นยามดึก—ไม่ว่าจะไลฟ์ไหนก็ทำเอาคนดูหิวตามกันตลอดทั้งปี",
+      "เริ่มต้นปีด้วยมู้ดสุดแสบจากเพลงคัฟเวอร์ 'เจ้าหญิงทรราช (Daughter Of Evil)' และไลฟ์ RolePlay เจ้าหญิงสาย S ก่อนจะขยับมาใช้แท็ก #EchoriaECR ในเดือนกุมภาพันธ์ พร้อมความวุ่นวายทั้งการไต่เขา 'Getting over it' ที่ปากบอกเล่นชิลๆ และการจับคู่ลุย 'It Takes Two' ในซีรีส์ #ChouxBitsTime",
     polaroid: [
       {
-        from: {
-          x: 128,
-          y: 140,
-          rotateZ: -90,
-        },
-        to: {
-          x: 75,
-          y: 42,
-          rotateZ: 6,
-        },
+        from: { x: 128, y: 140, rotateZ: -90 },
+        to: { x: 75, y: 42, rotateZ: 6 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260909-qkSx1sJfkIo-live-995.jpg",
-        aspect: "square",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260110-sJGtTP-IT5c-vid-1865.jpg",
+        aspect: "video",
         scale: 0.9,
       },
       {
-        from: {
-          x: 128,
-          y: 140,
-          rotateZ: -44,
-        },
-        to: {
-          x: 46,
-          y: 58,
-          rotateZ: -18,
-        },
+        from: { x: 128, y: 140, rotateZ: -44 },
+        to: { x: 49, y: 62, rotateZ: -18 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261207-ttaLqvDndLo-live-804.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260226-QNG6gE7MnpY-live-385.jpg",
         aspect: "square",
         scale: 1.3,
+      },
+      {
+        from: { x: 128, y: 140, rotateZ: -44 },
+        to: { x: 27, y: 33, rotateZ: 25 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260308-FyGX3YY2zZw-live-181.jpg",
+        aspect: "square",
+        scale: 0.8,
       },
     ],
   },
   {
-    title: "เพลงคัฟเวอร์ & อีเวนต์ชุดเมด",
+    title: "ฉลองวันเกิด ชุดเมด & ตะลุยญี่ปุ่น",
     description:
-      "เปิดปีด้วยผลงานคัฟเวอร์ Daughter of Evil เวอร์ชันไทยพร้อมเซ็ตกูดส์ The Tyrant Princess Choux Cream 悪のシュー ตามด้วยเพลงสั้นน่ารักๆ อย่าง องค์หญิงปิ๊ใหญ่ และ たぬきだもん แถมยังมีโมเมนต์ชุดเมดที่ทุกคนรอคอย ทั้งเปิดกล้องเขียนชื่อบนข้าวห่อไข่และชุดเมดไซซ์ใหญ่สุดรุ่มร่าม",
+      "เปลี่ยนบรรยากาศมาเป็นความสดใสและความน่ารักแบบจัดเต็ม ทั้งคัฟเวอร์เพลง 'องค์หญิงปิ๊ใหญ่' ไลฟ์ปาร์ตี้วันเกิดทำแพนเค้กจิ๋ว 5 ชั่วโมงเต็มในเดือนเมษายน ต่อด้วยอีเวนต์ชุดเมดที่ทุกคนรอคอย ปิดท้ายช่วงกลางปีด้วยการเดินเที่ยวงาน Thailand Fest ที่ญี่ปุ่นและทำเมี่ยงหมูสามชั้นทอดกินเอง",
     polaroid: [
       {
-        from: {
-          x: 128,
-          y: 48,
-          rotateZ: -90,
-        },
-        to: {
-          x: 82,
-          y: 72,
-          rotateZ: -3,
-        },
+        from: { x: 128, y: 48, rotateZ: -90 },
+        to: { x: 82, y: 72, rotateZ: -3 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260624-Z-RXhmWdHH0-live-0.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260414-aJpBj\_cTgoI-vid-237.jpg",
         aspect: "square",
         scale: 0.9,
       },
       {
-        from: {
-          x: 128,
-          y: -16,
-          rotateZ: -44,
-        },
-        to: {
-          x: 56,
-          y: 40,
-          rotateZ: -6,
-        },
+        from: { x: 128, y: -16, rotateZ: -44 },
+        to: { x: 56, y: 40, rotateZ: -6 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260414-aJpBj\_cTgoI-vid-237.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260608-Xi6eogW2hC4-live-258.jpg",
         aspect: "video",
         scale: 2,
       },
       {
-        from: {
-          x: 128,
-          y: 49,
-          rotateZ: -44,
-        },
-        to: {
-          x: 32,
-          y: 66,
-          rotateZ: 5,
-        },
+        from: { x: 128, y: 49, rotateZ: -44 },
+        to: { x: 32, y: 66, rotateZ: 5 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260110-sJGtTP-IT5c-vid-1865.jpg",
-        aspect: "video",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260430-2qFYsZNLYLw-live-196.jpg",
+        aspect: "square",
         scale: 1.2,
       },
     ],
   },
   {
-    title: "เกม จังหวะ & งานศิลปะของมีมี่",
+    title: "เกมจังหวะเดือด & ครัวคุณชูฟีเวอร์",
     description:
-      "ครบทุกรสทั้งเกมจังหวะที่เล่น OSU! lazer Mania กับมีมี่จนถึงตี 1 เปิดกล้องตีกลอง Taiko no Tatsujin ลุยเกมหลอน In a Bit of Tales และ It Takes Two (#ChouxBitsTime) ปิดท้ายด้วยความภูมิใจจากการปั้นกระทงใน Puni The Florist จนคว้ารางวัลประกวดลอยกระทงของ GiTEM",
+      "เข้าสู่ช่วงครึ่งปีหลังที่คึกคักทั้งเกมจังหวะและเมนูทำกินเอง—ตั้งแต่เปิดกล้องตีกลอง 'Taiko no Tatsujin' และเปิดห้องเล่น 'OSU! lazer Mania' กับมีมี่ ไปจนถึงไลฟ์ทำอาหารยอดฮิตอย่างบูตะด้ง สุกี้แห้ง ตำปลาร้ากุ้งสดครั้งแรกที่ญี่ปุ่น และไก่ทอดผักชุบแป้งทอดที่ยอดวิวพุ่งทะลุ 1.5K",
     polaroid: [
       {
-        from: {
-          x: 128,
-          y: 48,
-          rotateZ: 90,
-        },
-        to: {
-          x: 82,
-          y: 72,
-          rotateZ: -3,
-        },
+        from: { x: 128, y: 48, rotateZ: 90 },
+        to: { x: 82, y: 72, rotateZ: -3 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20261009-BCy8eNiu314-live-1490.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260911-6Si7e7qmgmA-live-1598.jpg",
         aspect: "square",
         scale: 0.9,
       },
       {
-        from: {
-          x: 128,
-          y: 96,
-          rotateZ: -44,
-        },
-        to: {
-          x: 47,
-          y: 40,
-          rotateZ: -3,
-        },
+        from: { x: 128, y: 48, rotateZ: 90 },
+        to: { x: 75, y: 43, rotateZ: 7 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260315-eAFCSI3KAuI-live-133.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260809-2tnUq5jEnAs-live-269.jpg",
+        aspect: "square",
+        scale: 1,
+      },
+      {
+        from: { x: 128, y: 96, rotateZ: -44 },
+        to: { x: 47, y: 40, rotateZ: -3 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260909-qkSx1sJfkIo-live-995.jpg",
         aspect: "square",
         scale: 1.3,
       },
       {
-        from: {
-          x: 128,
-          y: 73,
-          rotateZ: -44,
-        },
-        to: {
-          x: 60,
-          y: 77,
-          rotateZ: 5,
-        },
+        from: { x: 128, y: 73, rotateZ: -44 },
+        to: { x: 56, y: 76, rotateZ: 6 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-4F4-eB5_EAQ-live-1280.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-4F4-eB5\_EAQ-live-1280.jpg",
         aspect: "video",
-        scale: 1.2,
+        scale: 1.4,
       },
       {
-        from: {
-          x: 128,
-          y: 56,
-          rotateZ: -44,
-        },
-        to: {
-          x: 27,
-          y: 57,
-          rotateZ: 23,
-        },
+        from: { x: 128, y: 56, rotateZ: -44 },
+        to: { x: 27, y: 57, rotateZ: 23 },
         image:
           "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260708-Q-3bB1OsAYo-live-240.jpg",
         aspect: "video",
@@ -273,7 +217,7 @@ export function Section2() {
       <h3 className="mx-auto text-center mt-[67vh] text-7xl">
         อารมณ์ที่แตกต่างกัน
         <br />
-        ในไตรมาสที่ 3 ของปีนี้
+        ใน 3 ไตรมาสของปีนี้
       </h3>
       {SECTIONS.map((c, i) => (
         <section
