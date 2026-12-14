@@ -15,6 +15,7 @@ import {
   getNextCelebrationDate,
 } from "@/config/date";
 import GhostFibers from "@/components/GhostFibers";
+import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
 
 function Page() {
   const [mounted, setMounted] = React.useState(false);
@@ -95,7 +96,7 @@ function Page() {
   if (!showRecap) {
     return (
       <main className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
-        <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 h-full">
+        <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 flex-1 min-w-0 h-full">
           <motion.div
             animate={{ opacity: timeleft > 10 * 1000 ? 1 : 0 }}
             className="absolute inset-0"
@@ -139,63 +140,115 @@ function Page() {
               waves={1}
             />
           </motion.div>
-          <div className="flex flex-col max-w-xl text-center items-center justify-center gap-1">
+          <div className="flex flex-col w-full max-w-2xl text-center items-center justify-center gap-1">
             <AnimatePresence
               key="countdown-timer-container"
               initial={true}
-              mode="popLayout"
             >
               {timeleft > 60 * 1000 && (
-                <motion.div
-                  key="hero-countdown-container"
-                  className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
-                  exit={{
-                    opacity: 0,
-                  }}
-                  layoutId="hero-countdown-container"
-                >
-                  <div className="-mt-24" />
-                  <motion.h1
-                    key="countdown-title"
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-9xl max-lg:text-8xl max-md:text-7xl max-sm:text-6xl countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
-                    data-apply-default-transitions="false"
-                    initial={{ opacity: 0, y: -12 }}
-                    layoutId="countdown-title"
-                    transition={{ duration: 1 }}
+                <>
+                  <motion.div
+                    key="hero-countdown-container"
+                    className="relative flex flex-col items-center justify-center gap-6 min-h-screen"
+                    exit={{
+                      opacity: 0,
+                    }}
+                    layoutId="hero-countdown-container"
                   >
-                    シュークリーム
-                  </motion.h1>
-                  <motion.h2
-                    key="countdown-description"
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-4xl max-lg:text-3xl max-md:text-2xl max-sm:text-xl countdown-description countdown-text mt-20"
-                    data-apply-default-transitions="false"
-                    initial={{ opacity: 0, y: -12 }}
-                    layoutId="countdown-description"
-                    transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
+                    <div className="-mt-24" />
+                    <motion.h1
+                      key="countdown-title"
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-9xl max-lg:text-8xl max-md:text-7xl max-sm:text-6xl countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
+                      data-apply-default-transitions="false"
+                      initial={{ opacity: 0, y: -12 }}
+                      layoutId="countdown-title"
+                      transition={{ duration: 1 }}
+                    >
+                      シュークリーム
+                    </motion.h1>
+                    <motion.h2
+                      key="countdown-description"
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-4xl max-lg:text-3xl max-md:text-2xl max-sm:text-xl countdown-description countdown-text mt-20"
+                      data-apply-default-transitions="false"
+                      initial={{ opacity: 0, y: -12 }}
+                      layoutId="countdown-description"
+                      transition={{
+                        duration: 1,
+                        delay: !isCompleted ? 0.1 : 0,
+                      }}
+                    >
+                      มาร่วมฉลองวันเกิดสุดพิเศษด้วยกัน
+                      <br />
+                      ในวันที่ 22 ธันวาคม{" "}
+                      {targetTime ? getBangkokYear(targetTime) : 2026}!
+                    </motion.h2>
+                    <motion.a
+                      key="countdown-link"
+                      animate={{ opacity: 1, y: 0 }}
+                      className="mt-3 countdown-text"
+                      data-apply-default-transitions="false"
+                      href="https://ponl.link/chouxcream-youtube?ref=choux-countdown"
+                      initial={{ opacity: 0, y: -12 }}
+                      layoutId="countdown-link"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      transition={{
+                        duration: 1,
+                        delay: !isCompleted ? 0.2 : 0,
+                      }}
+                    >
+                      <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
+                        ติดตาม ChouxCream シュークリーム
+                      </button>
+                    </motion.a>
+                  </motion.div>
+                  <motion.div
+                    key="getready-countdown-container"
+                    className="relative flex flex-col items-center justify-center gap-6 min-h-[48dvh] mb-42"
+                    exit={{
+                      opacity: 0,
+                    }}
+                    layoutId="getready-countdown-container"
                   >
-                    Join us on Dec 22,{" "}
-                    {targetTime ? getBangkokYear(targetTime) : 2026} for a
-                    special celebration!
-                  </motion.h2>
-                  <motion.a
-                    key="countdown-link"
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mt-3 countdown-text"
-                    data-apply-default-transitions="false"
-                    href="https://ponl.link/chouxcream-youtube"
-                    initial={{ opacity: 0, y: -12 }}
-                    layoutId="countdown-link"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
-                  >
-                    <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
-                      Subscribe
-                    </button>
-                  </motion.a>
-                </motion.div>
+                    <div className="-mt-24" />
+                    <SparkleIcon
+                      className="text-amber-100"
+                      size={96}
+                      weight="fill"
+                    />
+                    <h1
+                      className="text-7xl max-lg:text-6xl max-md:text-5xl max-sm:text-4xl whitespace-nowrap countdown-title countdown-text bg-linear-150 from-amber-50 to-amber-500 bg-clip-text text-transparent font-bold"
+                      data-apply-default-transitions="false"
+                    >
+                      เพื่อประสบการณ์ที่ดีที่สุด
+                    </h1>
+                    <h2
+                      className="text-xl countdown-description countdown-text"
+                      data-apply-default-transitions="false"
+                    >
+                      เราขอแนะนำให้รับชมด้วยอุปกรณ์คอมพิวเตอร์ที่มีขนาดหน้าจอที่ 1920x1080
+                      และรับชมแบบเต็มหน้าจอ
+                      <br />
+                      <br />
+                      รวมถึงการเปิด Hardware Acceleration
+                      เพื่อให้สามารถประมวลผลกราฟิกได้อย่างเต็มที่
+                      และลดอาการกระตุก/แลคขณะกำลังรับชมอย่างมีนัยสำคัญ
+                    </h2>
+                    <a
+                      className="mt-3 countdown-text"
+                      data-apply-default-transitions="false"
+                      href="https://ponl.link/how-to-use-gpu-on-browser?ref=choux-countdown"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
+                        ดูวิธีเปิด Hardware Acceleration
+                      </button>
+                    </a>
+                  </motion.div>
+                </>
               )}
               {mounted && targetTime !== null && !isCompleted && (
                 <motion.div
@@ -249,7 +302,7 @@ function Page() {
                     layoutId="countdown-group-title"
                     transition={{ duration: 1 }}
                   >
-                    Join a community group
+                    เข้าร่วมกลุ่มคอมมูนิตี้
                   </motion.h1>
                   <motion.h2
                     key="countdown-group-description"
@@ -260,15 +313,15 @@ function Page() {
                     layoutId="countdown-group-description"
                     transition={{ duration: 1, delay: !isCompleted ? 0.1 : 0 }}
                   >
-                    Connect with other fans and get the latest updates on our
-                    Discord server!
+                    มาพูดคุยกับเพื่อนๆ แฟนคลับ และติดตามอัปเดตล่าสุดได้ในเซิร์ฟเวอร์ Discord
+                    ของ シュークリーム!
                   </motion.h2>
                   <motion.a
                     key="countdown-group-link"
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-3"
                     data-apply-default-transitions="false"
-                    href="https://ponl.link/chouxcream-disgd"
+                    href="https://ponl.link/chouxcream-disgd?ref=choux-countdown"
                     initial={{ opacity: 0, y: -12 }}
                     layoutId="countdown-group-link"
                     rel="noopener noreferrer"
@@ -276,7 +329,7 @@ function Page() {
                     transition={{ duration: 1, delay: !isCompleted ? 0.2 : 0 }}
                   >
                     <button className="px-6 py-3 text-xl bg-amber-400 text-white rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
-                      Browse the Discord Server
+                      เข้าสู่เซิร์ฟเวอร์ Discord
                     </button>
                   </motion.a>
                 </motion.div>

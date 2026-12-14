@@ -50,64 +50,66 @@ export function Section1() {
   const current = items[activeIndex];
 
   return (
-    <section
-      ref={sectionRef}
-      className="w-dvw h-dvh mt-[61vh] mb-[16vh] flex p-6 items-center justify-center gap-6"
-    >
-      <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl">
-        <MorphSlider
-          loop
-          aberration={1}
-          autoplay={true}
-          autoplayDelay={6}
-          drift={0.7}
-          duration={1.1}
-          ease="power2.inOut"
-          intensity={1.2}
-          items={items}
-          overlayColor="#05060a"
-          radius={16}
-          scale={2.4}
-          showCaptions={false}
-          showControls={true}
-          showIndicators={false}
-          transition="melt"
-          onSlideChange={setActiveIndex}
-        />
-      </div>
-      <div className="min-w-0 flex-2 flex flex-col gap-6">
-        <motion.div style={{ y: titleY }}>
-          <AnimatePresence mode="wait">
-            <motion.h1
-              key={`title-${activeIndex}`}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              className="text-6xl"
-              exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
-              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {current.title}
-            </motion.h1>
-          </AnimatePresence>
-        </motion.div>
-        <motion.div style={{ y: descY }}>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={`desc-${activeIndex}`}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              className="text-lg block"
-              exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
-              initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-              transition={{
-                duration: 0.65,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {current.description}
-            </motion.span>
-          </AnimatePresence>
-        </motion.div>
+    <section ref={sectionRef} className="w-dvw h-dvh mb-[16vh]">
+      <h3 className="mx-auto text-center mt-[50vh] mb-[14vh] text-7xl">
+        เปิดต้นปีด้วย
+      </h3>
+      <div className="flex p-6 items-center justify-center gap-6 w-dvw h-dvh">
+        <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl">
+          <MorphSlider
+            loop
+            aberration={1}
+            autoplay={true}
+            autoplayDelay={6}
+            drift={0.7}
+            duration={1.1}
+            ease="power2.inOut"
+            intensity={1.2}
+            items={items}
+            overlayColor="#05060a"
+            radius={16}
+            scale={2.4}
+            showCaptions={false}
+            showControls={true}
+            showIndicators={false}
+            transition="melt"
+            onSlideChange={setActiveIndex}
+          />
+        </div>
+        <div className="min-w-0 flex-2 flex flex-col gap-6">
+          <motion.div style={{ y: titleY }}>
+            <AnimatePresence mode="wait">
+              <motion.h1
+                key={`title-${activeIndex}`}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                className="text-6xl"
+                exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
+                initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {current.title}
+              </motion.h1>
+            </AnimatePresence>
+          </motion.div>
+          <motion.div style={{ y: descY }}>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={`desc-${activeIndex}`}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                className="text-lg block"
+                exit={{ opacity: 0, y: -16, filter: "blur(8px)" }}
+                initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {current.description}
+              </motion.span>
+            </AnimatePresence>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

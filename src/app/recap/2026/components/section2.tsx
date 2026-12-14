@@ -270,6 +270,11 @@ export function Section2() {
 
   return (
     <div ref={containerRef}>
+      <h3 className="mx-auto text-center mt-[67vh] text-7xl">
+        อารมณ์ที่แตกต่างกัน
+        <br />
+        ในไตรมาสที่ 3 ของปีนี้
+      </h3>
       {SECTIONS.map((c, i) => (
         <section
           key={i}

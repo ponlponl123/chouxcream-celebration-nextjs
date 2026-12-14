@@ -85,6 +85,9 @@ export function Section3() {
 
   return (
     <div ref={containerRef}>
+      <h3 className="mx-auto text-center mt-[48vh] mb-[12vh] text-7xl">
+        กิจกรรมสุดวายป่วงในปีนี้
+      </h3>
       <div className="h-[480dvh]">
         <div
           aria-label="video-backdrop"

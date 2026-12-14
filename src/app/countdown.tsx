@@ -20,7 +20,7 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
         🥯
       </span>
       <span className="my-6 text-5xl max-lg:text-4xl max-md:text-3xl max-sm:text-2xl">
-        Starting in
+        กำลังจะเริ่มในอีก
       </span>
       <div className="flex items-center justify-center">
         <div className="grid grid-flow-col gap-12 text-center auto-cols-max">
@@ -47,7 +47,7 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
                     {days}
                   </span>
                 </span>
-                Days
+                วัน
               </motion.div>
             )}
             {hours > 0 && (
@@ -72,7 +72,7 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
                     {hours}
                   </span>
                 </span>
-                Hours
+                ชั่วโมง
               </motion.div>
             )}
             {minutes > 0 && (
@@ -97,7 +97,7 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
                     {minutes}
                   </span>
                 </span>
-                Min.
+                นาที
               </motion.div>
             )}
             <div className="flex flex-col">
@@ -112,7 +112,7 @@ export default function CountdownTimer({ days, hours, minutes, seconds }: any) {
                   {seconds}
                 </span>
               </span>
-              Sec.
+              วินาที
             </div>
           </AnimatePresence>
         </div>

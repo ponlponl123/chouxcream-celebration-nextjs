@@ -101,7 +101,7 @@ function Footer() {
           <Link
             isExternal
             className="flex items-center gap-1 text-current text-lg"
-            href="https://ponl.link/chouxcream-youtube"
+            href="https://ponl.link/chouxcream-youtube?ref=choux-footer"
             title="ChouxCreamii YouTube channel"
           >
             <img
@@ -115,7 +115,7 @@ function Footer() {
           <Link
             isExternal
             className="flex items-center gap-1 text-current/60 text-xs opacity-40"
-            href="https://ponl.link"
+            href="https://ponl.link/?ref=choux-footer"
             title="ponlponl123.com homepage"
           >
             <span className="text-default-400">Made with 💛 by</span>
@@ -129,27 +129,27 @@ function Footer() {
           <Dock className="m-0 border-0 p-0" direction="middle">
             {[
               {
-                href: "https://ponl.link/chouxcream-disgd",
+                href: "https://ponl.link/chouxcream-disgd?ref=choux-footer",
                 title: "ChouxCreamii Discord server",
                 icon: <DiscordLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-twitter",
+                href: "https://ponl.link/chouxcream-twitter?ref=choux-footer",
                 title: "ChouxCreamii Twitter",
                 icon: <XLogoIcon size={24} weight="regular" />,
               },
               {
-                href: "https://ponl.link/chouxcream-tiktok",
+                href: "https://ponl.link/chouxcream-tiktok?ref=choux-footer",
                 title: "ChouxCreamii TikTok",
                 icon: <TiktokLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-facebook",
+                href: "https://ponl.link/chouxcream-facebook?ref=choux-footer",
                 title: "ChouxCreamii Facebook",
                 icon: <FacebookLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-youtube",
+                href: "https://ponl.link/chouxcream-youtube?ref=choux-footer",
                 title: "ChouxCreamii YouTube channel",
                 icon: <YoutubeLogoIcon size={24} weight="fill" />,
               },
@@ -167,7 +167,7 @@ function Footer() {
                       {item.icon}
                     </Link>
                   </TooltipTrigger>
-                  <TooltipContent>
+                  <TooltipContent className="rounded-sm">
                     <p>{item.title}</p>
                   </TooltipContent>
                 </Tooltip>
