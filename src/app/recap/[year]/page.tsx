@@ -88,7 +88,10 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
         <h1 className="text-4xl font-bold mt-4 text-center">ยังก่อนชี่ ชึบๆ</h1>
         <p className="text-xl mt-2 text-center">
           หน้านี้จะเปิดให้เข้าชมหลังจากวันที่{" "}
-          {targetDate.toLocaleDateString("th-TH", { dateStyle: "long" })}
+          {new Date(`01/01/${targetDate.getFullYear()}`).toLocaleDateString(
+            "th-TH",
+            { dateStyle: "long" },
+          )}
         </p>
         <div className="flex flex-col items-center justify-center mt-6 gap-3">
           <Link href="/" className="no-underline">

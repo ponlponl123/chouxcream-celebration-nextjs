@@ -277,72 +277,125 @@ function Page() {
             </div>
             <section
               key="section-stats"
-              className="w-full py-12 z-10 apply-default-transition"
+              className="w-full py-12 z-10 apply-default-transition my-36"
             >
-              <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div className="text-center mb-16 flex flex-col">
+                <h1 className="text-3xl">สรุปข้อมูลปีนี้</h1>
+                <span className="text-base mt-3 text-muted-foreground">
+                  ข้อมูล ณ{" "}
+                  {new Date("12/15/2026 1:02 AM").toLocaleString("th", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}{" "}
+                  ด้วย yt-dlp
+                </span>
+              </div>
+              <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 text-center">
                 {[
                   {
-                    label: "Subscribers",
-                    value: {
-                      before: 3.23,
-                      after: 3.57,
-                    },
+                    label: "ผู้ติดตาม",
+                    value: { before: 3.57, after: 4.93 },
                     unit: "k",
                   },
                   {
-                    label: "Videos",
-                    value: {
-                      before: 551,
-                      after: 564,
-                    },
+                    label: "วิดีโอ (แบบยาว)",
+                    value: { before: 1, after: 3 },
                     unit: "",
                   },
                   {
-                    label: "Streams",
-                    value: {
-                      before: 608,
-                      after: 672,
-                    },
+                    label: "Shorts (คลิปสั้น)",
+                    value: { before: 27, after: 36 },
+                    unit: "",
+                  },
+                  {
+                    label: "ไลฟ์สาธารณะ",
+                    value: { before: 140, after: 119 },
+                    unit: "",
+                  },
+                  {
+                    label: "ไลฟ์เมมเบอร์",
+                    value: { before: 19, after: 20 },
+                    unit: "",
+                  },
+                  {
+                    label: "จำนวนไลฟ์ทั้งหมด",
+                    value: { before: 159, after: 139 },
+                    unit: "",
+                  },
+                  {
+                    label: "จำนวนการรับชม",
+                    value: { before: 69578, after: 240936 },
+                    unit: "",
+                  },
+                  {
+                    label: "ชั่วโมงไลฟ์สาธารณะ",
+                    value: { before: 397.2, after: 330.5 },
                     unit: "h",
                   },
-                  { label: "Smiles", value: "∞" },
+                  {
+                    label: "ชั่วโมงไลฟ์เมมเบอร์",
+                    value: { before: 71.0, after: 68.2 },
+                    unit: "h",
+                  },
+                  {
+                    label: "ชั่วโมงไลฟ์รวมปี 2026",
+                    value: { before: 468.3, after: 398.7 },
+                    unit: "h",
+                    center: false,
+                  },
+                  {
+                    label: "รอยยิ้ม",
+                    value: "∞",
+                    center: true,
+                  },
                 ].map((stat, index) => (
                   <motion.div
                     key={index}
-                    className="flex flex-col items-center"
+                    className={twMerge(
+                      "flex flex-col items-center",
+                      stat.center && "md:col-span-5",
+                    )}
                     initial={{ opacity: 0, y: 20 }}
                     transition={{ delay: index * 0.1 }}
                     viewport={{ once: true }}
                     whileInView={{ opacity: 1, y: 0 }}
                   >
                     <div className="text-4xl font-bold text-white mb-2 relative">
-                      {typeof stat.value === "string" ? (
-                        stat.value
+                      {typeof stat.value === "string" ||
+                      typeof stat.value === "number" ? (
+                        <>
+                          {stat.value}
+                          {stat.unit ?? ""}
+                        </>
                       ) : (
                         <>
-                          {stat.value.after}
+                          {new Intl.NumberFormat("en-US", {
+                            useGrouping: true,
+                          }).format(stat.value.after)}
                           {stat.unit}+
-                          <span
-                            className={twMerge(
-                              "text-xs font-medium px-1 py-0.5 rounded-sm block absolute top-0 left-1/2 -translate-x-1/2 -translate-y-6",
-                              (stat.value.after -
-                                stat.value.before / stat.value.before) *
-                                100 >=
-                                5
-                                ? " text-green-400 bg-green-500/20"
-                                : " text-gray-400 bg-gray-500/20",
-                            )}
-                          >
-                            {(stat.value.after -
-                              stat.value.before / stat.value.before) *
-                              100 >=
-                            5
-                              ? ` +${(
-                                  (stat.value.after - stat.value.before) /
-                                  stat.value.before
-                                ).toFixed(2)}%`
-                              : ""}
-                          </span>
+                          {(() => {
+                            const pct =
+                              ((stat.value.after - stat.value.before) /
+                                stat.value.before) *
+                              100;
+                            const up = pct >= 0;
+                            return (
+                              <span
+                                className={twMerge(
+                                  "text-xs font-medium px-1 py-0.5 rounded-sm block absolute top-0 left-1/2 -translate-x-1/2 -translate-y-6",
+                                  up
+                                    ? "text-green-400 bg-green-500/20"
+                                    : "text-muted-foreground bg-muted",
+                                )}
+                              >
+                                {up ? "+" : ""}
+                                {pct.toFixed(2)}%
+                              </span>
+                            );
+                          })()}
                         </>
                       )}
                     </div>
@@ -379,7 +432,7 @@ function Page() {
                   population={1}
                 />
               </div>
-              <div className="mx-auto block w-max mt-56">
+              <div className="mx-auto flex flex-col items-center gap-3 w-max mt-56">
                 <Button
                   className="bg-linear-60 from-amber-400 to-amber-500"
                   onPress={() => setIsRatingOpen(true)}
@@ -387,6 +440,14 @@ function Page() {
                   <StarIcon size={16} weight="fill" />
                   ให้คะแนนความพึงพอใจ และข้อเสนอแนะ
                 </Button>
+                <Link
+                  className="text-xs text-zinc-400 underline-offset-4 hover:text-zinc-200 hover:underline"
+                  href="/api/recap/2026"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  ดู ChouxCreamii Recap 2026 สำหรับเด็กเนิร์ด
+                </Link>
               </div>
               <Dialog open={isRatingOpen} onOpenChange={setIsRatingOpen}>
                 <DialogContent className="sm:max-w-sm bg-zinc-900">
@@ -529,7 +590,7 @@ function Page() {
                     as={Link}
                     className="no-underline"
                     color="warning"
-                    href={"http://localhost:3002/recap/2025"}
+                    href={"/recap/2025"}
                     radius="full"
                     size="md"
                     variant="flat"

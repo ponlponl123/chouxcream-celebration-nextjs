@@ -1,4 +1,12 @@
-export type ChartColor = "pink" | "blue" | "olive" | "yellow" | "ink";
+export type ChartColor =
+  | "pink"
+  | "blue"
+  | "olive"
+  | "yellow"
+  | "ink"
+  | "red"
+  | "teal"
+  | "purple";
 export type ChartSeries = { key: string; label: string; color?: ChartColor };
 export type ChartPoint = {
   label: string;

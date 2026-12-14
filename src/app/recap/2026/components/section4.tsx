@@ -1,5 +1,163 @@
 "use client";
 
+import { AreaChart } from "@/components/ui/area-chart";
+import { BarChart } from "@/components/ui/bar-chart";
+import { ChartSeries } from "@/lib/cojeev/chart-geometry";
+
+const series: ChartSeries[] = [
+  { key: "y2025", label: "2025", color: "blue" },
+  { key: "y2026", label: "2026", color: "pink" },
+];
+
+const data = [
+  {
+    label: "Videos",
+    y2025: 1,
+    y2026: 3,
+  },
+  {
+    label: "Shorts",
+    y2025: 27,
+    y2026: 36,
+  },
+  {
+    label: "Streams",
+    y2025: 159,
+    y2026: 139,
+  },
+  {
+    label: "Stream Hours",
+    y2025: 468,
+    y2026: 399,
+  },
+];
+const data2 = [{ label: "Subscribers", y2025: 3230, y2026: 4930 }];
+const data3 = [
+  {
+    label: "Total Views",
+    y2025: 69578,
+    y2026: 240936,
+  },
+];
+
+const activitySeries: ChartSeries[] = [
+  { key: "gaming", label: "Gaming", color: "pink" },
+  { key: "freetalk", label: "FreeTalk", color: "blue" },
+  { key: "cooking", label: "Cooking", color: "yellow" },
+  { key: "music", label: "Music", color: "olive" },
+];
+
+const activityData = [
+  {
+    label: "Jan",
+    gaming: 5,
+    freetalk: 9,
+    cooking: 2,
+    music: 3,
+    streamHours: 58.8,
+    totalUploads: 23,
+  },
+  {
+    label: "Feb",
+    gaming: 4,
+    freetalk: 4,
+    cooking: 2,
+    music: 0,
+    streamHours: 29.8,
+    totalUploads: 11,
+  },
+  {
+    label: "Mar",
+    gaming: 5,
+    freetalk: 4,
+    cooking: 4,
+    music: 0,
+    streamHours: 36.9,
+    totalUploads: 14,
+  },
+  {
+    label: "Apr",
+    gaming: 6,
+    freetalk: 6,
+    cooking: 2,
+    music: 1,
+    streamHours: 35.8,
+    totalUploads: 17,
+  },
+  {
+    label: "May",
+    gaming: 6,
+    freetalk: 1,
+    cooking: 1,
+    music: 0,
+    streamHours: 29.0,
+    totalUploads: 13,
+  },
+  {
+    label: "Jun",
+    gaming: 10,
+    freetalk: 0,
+    cooking: 0,
+    music: 0,
+    streamHours: 37.3,
+    totalUploads: 14,
+  },
+  {
+    label: "Jul",
+    gaming: 11,
+    freetalk: 5,
+    cooking: 0,
+    music: 2,
+    streamHours: 36.2,
+    totalUploads: 18,
+  },
+  {
+    label: "Aug",
+    gaming: 9,
+    freetalk: 2,
+    cooking: 3,
+    music: 1,
+    streamHours: 40.5,
+    totalUploads: 18,
+  },
+  {
+    label: "Sep",
+    gaming: 2,
+    freetalk: 2,
+    cooking: 6,
+    music: 1,
+    streamHours: 24.6,
+    totalUploads: 12,
+  },
+  {
+    label: "Oct",
+    gaming: 7,
+    freetalk: 3,
+    cooking: 6,
+    music: 0,
+    streamHours: 30.1,
+    totalUploads: 18,
+  },
+  {
+    label: "Nov",
+    gaming: 4,
+    freetalk: 8,
+    cooking: 1,
+    music: 0,
+    streamHours: 24.7,
+    totalUploads: 14,
+  },
+  {
+    label: "Dec",
+    gaming: 1,
+    freetalk: 3,
+    cooking: 2,
+    music: 0,
+    streamHours: 15.1,
+    totalUploads: 6,
+  },
+];
+
 export function Section4() {
   return (
     <section
@@ -12,11 +170,77 @@ export function Section4() {
           ในปี 2025 กับปี 2026
         </h1>
         <span className="text-lg block">
-          จากจุดเริ่มต้น 3.23K+ Subscribers และ 551+ วิดีโอในปี 2025 ค่อยๆ เติบโตมาถึง
-          4,920 Subscribers
+          จาก 3,230 ผู้ติดตามในปี 2025 เติบโตสู่ 4,930 ผู้ติดตาม (+52.6%)
+          พร้อมยอดรับชมรวมทะลุ 240,936 ครั้ง (+246.3%) กับ 139 ไลฟ์สตรีมรวมกว่า
+          398.7 ชั่วโมงตลอดปี 2026
         </span>
       </div>
-      <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl" />
+      <div className="w-full flex flex-wrap gap-2">
+        {[...data2, ...data].map((item) => {
+          const pct = ((item.y2026 - item.y2025) / item.y2025) * 100;
+          const up = pct >= 0;
+          return (
+            <span
+              key={item.label}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium ${
+                up
+                  ? "bg-emerald-500/15 text-emerald-400"
+                  : "bg-rose-500/15 text-rose-400"
+              }`}
+            >
+              <span className="text-foreground/80">{item.label}</span>
+              <span>
+                {up ? "+" : ""}
+                {pct.toFixed(1)}%
+              </span>
+            </span>
+          );
+        })}
+      </div>
+      <div
+        className="w-full h-full min-w-0 flex-3 flex gap-3 flex-col"
+        data-chart-mode="grouped"
+      >
+        <div className="flex gap-3">
+          <div className="flex-2 min-w-0" data-chart-mode="grouped">
+            <BarChart
+              caption=""
+              className="min-h-0 flex-1"
+              data={data}
+              showTable={false}
+              series={series}
+            />
+          </div>
+          <div className="flex-1 min-w-0" data-chart-mode="grouped">
+            <BarChart
+              caption=""
+              className="min-h-0 flex-1"
+              data={data2}
+              showTable={false}
+              series={series}
+            />
+          </div>
+          <div className="flex-1 min-w-0" data-chart-mode="grouped">
+            <BarChart
+              caption=""
+              className="min-h-0 flex-1"
+              data={data3}
+              showTable={false}
+              series={series}
+            />
+          </div>
+        </div>
+        <div>
+          <AreaChart
+            caption="จำนวนกิจกรรมแต่ละหมวดหมู่ในแต่ละเดือน (2026)"
+            className="min-h-0 flex-1"
+            data={activityData}
+            series={activitySeries}
+            showTable={false}
+            variant="linear"
+          />
+        </div>
+      </div>
     </section>
   );
 }
