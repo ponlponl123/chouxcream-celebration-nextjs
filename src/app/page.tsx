@@ -40,7 +40,16 @@ function Page() {
       setMounted(true);
     };
 
-    fetch(`/api/countdown?t=${t0}`, { cache: "no-store" })
+    const params = new URLSearchParams({ t: String(t0) });
+    const debugKey = new URLSearchParams(window.location.search).get(
+      "DEBUG_UNLOCK_RECAP_COUNTDOWN_KEY",
+    );
+
+    if (debugKey) {
+      params.set("DEBUG_UNLOCK_RECAP_COUNTDOWN_KEY", debugKey);
+    }
+
+    fetch(`/api/countdown?${params.toString()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data: { targetTime?: number; serverNow?: number }) => {
         if (!data?.targetTime || !data?.serverNow) throw new Error("invalid");

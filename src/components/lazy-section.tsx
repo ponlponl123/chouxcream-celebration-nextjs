@@ -36,6 +36,9 @@ export function LazySection({
   useEffect(() => {
     if (mounted) return;
     const node = ref.current;
+
+    if (!node) return;
+
     let timerId: number | undefined;
 
     const mount = () => {
@@ -48,24 +51,22 @@ export function LazySection({
       timerId = window.setTimeout(mount, delayMs);
     }
 
-    const observer = node
-      ? new IntersectionObserver(
-          (entries) => {
-            if (entries[0]?.isIntersecting) {
-              if (timerId !== undefined) window.clearTimeout(timerId);
-              mount();
-              observer.disconnect();
-            }
-          },
-          { rootMargin },
-        )
-      : null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          if (timerId !== undefined) window.clearTimeout(timerId);
+          mount();
+          observer.disconnect();
+        }
+      },
+      { rootMargin },
+    );
 
-    if (node && observer) observer.observe(node);
+    observer.observe(node);
 
     return () => {
       if (timerId !== undefined) window.clearTimeout(timerId);
-      observer?.disconnect();
+      observer.disconnect();
     };
   }, [delayMs, mounted, rootMargin]);
 
