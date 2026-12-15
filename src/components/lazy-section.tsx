@@ -11,8 +11,19 @@ function scheduleScrollTriggerRefresh() {
   }
   refreshTimer = window.setTimeout(() => {
     refreshTimer = undefined;
-    ScrollTrigger.refresh();
-  }, 250);
+    const win = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number },
+      ) => number;
+    };
+
+    if (win.requestIdleCallback) {
+      win.requestIdleCallback(() => ScrollTrigger.refresh(), { timeout: 600 });
+    } else {
+      ScrollTrigger.refresh();
+    }
+  }, 600);
 }
 
 interface LazySectionProps {
@@ -40,6 +51,14 @@ export function LazySection({
     if (!node) return;
 
     let timerId: number | undefined;
+    let idleId: number | undefined;
+    const win = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
 
     const mount = () => {
       React.startTransition(() => {
@@ -48,13 +67,20 @@ export function LazySection({
     };
 
     if (typeof delayMs === "number") {
-      timerId = window.setTimeout(mount, delayMs);
+      timerId = window.setTimeout(() => {
+        if (win.requestIdleCallback) {
+          idleId = win.requestIdleCallback(mount, { timeout: 500 });
+        } else {
+          mount();
+        }
+      }, delayMs);
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           if (timerId !== undefined) window.clearTimeout(timerId);
+          if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
           mount();
           observer.disconnect();
         }
@@ -66,6 +92,7 @@ export function LazySection({
 
     return () => {
       if (timerId !== undefined) window.clearTimeout(timerId);
+      if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
       observer.disconnect();
     };
   }, [delayMs, mounted, rootMargin]);

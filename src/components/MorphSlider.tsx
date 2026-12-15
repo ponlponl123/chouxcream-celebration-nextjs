@@ -308,9 +308,13 @@ class MorphEngine {
   private textures: Texture[];
   private sizes: [number, number][];
   private resizeObserver: ResizeObserver;
+  private intersectionObserver: IntersectionObserver;
+  private visible = true;
+  private lastOverlayHex = "";
   private raf = 0;
   private boundLoop: (t: number) => void;
   private boundContextLost: (e: Event) => void;
+  private boundVisibility: () => void;
 
   constructor(container: HTMLElement, config: EngineConfig) {
     this.container = container;
@@ -324,7 +328,7 @@ class MorphEngine {
     this.renderer = new Renderer({
       alpha: false,
       antialias: true,
-      dpr: Math.min(window.devicePixelRatio || 1, config.dprCap),
+      dpr: Math.min(window.devicePixelRatio || 1, config.dprCap, 1.5),
     });
     this.gl = this.renderer.gl;
     this.gl.clearColor(0.05, 0.05, 0.06, 1);
@@ -382,7 +386,28 @@ class MorphEngine {
     this.loadTextures();
 
     this.boundLoop = this.loop.bind(this);
-    this.raf = requestAnimationFrame(this.boundLoop);
+    this.boundVisibility = () => {
+      if (document.hidden) {
+        this.pauseLoop();
+      } else if (this.visible) {
+        this.wakeLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", this.boundVisibility);
+
+    this.intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        this.visible = entries.some((entry) => entry.isIntersecting);
+        if (this.visible && !document.hidden) {
+          this.wakeLoop();
+        } else {
+          this.pauseLoop();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    this.intersectionObserver.observe(container);
+    this.wakeLoop();
   }
 
   private loadTextures(): void {
@@ -428,10 +453,28 @@ class MorphEngine {
     this.program.uniforms.uScale.value = opts.scale;
     this.program.uniforms.uAberration.value = opts.aberration;
     this.program.uniforms.uDrift.value = opts.drift;
-    this.program.uniforms.uOverlay.value = hexToRgb(opts.overlayColor);
+    if (opts.overlayColor !== this.lastOverlayHex) {
+      this.lastOverlayHex = opts.overlayColor;
+      this.program.uniforms.uOverlay.value = hexToRgb(opts.overlayColor);
+    }
+  }
+
+  private wakeLoop(): void {
+    if (!this.raf && this.visible && !document.hidden) {
+      this.raf = requestAnimationFrame(this.boundLoop);
+    }
+  }
+
+  private pauseLoop(): void {
+    if (this.raf) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+    }
   }
 
   private loop(t: number): void {
+    this.raf = 0;
+    if (!this.visible || document.hidden) return;
     this.program.uniforms.uTime.value = t * 0.001;
     if (!this.dragging && !this.animating) this.syncOptions();
     this.renderer.render({ scene: this.mesh });
@@ -587,9 +630,11 @@ class MorphEngine {
   }
 
   destroy(): void {
-    cancelAnimationFrame(this.raf);
+    this.pauseLoop();
     if (this.tween) this.tween.kill();
     this.resizeObserver.disconnect();
+    this.intersectionObserver.disconnect();
+    document.removeEventListener("visibilitychange", this.boundVisibility);
     this.canvas.removeEventListener("webglcontextlost", this.boundContextLost);
     this.textures.forEach((tex) => {
       if (tex && tex.texture) this.gl.deleteTexture(tex.texture);

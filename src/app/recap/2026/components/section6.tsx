@@ -340,6 +340,7 @@ export function Section6() {
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <DriftWall
+          blur={2}
           columns={11}
           depth={120}
           dim={0.55}
@@ -361,7 +362,7 @@ export function Section6() {
           tilt={16}
           turn={-14}
           variance={0.45}
-          className="opacity-20 blur-[2px]"
+          className="opacity-20"
         />
         <div
           aria-hidden="true"
@@ -430,7 +431,9 @@ export function Section6() {
                           <img
                             alt={`${c.title} ${i + 1}`}
                             className={`h-full rounded-md object-cover ${
-                              tab === "shorts" ? "aspect-[9/16]" : "aspect-video"
+                              tab === "shorts"
+                                ? "aspect-[9/16]"
+                                : "aspect-video"
                             }`}
                             decoding="async"
                             referrerPolicy="no-referrer"

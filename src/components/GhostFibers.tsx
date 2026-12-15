@@ -999,7 +999,7 @@ const GhostFibers = ({
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, 1.5);
       const longest = Math.max(width, height) * baseDpr;
       const ratio =
         longest > MAX_RENDER_DIM

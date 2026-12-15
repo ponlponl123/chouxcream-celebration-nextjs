@@ -29,6 +29,7 @@ export interface DriftWallProps {
   fade?: number;
   dim?: number;
   grayscale?: boolean;
+  blur?: number;
   overlayColor?: string;
   className?: string;
   style?: CSSProperties;
@@ -79,6 +80,7 @@ const DriftWall = ({
   fade = 0.6,
   dim = 0.55,
   grayscale = false,
+  blur = 0,
   overlayColor = '#060010',
   className = '',
   style
@@ -101,6 +103,7 @@ const DriftWall = ({
   const activeIdRef = useRef<string | null>(null);
   const [reduced, setReduced] = useState(false);
   const inViewRef = useRef(true);
+  const wakeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -108,12 +111,25 @@ const DriftWall = ({
     const io = new IntersectionObserver(
       ([entry]) => {
         inViewRef.current = entry?.isIntersecting ?? true;
-        if (inViewRef.current) lastTsRef.current = null;
+        if (inViewRef.current && !document.hidden) {
+          lastTsRef.current = null;
+          wakeRef.current?.();
+        }
       },
       { rootMargin: '200px 0px' }
     );
+    const onVisibility = () => {
+      if (!document.hidden && inViewRef.current) {
+        lastTsRef.current = null;
+        wakeRef.current?.();
+      }
+    };
     io.observe(el);
-    return () => io.disconnect();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, []);
 
   useEffect(() => {
@@ -174,22 +190,24 @@ const DriftWall = ({
   );
 
   useEffect(() => {
+    applyPlaneTransform(0, 0);
+
     const animate = (ts: number) => {
-      if (!inViewRef.current) {
-        rafRef.current = requestAnimationFrame(animate);
-        return;
-      }
+      rafRef.current = null;
+      if (!inViewRef.current || document.hidden) return;
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
       lastTsRef.current = ts;
 
-      const maxTilt = parallax * 8;
-      const targetX = pointerRef.current.x * maxTilt;
-      const targetY = -pointerRef.current.y * maxTilt;
-      const damp = 1 - Math.exp(-dt / 0.12);
-      pointerDampedRef.current.x += (targetX - pointerDampedRef.current.x) * damp;
-      pointerDampedRef.current.y += (targetY - pointerDampedRef.current.y) * damp;
-      applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
+      if (parallax > 0) {
+        const maxTilt = parallax * 8;
+        const targetX = pointerRef.current.x * maxTilt;
+        const targetY = -pointerRef.current.y * maxTilt;
+        const damp = 1 - Math.exp(-dt / 0.12);
+        pointerDampedRef.current.x += (targetX - pointerDampedRef.current.x) * damp;
+        pointerDampedRef.current.y += (targetY - pointerDampedRef.current.y) * damp;
+        applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y);
+      }
 
       if (!reduced) {
         for (let c = 0; c < trackRefs.current.length; c++) {
@@ -208,6 +226,7 @@ const DriftWall = ({
           const el = trackRefs.current[c];
           if (el) el.style.transform = `translate3d(0, ${-next}px, 0)`;
         }
+        rafRef.current = requestAnimationFrame(animate);
       } else {
         for (let c = 0; c < trackRefs.current.length; c++) {
           const el = trackRefs.current[c];
@@ -215,13 +234,19 @@ const DriftWall = ({
           if (el && meta) el.style.transform = `translate3d(0, ${-(offsetsRef.current[c] ?? 0)}px, 0)`;
         }
       }
-
-      rafRef.current = requestAnimationFrame(animate);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
+    const wake = () => {
+      if (rafRef.current === null && inViewRef.current && !document.hidden) {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+    wakeRef.current = wake;
+    wake();
+
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      wakeRef.current = null;
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTsRef.current = null;
     };
@@ -312,6 +337,7 @@ const DriftWall = ({
   );
   const imgClass = cx(
     'block h-full w-full select-none object-cover',
+    blur > 0 && 'scale-105',
     grayscale && '[filter:grayscale(var(--dw-gray))_saturate(0.92)]',
     grayscale && 'transition-[filter] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
     grayscale && 'group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.05)] group-focus-visible/tile:[filter:grayscale(0)_saturate(1.05)]'
@@ -332,6 +358,7 @@ const DriftWall = ({
           referrerPolicy="no-referrer"
           draggable={false}
           className={imgClass}
+          style={blur > 0 ? { filter: `blur(${blur}px)` } : undefined}
         />
         <span className={overlayClass} aria-hidden="true" />
       </span>

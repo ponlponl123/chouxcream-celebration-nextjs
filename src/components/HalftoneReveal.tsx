@@ -351,30 +351,22 @@ const MASK_SCALE = 0.5;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
-};
-
-const link = (gl: WebGL2RenderingContext, fragmentSource: string) => {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+const startLink = (gl: WebGL2RenderingContext, fragmentSource: string) => {
+  const vertex = gl.createShader(gl.VERTEX_SHADER);
+  const fragment = gl.createShader(gl.FRAGMENT_SHADER);
   const program = gl.createProgram();
   if (!vertex || !fragment || !program) return null;
+  gl.shaderSource(vertex, VERTEX);
+  gl.compileShader(vertex);
+  gl.shaderSource(fragment, fragmentSource);
+  gl.compileShader(fragment);
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.bindAttribLocation(program, 0, 'aPosition');
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-  gl.deleteProgram(program);
-  return null;
+  return program;
 };
 
 const locate = (gl: WebGL2RenderingContext, program: WebGLProgram, names: string[]) => {
@@ -485,10 +477,14 @@ const HalftoneReveal = ({
     });
     if (!container || !canvas || !gl) return undefined;
 
-    const maskProgram = link(gl, MASK);
-    const viewProgram = link(gl, VIEW);
+    const parallelExt = gl.getExtension('KHR_parallel_shader_compile') as {
+      COMPLETION_STATUS_KHR: number;
+    } | null;
+    const maskProgram = startLink(gl, MASK);
+    const viewProgram = startLink(gl, VIEW);
     if (!maskProgram || !viewProgram) return undefined;
-    const maskUniforms = locate(gl, maskProgram, [
+
+    const MASK_UNIFORM_NAMES = [
       'uPrevious',
       'uTexture',
       'uView',
@@ -498,8 +494,8 @@ const HalftoneReveal = ({
       'uSoftness',
       'uStrength',
       'uFade'
-    ]);
-    const viewUniforms = locate(gl, viewProgram, [
+    ];
+    const VIEW_UNIFORM_NAMES = [
       'uImage',
       'uMask',
       'uResolution',
@@ -526,7 +522,33 @@ const HalftoneReveal = ({
       'uIntro',
       'uBursts',
       'uBurstWidth'
-    ]);
+    ];
+
+    let maskUniforms: Record<string, WebGLUniformLocation | null> = {};
+    let viewUniforms: Record<string, WebGLUniformLocation | null> = {};
+    let programsReady = false;
+    let programsFailed = false;
+
+    const checkProgramsReady = () => {
+      if (programsReady) return true;
+      if (programsFailed) return false;
+      if (parallelExt) {
+        const maskDone = gl.getProgramParameter(maskProgram, parallelExt.COMPLETION_STATUS_KHR);
+        const viewDone = gl.getProgramParameter(viewProgram, parallelExt.COMPLETION_STATUS_KHR);
+        if (!maskDone || !viewDone) return false;
+      }
+      if (
+        !gl.getProgramParameter(maskProgram, gl.LINK_STATUS) ||
+        !gl.getProgramParameter(viewProgram, gl.LINK_STATUS)
+      ) {
+        programsFailed = true;
+        return false;
+      }
+      maskUniforms = locate(gl, maskProgram, MASK_UNIFORM_NAMES);
+      viewUniforms = locate(gl, viewProgram, VIEW_UNIFORM_NAMES);
+      programsReady = true;
+      return true;
+    };
 
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
@@ -537,7 +559,7 @@ const HalftoneReveal = ({
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
-    const floatMask = !!gl.getExtension('EXT_color_buffer_float');
+    const floatMask = false;
     const imageTexture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, imageTexture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -622,7 +644,7 @@ const HalftoneReveal = ({
     const applyResize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       state.width = width;
       state.height = height;
       state.dpr = dpr;
@@ -721,6 +743,10 @@ const HalftoneReveal = ({
         applyResize();
       }
       if (!alive || !visible || document.hidden) return;
+      if (!checkProgramsReady()) {
+        if (!programsFailed) raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 1 / 60;
       last = now;
@@ -781,6 +807,7 @@ const HalftoneReveal = ({
     const image = new Image();
     image.crossOrigin = 'anonymous';
     image.referrerPolicy = 'no-referrer';
+    image.decoding = 'async';
     image.decoding = 'async';
     image.onload = () => {
       if (!alive) return;

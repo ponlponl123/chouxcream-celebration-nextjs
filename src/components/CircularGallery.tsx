@@ -525,6 +525,33 @@ const CircularGallery = ({
     let lastItems: GalleryItem[] | null = null;
     let typing = false;
 
+    const pendingUploads: Array<{ url: string; entry: TextureEntry; image: HTMLImageElement }> = [];
+    let uploadRaf = 0;
+
+    const flushUpload = () => {
+      uploadRaf = 0;
+      const next = pendingUploads.shift();
+      if (next && textures.has(next.url)) {
+        const { entry, image } = next;
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        entry.texture = texture;
+        entry.aspect = image.naturalWidth / Math.max(1, image.naturalHeight);
+        entry.loaded = true;
+        wake();
+      }
+      if (pendingUploads.length > 0) {
+        uploadRaf = requestAnimationFrame(flushUpload);
+      }
+    };
+
     const textureFor = (url: string): TextureEntry => {
       const existing = textures.get(url);
       if (existing) return existing;
@@ -536,24 +563,8 @@ const CircularGallery = ({
       image.decoding = 'async';
       image.onload = () => {
         if (!textures.has(url)) return;
-        const texture = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        if (anisotropy) {
-          const max = gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
-          gl.texParameterf(gl.TEXTURE_2D, anisotropy.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, max));
-        }
-        entry.texture = texture;
-        entry.aspect = image.naturalWidth / Math.max(1, image.naturalHeight);
-        entry.loaded = true;
-        wake();
+        pendingUploads.push({ url, entry, image });
+        if (!uploadRaf) uploadRaf = requestAnimationFrame(flushUpload);
       };
       image.src = url;
       return entry;
@@ -916,7 +927,7 @@ const CircularGallery = ({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       const before = state.spacing;
@@ -1164,6 +1175,8 @@ const CircularGallery = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(uploadRaf);
+      pendingUploads.length = 0;
       clearTimeout(snapTimer);
       engineRef.current = null;
       resizeObserver.disconnect();

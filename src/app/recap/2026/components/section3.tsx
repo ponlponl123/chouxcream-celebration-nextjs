@@ -29,6 +29,10 @@ export function Section3() {
         const videoSource = videoSources[i];
 
         if (videoSource) {
+          const videoEl = videoSource.querySelector("video");
+          const playVideo = () => videoEl?.play().catch(() => {});
+          const pauseVideo = () => videoEl?.pause();
+
           gsap
             .timeline({
               scrollTrigger: {
@@ -37,6 +41,10 @@ export function Section3() {
                 end: "bottom 48%",
                 scrub: 0.8,
                 invalidateOnRefresh: true,
+                onEnter: playVideo,
+                onEnterBack: playVideo,
+                onLeave: pauseVideo,
+                onLeaveBack: pauseVideo,
               },
             })
             .to(videoSource, {
@@ -79,12 +87,11 @@ export function Section3() {
             className="absolute inset-0 opacity-0 blur-[2px]"
           >
             <video
-              autoPlay
               loop
               muted
               playsInline
               className="size-full object-cover"
-              preload="none"
+              preload="metadata"
               src={videoUrl("recap/2026/Sequence%2001.mp4")}
             />
           </div>
@@ -93,12 +100,11 @@ export function Section3() {
             className="absolute inset-0 opacity-0 blur-[2px]"
           >
             <video
-              autoPlay
               loop
               muted
               playsInline
               className="size-full object-cover"
-              preload="none"
+              preload="metadata"
               src={videoUrl("recap/2026/Sequence%2002.mp4")}
             />
           </div>
@@ -170,7 +176,7 @@ export function Section3() {
         ))}
       </div>
 
-      <LazySection delayMs={400} minHeight="600px" rootMargin="800px 0px">
+      <LazySection minHeight="600px" rootMargin="1200px 0px">
         <div
           className="shadow-transparent shadow-[0px_9rem_32rem_12rem] hover:shadow-black transition-all duration-1000 z-10"
           style={{ height: "600px", position: "relative" }}
