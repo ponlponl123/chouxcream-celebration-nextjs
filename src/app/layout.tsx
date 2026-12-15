@@ -6,7 +6,6 @@ import clsx from "clsx";
 import { Providers } from "./providers";
 
 import { DeviceCheck } from "@/components/device-check";
-import { videoUrl } from "@/config/media";
 import { siteConfig } from "@/config/site";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
 import Footer from "@/components/footer";
@@ -50,14 +49,7 @@ export default function RootLayout({
       )}
       lang="en"
     >
-      <head>
-        <link
-          as="video"
-          href={videoUrl("Comp%203.mp4")}
-          rel="preload"
-          type="video/mp4"
-        />
-      </head>
+      <head />
       <body
         suppressHydrationWarning
         className={clsx(

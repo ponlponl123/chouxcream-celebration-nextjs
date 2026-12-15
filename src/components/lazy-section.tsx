@@ -39,7 +39,7 @@ export function LazySection({
   className,
   delayMs,
   minHeight = "100dvh",
-  rootMargin = "1600px 0px",
+  rootMargin = "250px 0px",
 }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);

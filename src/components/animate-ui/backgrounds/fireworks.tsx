@@ -427,14 +427,36 @@ function FireworksBackgroundContent({
 
   React.useEffect(() => {
     const engine = engineRef.current;
-    if (!engine) return;
+    const container = containerRef.current;
+    if (!engine || !container) return;
     if (reduce) {
       engine.still();
       return;
     }
     if (!playing) return;
-    engine.start();
-    return engine.stop;
+
+    let inView = true;
+    const sync = () => {
+      if (inView && !document.hidden) engine.start();
+      else engine.stop();
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry?.isIntersecting ?? true;
+        sync();
+      },
+      { rootMargin: '150px 0px' },
+    );
+    observer.observe(container);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      engine.stop();
+    };
   }, [playing, reduce, stillKey]);
 
   return (

@@ -5,8 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { gsap } from "gsap";
 import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
+import dynamic from "next/dynamic";
 
-import RecapPage from "./recap/2026/page";
+const RecapPage = dynamic(() => import("./recap/2026/page"), { ssr: false });
 
 import CountdownRenderer from "@/app/countdown";
 import { getBangkokYear } from "@/config/date";

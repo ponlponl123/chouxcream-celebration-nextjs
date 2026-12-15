@@ -327,7 +327,7 @@ class MorphEngine {
 
     this.renderer = new Renderer({
       alpha: false,
-      antialias: true,
+      antialias: false,
       dpr: Math.min(window.devicePixelRatio || 1, config.dprCap, 1.5),
     });
     this.gl = this.renderer.gl;
@@ -416,6 +416,7 @@ class MorphEngine {
 
       img.crossOrigin = "anonymous";
       img.referrerPolicy = "no-referrer";
+      img.decoding = "async";
       img.src = item.image;
       img.onload = () => {
         const texture = new Texture(this.gl, { generateMipmaps: false });

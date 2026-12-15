@@ -573,45 +573,27 @@ const COMPOSITE_UNIFORMS = [
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
-  const shader = gl.createShader(type);
-
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-
-  return null;
-};
-
-const link = (
+const startLink = (
   gl: WebGL2RenderingContext,
   vertexSource: string,
   fragmentSource: string,
-  names: string[],
-): Program | null => {
-  const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+): WebGLProgram | null => {
+  const vertex = gl.createShader(gl.VERTEX_SHADER);
+  const fragment = gl.createShader(gl.FRAGMENT_SHADER);
   const program = gl.createProgram();
 
   if (!vertex || !fragment || !program) return null;
+  gl.shaderSource(vertex, vertexSource);
+  gl.compileShader(vertex);
+  gl.shaderSource(fragment, fragmentSource);
+  gl.compileShader(fragment);
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
 
-    return null;
-  }
-  const uniforms: Record<string, WebGLUniformLocation | null> = {};
-
-  for (const name of names)
-    uniforms[name] = gl.getUniformLocation(program, name);
-
-  return { program, uniforms };
+  return program;
 };
 
 const frustum = (fov: number, aspect: number, near: number, far: number) => {
@@ -790,20 +772,63 @@ const GhostFibers = ({
     if (!container || !canvas || !gl) return undefined;
 
     const floatTargets = !!gl.getExtension("EXT_color_buffer_float");
-    const dots = link(gl, DOT_VERTEX, DOT_FRAGMENT, DOT_UNIFORMS);
-    const dust = link(gl, DUST_VERTEX, DOT_FRAGMENT, DUST_UNIFORMS);
-    const bright = link(gl, FULLSCREEN, BRIGHT_FRAGMENT, PASS_UNIFORMS);
-    const down = link(gl, FULLSCREEN, DOWN_FRAGMENT, PASS_UNIFORMS);
-    const up = link(gl, FULLSCREEN, UP_FRAGMENT, PASS_UNIFORMS);
-    const composite = link(
-      gl,
-      FULLSCREEN,
-      COMPOSITE_FRAGMENT,
-      COMPOSITE_UNIFORMS,
-    );
+    const parallelExt = gl.getExtension("KHR_parallel_shader_compile") as {
+      COMPLETION_STATUS_KHR: number;
+    } | null;
 
-    if (!dots || !dust || !bright || !down || !up || !composite)
-      return undefined;
+    const specs: Array<[string, string, string[]]> = [
+      [DOT_VERTEX, DOT_FRAGMENT, DOT_UNIFORMS],
+      [DUST_VERTEX, DOT_FRAGMENT, DUST_UNIFORMS],
+      [FULLSCREEN, BRIGHT_FRAGMENT, PASS_UNIFORMS],
+      [FULLSCREEN, DOWN_FRAGMENT, PASS_UNIFORMS],
+      [FULLSCREEN, UP_FRAGMENT, PASS_UNIFORMS],
+      [FULLSCREEN, COMPOSITE_FRAGMENT, COMPOSITE_UNIFORMS],
+    ];
+    const rawPrograms = specs.map(([v, f]) => startLink(gl, v, f));
+
+    if (rawPrograms.some((p) => !p)) return undefined;
+
+    const programs: Program[] = rawPrograms.map((p) => ({
+      program: p!,
+      uniforms: {},
+    }));
+    const [dots, dust, bright, down, up, composite] = programs;
+    let programsReady = false;
+    let programsFailed = false;
+
+    const checkProgramsReady = () => {
+      if (programsReady) return true;
+      if (programsFailed) return false;
+      if (
+        parallelExt &&
+        programs.some(
+          (p) =>
+            !gl.getProgramParameter(
+              p.program,
+              parallelExt.COMPLETION_STATUS_KHR,
+            ),
+        )
+      ) {
+        return false;
+      }
+      for (let i = 0; i < programs.length; i++) {
+        const prog = programs[i];
+
+        if (!gl.getProgramParameter(prog.program, gl.LINK_STATUS)) {
+          programsFailed = true;
+
+          return false;
+        }
+        const names = specs[i][2];
+
+        for (const name of names) {
+          prog.uniforms[name] = gl.getUniformLocation(prog.program, name);
+        }
+      }
+      programsReady = true;
+
+      return true;
+    };
 
     const format = floatTargets ? gl.RGBA16F : gl.RGBA8;
     const makeTarget = (): Target => ({
@@ -1233,6 +1258,11 @@ const GhostFibers = ({
     const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      if (!checkProgramsReady()) {
+        if (!programsFailed) raf = requestAnimationFrame(frame);
+
+        return;
+      }
       const s = settingsRef.current;
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);

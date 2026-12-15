@@ -18,6 +18,7 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "@heroui/button";
 
 import "@/styles/recap-2026.css";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ConfettiIcon } from "@phosphor-icons/react/dist/ssr/Confetti";
 import { MouseScrollIcon } from "@phosphor-icons/react/dist/ssr/MouseScroll";
@@ -31,18 +32,49 @@ import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { ShareFatIcon } from "@phosphor-icons/react/dist/ssr/ShareFat";
 import { Shine } from "@animate-ui/react/primitives/effects/shine";
 
-import Mail from "./components/mail";
 import HeroLanding from "./components/hero-landing";
-import { Section1 } from "./components/section1";
-import { Section2 } from "./components/section2";
-import { Section3 } from "./components/section3";
-import { Section4 } from "./components/section4";
-import { Section5 } from "./components/section5";
-import { Section6 } from "./components/section6";
-import { Section7 } from "./components/section7";
 
-import { FireworksBackground } from "@/components/animate-ui/backgrounds/fireworks";
-import HelpfulRating from "@/components/kokonutui/helpful-rating";
+const Mail = dynamic(() => import("./components/mail"), { ssr: false });
+const Section1 = dynamic(
+  () => import("./components/section1").then((m) => m.Section1),
+  { ssr: false },
+);
+const Section2 = dynamic(
+  () => import("./components/section2").then((m) => m.Section2),
+  { ssr: false },
+);
+const Section3 = dynamic(
+  () => import("./components/section3").then((m) => m.Section3),
+  { ssr: false },
+);
+const Section4 = dynamic(
+  () => import("./components/section4").then((m) => m.Section4),
+  { ssr: false },
+);
+const Section5 = dynamic(
+  () => import("./components/section5").then((m) => m.Section5),
+  { ssr: false },
+);
+const Section6 = dynamic(
+  () => import("./components/section6").then((m) => m.Section6),
+  { ssr: false },
+);
+const Section7 = dynamic(
+  () => import("./components/section7").then((m) => m.Section7),
+  { ssr: false },
+);
+const FireworksBackground = dynamic(
+  () =>
+    import("@/components/animate-ui/backgrounds/fireworks").then(
+      (m) => m.FireworksBackground,
+    ),
+  { ssr: false },
+);
+const HelpfulRating = dynamic(
+  () => import("@/components/kokonutui/helpful-rating"),
+  { ssr: false },
+);
+
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
   Tooltip,
@@ -70,7 +102,7 @@ function Page() {
         setShowSections(true);
       });
     };
-    const id = window.setTimeout(unlock, 1200);
+    const id = window.setTimeout(unlock, 5200);
 
     window.addEventListener("wheel", unlock, { once: true, passive: true });
     window.addEventListener("touchstart", unlock, {
@@ -145,44 +177,55 @@ function Page() {
       if (!isContentReady) return;
       let targetY = window.scrollY;
       let isSnapping = false;
+      let cachedMaxScroll = 0;
+      let cachedSnapTops: number[] = [];
+
+      const updateSnapCache = () => {
+        cachedMaxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+        const scrollY = window.scrollY;
+        const nodes =
+          document.querySelectorAll<HTMLElement>("#section-2 section");
+
+        cachedSnapTops = Array.from(nodes, (el) =>
+          Math.max(
+            0,
+            Math.min(cachedMaxScroll, scrollY + el.getBoundingClientRect().top),
+          ),
+        );
+      };
+
+      updateSnapCache();
+      window.addEventListener("resize", updateSnapCache, { passive: true });
+      ScrollTrigger.addEventListener("refresh", updateSnapCache);
+
       const onWheel = (e: WheelEvent) => {
         e.preventDefault();
         if (isSnapping) return;
 
-        const maxScroll =
-          document.documentElement.scrollHeight - window.innerHeight;
+        const maxScroll = cachedMaxScroll;
         const nextY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY));
+        const snapTops = cachedSnapTops;
 
-        const snapSections = Array.from(
-          document.querySelectorAll<HTMLElement>("#section-2 section"),
-        );
-
-        if (snapSections.length > 0) {
+        if (snapTops.length > 0) {
           const scrollingDown = e.deltaY > 0;
-          const snapTops = snapSections.map((el) =>
-            Math.max(
-              0,
-              Math.min(
-                maxScroll,
-                window.scrollY + el.getBoundingClientRect().top,
-              ),
-            ),
-          );
+          const currentY = window.scrollY;
+          const nearSnap = snapTops.some((t) => Math.abs(t - currentY) < 20);
+          const threshold = window.innerHeight * 0.45;
 
           const targetSnap = scrollingDown
             ? snapTops.find(
                 (top) =>
-                  top > window.scrollY + 10 &&
-                  (nextY >= top - window.innerHeight * 0.45 ||
-                    snapTops.some((t) => Math.abs(t - window.scrollY) < 20)),
+                  top > currentY + 10 && (nextY >= top - threshold || nearSnap),
               )
             : [...snapTops]
                 .reverse()
                 .find(
                   (top) =>
-                    top < window.scrollY - 10 &&
-                    (nextY <= top + window.innerHeight * 0.45 ||
-                      snapTops.some((t) => Math.abs(t - window.scrollY) < 20)),
+                    top < currentY - 10 &&
+                    (nextY <= top + threshold || nearSnap),
                 );
 
           if (targetSnap !== undefined) {
@@ -224,7 +267,11 @@ function Page() {
         },
       });
 
-      return () => window.removeEventListener("wheel", onWheel);
+      return () => {
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("resize", updateSnapCache);
+        ScrollTrigger.removeEventListener("refresh", updateSnapCache);
+      };
     },
     { dependencies: [isContentReady] },
   );
@@ -281,15 +328,16 @@ function Page() {
             </motion.span>
           </motion.main>
         )}
-        {showSections && (
-          <div key="content">
+      </AnimatePresence>
+      {showSections && (
+        <div key="content">
             <div aria-label="First Impression" id="section-1">
-              <LazySection delayMs={400} minHeight="100dvh">
+              <LazySection delayMs={100} minHeight="100dvh">
                 <Section1 />
               </LazySection>
             </div>
             <div aria-label="Special Moments" id="section-2">
-              <LazySection delayMs={1200} minHeight="300dvh">
+              <LazySection delayMs={600} minHeight="300dvh">
                 <Section2 />
               </LazySection>
             </div>
@@ -298,17 +346,25 @@ function Page() {
               className="z-1"
               id="section-3"
             >
-              <LazySection delayMs={2100} minHeight="480dvh">
+              <LazySection delayMs={1200} minHeight="480dvh">
                 <Section3 />
               </LazySection>
             </div>
-            <div aria-label="Growth Comparison" id="section-4">
-              <LazySection delayMs={3100} minHeight="112dvh">
+            <div
+              aria-label="Growth Comparison"
+              className="[content-visibility:auto] [contain-intrinsic-size:112dvh]"
+              id="section-4"
+            >
+              <LazySection delayMs={1800} minHeight="112dvh">
                 <Section4 />
               </LazySection>
             </div>
-            <div aria-label="Content Mix" id="section-5">
-              <LazySection delayMs={3900} minHeight="112dvh">
+            <div
+              aria-label="Content Mix"
+              className="[content-visibility:auto] [contain-intrinsic-size:112dvh]"
+              id="section-5"
+            >
+              <LazySection delayMs={2400} minHeight="112dvh">
                 <Section5 />
               </LazySection>
             </div>
@@ -316,16 +372,28 @@ function Page() {
               aria-label="Top 2026 Highlights by Views / Stream Length"
               id="section-6"
             >
-              <LazySection delayMs={4700} minHeight="100dvh">
+              <LazySection delayMs={3000} minHeight="100dvh">
                 <Section6 />
               </LazySection>
             </div>
-            <div aria-label="test" id="section-7">
-              <LazySection delayMs={10000} minHeight="100dvh" rootMargin="400px 0px">
+            <div
+              aria-label="test"
+              className="[content-visibility:auto] [contain-intrinsic-size:100dvh]"
+              id="section-7"
+            >
+              <LazySection
+                delayMs={3800}
+                minHeight="100dvh"
+                rootMargin="400px 0px"
+              >
                 <Section7 />
               </LazySection>
             </div>
-            <LazySection delayMs={11000} minHeight="120dvh" rootMargin="400px 0px">
+            <LazySection
+              delayMs={4400}
+              minHeight="120dvh"
+              rootMargin="400px 0px"
+            >
               <section
                 key="section-stats"
                 className="w-full py-12 z-10 apply-default-transition my-36"
@@ -717,8 +785,7 @@ function Page() {
               </section>
             </LazySection>
           </div>
-        )}
-      </AnimatePresence>
+      )}
       <AnimatePresence>
         {showEndOverlay && (
           <motion.div

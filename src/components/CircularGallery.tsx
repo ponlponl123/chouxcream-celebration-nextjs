@@ -317,38 +317,22 @@ const fontScale = (font: string) => {
   return match ? parseFloat(match[1]) / 30 : 1;
 };
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
-};
-
-const link = (gl: WebGL2RenderingContext): Program | null => {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+const startLink = (gl: WebGL2RenderingContext): WebGLProgram | null => {
+  const vertex = gl.createShader(gl.VERTEX_SHADER);
+  const fragment = gl.createShader(gl.FRAGMENT_SHADER);
   const program = gl.createProgram();
   if (!vertex || !fragment || !program) return null;
+  gl.shaderSource(vertex, VERTEX);
+  gl.compileShader(vertex);
+  gl.shaderSource(fragment, FRAGMENT);
+  gl.compileShader(fragment);
   gl.attachShader(program, vertex);
   gl.attachShader(program, fragment);
   gl.bindAttribLocation(program, 0, 'aPosition');
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms: Record<string, WebGLUniformLocation | null> = {};
-  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
-  for (let i = 0; i < count; i++) {
-    const info = gl.getActiveUniform(program, i);
-    if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
-  }
-  return { program, uniforms };
+  return program;
 };
 
 const CircularGallery = ({
@@ -442,9 +426,37 @@ const CircularGallery = ({
     });
     if (!container || !canvas || !labelLayer || !caption || !gl) return undefined;
 
-    const program = link(gl);
-    if (!program) return undefined;
-    const u = program.uniforms;
+    const parallelExt = gl.getExtension('KHR_parallel_shader_compile') as {
+      COMPLETION_STATUS_KHR: number;
+    } | null;
+    const rawProgram = startLink(gl);
+    if (!rawProgram) return undefined;
+    const program: Program = { program: rawProgram, uniforms: {} };
+    let u = program.uniforms;
+    let programReady = false;
+    let programFailed = false;
+
+    const checkProgramReady = () => {
+      if (programReady) return true;
+      if (programFailed) return false;
+      if (parallelExt && !gl.getProgramParameter(rawProgram, parallelExt.COMPLETION_STATUS_KHR)) {
+        return false;
+      }
+      if (!gl.getProgramParameter(rawProgram, gl.LINK_STATUS)) {
+        programFailed = true;
+        return false;
+      }
+      const uniforms: Record<string, WebGLUniformLocation | null> = {};
+      const count = gl.getProgramParameter(rawProgram, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < count; i++) {
+        const info = gl.getActiveUniform(rawProgram, i);
+        if (info) uniforms[info.name] = gl.getUniformLocation(rawProgram, info.name);
+      }
+      program.uniforms = uniforms;
+      u = uniforms;
+      programReady = true;
+      return true;
+    };
 
     const vertices: number[] = [];
     for (let y = 0; y <= SEGMENTS_Y; y++) {
@@ -526,6 +538,9 @@ const CircularGallery = ({
     let typing = false;
 
     const pendingUploads: Array<{ url: string; entry: TextureEntry; image: HTMLImageElement }> = [];
+    const lodCanvas = document.createElement('canvas');
+    const lodCtx = lodCanvas.getContext('2d');
+    const MAX_TEX_DIM = 512;
     let uploadRaf = 0;
 
     const flushUpload = () => {
@@ -533,17 +548,31 @@ const CircularGallery = ({
       const next = pendingUploads.shift();
       if (next && textures.has(next.url)) {
         const { entry, image } = next;
+        const natW = Math.max(1, image.naturalWidth);
+        const natH = Math.max(1, image.naturalHeight);
+        let source: TexImageSource = image;
+        if (lodCtx && (natW > MAX_TEX_DIM || natH > MAX_TEX_DIM)) {
+          const scale = MAX_TEX_DIM / Math.max(natW, natH);
+          const tw = Math.max(1, Math.round(natW * scale));
+          const th = Math.max(1, Math.round(natH * scale));
+          if (lodCanvas.width !== tw || lodCanvas.height !== th) {
+            lodCanvas.width = tw;
+            lodCanvas.height = th;
+          }
+          lodCtx.drawImage(image, 0, 0, tw, th);
+          source = lodCanvas;
+        }
         const texture = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         entry.texture = texture;
-        entry.aspect = image.naturalWidth / Math.max(1, image.naturalHeight);
+        entry.aspect = natW / natH;
         entry.loaded = true;
         wake();
       }
@@ -835,6 +864,10 @@ const CircularGallery = ({
         applyResize();
       }
       if (!visible || document.hidden) return;
+      if (!checkProgramReady()) {
+        if (!programFailed) raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;
