@@ -27,7 +27,7 @@ const SECTIONS = [
         from: { x: 128, y: 140, rotateZ: -44 },
         to: { x: 49, y: 62, rotateZ: -18 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260226-QNG6gE7MnpY-live-385.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/Screenshot 2026-12-16 012627.png",
         aspect: "square",
         scale: 1.3,
       },
@@ -35,9 +35,25 @@ const SECTIONS = [
         from: { x: 128, y: 140, rotateZ: -44 },
         to: { x: 27, y: 33, rotateZ: 25 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260308-FyGX3YY2zZw-live-181.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/Screenshot 2026-12-16 012115.png",
         aspect: "square",
         scale: 0.8,
+      },
+      {
+        from: { x: 128, y: 150, rotateZ: -63 },
+        to: { x: 63, y: 76, rotateZ: 7 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260226-QNG6gE7MnpY-live-385.jpg",
+        aspect: "video",
+        scale: 0.6,
+      },
+      {
+        from: { x: 128, y: 160, rotateZ: -63 },
+        to: { x: 39, y: 28, rotateZ: -3 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260308-FyGX3YY2zZw-live-181.jpg",
+        aspect: "square",
+        scale: 0.4,
       },
     ],
   },
@@ -58,7 +74,7 @@ const SECTIONS = [
         from: { x: 128, y: -16, rotateZ: -44 },
         to: { x: 56, y: 40, rotateZ: -6 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260608-Xi6eogW2hC4-live-258.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/Screenshot 2026-12-16 013037.png",
         aspect: "video",
         scale: 2,
       },
@@ -66,9 +82,25 @@ const SECTIONS = [
         from: { x: 128, y: 49, rotateZ: -44 },
         to: { x: 32, y: 66, rotateZ: 5 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260430-2qFYsZNLYLw-live-196.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/Screenshot 2026-12-16 012846.png",
         aspect: "square",
         scale: 1.2,
+      },
+      {
+        from: { x: 128, y: -16, rotateZ: -44 },
+        to: { x: 66, y: 20, rotateZ: 6 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260608-Xi6eogW2hC4-live-258.jpg",
+        aspect: "video",
+        scale: 0.7,
+      },
+      {
+        from: { x: 128, y: 49, rotateZ: -44 },
+        to: { x: 17, y: 79, rotateZ: -5 },
+        image:
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260430-2qFYsZNLYLw-live-196.jpg",
+        aspect: "square",
+        scale: 0.5,
       },
     ],
   },
@@ -113,7 +145,7 @@ const SECTIONS = [
         from: { x: 128, y: 56, rotateZ: -44 },
         to: { x: 27, y: 57, rotateZ: 23 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260708-Q-3bB1OsAYo-live-240.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events/Screenshot 2026-12-16 013818.png",
         aspect: "video",
         scale: 0.9,
       },

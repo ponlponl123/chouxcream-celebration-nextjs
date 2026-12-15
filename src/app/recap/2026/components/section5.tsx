@@ -10,53 +10,58 @@ const radarSeries: ChartSeries[] = [
 ];
 
 export const pieData = [
-  { label: "เกม", value: 65, color: "pink" as const },
-  { label: "สยองขวัญ", value: 5, color: "red" as const },
-  { label: "พูดคุย", value: 20, color: "blue" as const },
-  { label: "ทำอาหาร", value: 29, color: "yellow" as const },
-  { label: "เพลง / คัฟเวอร์", value: 8, color: "olive" as const },
-  { label: "ชีวิตในญี่ปุ่น", value: 17, color: "teal" as const },
-  { label: "เมมเบอร์", value: 24, color: "purple" as const },
-  { label: "คลิปและอื่นๆ", value: 10, color: "ink" as const },
+  { label: "เกม", value: 61, color: "pink" as const },
+  { label: "สยองขวัญ", value: 4, color: "red" as const },
+  { label: "พูดคุย", value: 18, color: "blue" as const },
+  { label: "ทำอาหาร", value: 25, color: "yellow" as const },
+  { label: "เพลง / คัฟเวอร์", value: 3, color: "olive" as const },
+  { label: "ชีวิตในญี่ปุ่น", value: 10, color: "teal" as const },
+  { label: "เมมเบอร์", value: 21, color: "purple" as const },
+  { label: "คลิปสั้น (Shorts)", value: 36, color: "ink" as const },
 ];
 
 export const radarData = [
   {
     label: "เกม",
-    lscore: 25,
-    cscore: 66,
+    lscore: 20,
+    cscore: 61,
   },
   {
     label: "พูดคุย",
-    lscore: 100,
-    cscore: 47,
+    lscore: 14,
+    cscore: 18,
   },
   {
     label: "สยองขวัญ",
-    lscore: 13,
-    cscore: 5,
+    lscore: 10,
+    cscore: 4,
   },
   {
     label: "ทำอาหาร",
-    lscore: 25,
-    cscore: 29,
+    lscore: 20,
+    cscore: 25,
   },
   {
     label: "เพลง",
-    lscore: 5,
-    cscore: 8,
+    lscore: 3,
+    cscore: 3,
   },
   {
     label: "เมมเบอร์",
-    lscore: 20,
-    cscore: 24,
+    lscore: 19,
+    cscore: 21,
+  },
+  {
+    label: "Shorts",
+    lscore: 27,
+    cscore: 36,
   },
 ];
 
 export function Section5() {
   return (
     <section
-      className={`w-dvw h-[112dvh] flex flex-col p-32 items-center justify-center gap-6`}
+      className={`w-dvw h-[116dvh] flex flex-col p-32 items-center justify-center gap-6`}
     >
       <div className="min-w-0 flex flex-col gap-6">
         <h1 className="text-6xl text-center">เนื้อหาปี 2026</h1>

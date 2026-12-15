@@ -1,7 +1,25 @@
 "use client";
 
+import { Link } from "@heroui/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import {
+  Tabs,
+  TabsContent,
+  TabsContents,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsList,
+  TabsTrigger,
+} from "@animate-ui/react/primitives/tabs";
+
 import { AreaChart } from "@/components/ui/area-chart";
 import { BarChart } from "@/components/ui/bar-chart";
+import { LineChart } from "@/components/ui/line-chart";
+import {
+  MONTHLY_TOP5_VIEWS_2026,
+  MONTHS_2026,
+} from "@/config/recap-2026-monthly-top5";
+import { siteConfig } from "@/config/site";
 import { ChartSeries } from "@/lib/cojeev/chart-geometry";
 import { calcGrowthPercent } from "@/lib/utils";
 
@@ -159,10 +177,175 @@ const activityData = [
   },
 ];
 
+const monthlyViewsSeries: ChartSeries[] = [
+  { key: "views", label: "ยอดรับชมรวม", color: "pink" },
+];
+
+const monthlyViewsData = [
+  { label: "Jan", views: 26414 },
+  { label: "Feb", views: 4375 },
+  { label: "Mar", views: 10879 },
+  { label: "Apr", views: 10427 },
+  { label: "May", views: 72323 },
+  { label: "Jun", views: 3776 },
+  { label: "Jul", views: 41096 },
+  { label: "Aug", views: 39200 },
+  { label: "Sep", views: 9751 },
+  { label: "Oct", views: 12400 },
+  { label: "Nov", views: 6808 },
+  { label: "Dec", views: 3487 },
+];
+
+const categoryPopulationSeries: ChartSeries[] = [
+  { key: "shorts", label: "คลิปสั้น (Shorts)", color: "ink" },
+  { key: "gaming", label: "เกม", color: "pink" },
+  { key: "cooking", label: "ทำอาหาร", color: "yellow" },
+  { key: "member", label: "เมมเบอร์", color: "purple" },
+  { key: "freetalk", label: "พูดคุย", color: "blue" },
+  { key: "jp_life", label: "ชีวิตในญี่ปุ่น", color: "teal" },
+  { key: "music", label: "เพลง", color: "olive" },
+  { key: "horror", label: "สยองขวัญ", color: "red" },
+];
+
+const categoryPopulationData = [
+  {
+    label: "Jan",
+    shorts: 22784,
+    gaming: 334,
+    cooking: 151,
+    member: 0,
+    freetalk: 236,
+    jp_life: 1044,
+    music: 1865,
+    horror: 0,
+  },
+  {
+    label: "Feb",
+    shorts: 2403,
+    gaming: 790,
+    cooking: 436,
+    member: 0,
+    freetalk: 204,
+    jp_life: 355,
+    music: 0,
+    horror: 187,
+  },
+  {
+    label: "Mar",
+    shorts: 8890,
+    gaming: 723,
+    cooking: 805,
+    member: 0,
+    freetalk: 461,
+    jp_life: 0,
+    music: 0,
+    horror: 0,
+  },
+  {
+    label: "Apr",
+    shorts: 8531,
+    gaming: 1099,
+    cooking: 0,
+    member: 0,
+    freetalk: 560,
+    jp_life: 0,
+    music: 237,
+    horror: 0,
+  },
+  {
+    label: "May",
+    shorts: 71022,
+    gaming: 841,
+    cooking: 180,
+    member: 280,
+    freetalk: 0,
+    jp_life: 0,
+    music: 0,
+    horror: 0,
+  },
+  {
+    label: "Jun",
+    shorts: 1442,
+    gaming: 2334,
+    cooking: 0,
+    member: 0,
+    freetalk: 0,
+    jp_life: 0,
+    music: 0,
+    horror: 0,
+  },
+  {
+    label: "Jul",
+    shorts: 38331,
+    gaming: 2139,
+    cooking: 0,
+    member: 0,
+    freetalk: 284,
+    jp_life: 174,
+    music: 0,
+    horror: 168,
+  },
+  {
+    label: "Aug",
+    shorts: 36243,
+    gaming: 2131,
+    cooking: 826,
+    member: 0,
+    freetalk: 0,
+    jp_life: 0,
+    music: 0,
+    horror: 0,
+  },
+  {
+    label: "Sep",
+    shorts: 2336,
+    gaming: 2386,
+    cooking: 4268,
+    member: 0,
+    freetalk: 0,
+    jp_life: 557,
+    music: 204,
+    horror: 0,
+  },
+  {
+    label: "Oct",
+    shorts: 3498,
+    gaming: 5172,
+    cooking: 3431,
+    member: 0,
+    freetalk: 299,
+    jp_life: 0,
+    music: 0,
+    horror: 0,
+  },
+  {
+    label: "Nov",
+    shorts: 5131,
+    gaming: 274,
+    cooking: 237,
+    member: 0,
+    freetalk: 1009,
+    jp_life: 0,
+    music: 0,
+    horror: 157,
+  },
+  {
+    label: "Dec",
+    shorts: 1263,
+    gaming: 0,
+    cooking: 1194,
+    member: 0,
+    freetalk: 762,
+    jp_life: 0,
+    music: 0,
+    horror: 268,
+  },
+];
+
 export function Section4() {
   return (
     <section
-      className={`w-dvw h-[112dvh] flex flex-col p-32 items-center justify-center gap-6`}
+      className={`w-dvw h-[240dvh] flex flex-col p-32 items-center justify-center gap-6`}
     >
       <div className="min-w-0 w-full flex flex-col gap-6">
         <h1 className="text-6xl">
@@ -241,6 +424,125 @@ export function Section4() {
             showTable={false}
             variant="linear"
           />
+        </div>
+        <div className="flex gap-3">
+          <div className="flex-1 min-w-0">
+            <AreaChart
+              caption="ยอดรับชมรวมในแต่ละเดือน (2026)"
+              className="min-h-0 flex-1"
+              data={monthlyViewsData}
+              series={monthlyViewsSeries}
+              showTable={false}
+              variant="linear"
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <LineChart
+              caption="ยอดรับชมแยกตามหมวดหมู่รายเดือน (วิว / 2026)"
+              className="min-h-0 flex-1"
+              data={categoryPopulationData}
+              series={categoryPopulationSeries}
+              showTable={false}
+              variant="smooth"
+            />
+          </div>
+        </div>
+        <div className="mt-4 w-full">
+          <h3 className="text-xl font-medium mb-3">
+            5 อันดับยอดรับชมสูงสุดในแต่ละเดือน (2026)
+          </h3>
+          <Tabs defaultValue="Jan">
+            <TabsHighlight className="absolute inset-0 rounded-3xl bg-primary">
+              <TabsList className="flex flex-wrap rounded-3xl bg-muted/30 p-1">
+                {MONTHS_2026.map((month) => (
+                  <TabsHighlightItem
+                    key={month}
+                    className="flex-1 min-w-14"
+                    value={month}
+                  >
+                    <TabsTrigger
+                      className="w-full py-2 px-3 text-sm text-center data-active:text-primary-foreground"
+                      value={month}
+                    >
+                      {month}
+                    </TabsTrigger>
+                  </TabsHighlightItem>
+                ))}
+              </TabsList>
+            </TabsHighlight>
+            <TabsContents className="mt-4">
+              {MONTHS_2026.map((month) => {
+                const list = MONTHLY_TOP5_VIEWS_2026[month];
+                const maxViews = Math.max(1, ...list.map((c) => c.views));
+
+                return (
+                  <TabsContent
+                    key={month}
+                    className="flex flex-col gap-3 p-2"
+                    value={month}
+                  >
+                    {list.map((c) => {
+                      const ratio = Math.max(
+                        4,
+                        Math.min(100, (c.views / maxViews) * 100),
+                      );
+
+                      return (
+                        <div key={c.id} className="w-full h-24 flex">
+                          <img
+                            alt={`${c.title} #${c.rank}`}
+                            className={`h-full rounded-md object-cover ${
+                              c.type === "short"
+                                ? "aspect-[9/16]"
+                                : "aspect-video"
+                            }`}
+                            decoding="async"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            src={c.image}
+                          />
+                          <div className="flex flex-col flex-1 min-w-0 px-3 py-1.5 gap-2">
+                            <div className="flex w-full items-center gap-2">
+                              <h4 className="text-base truncate flex-1 min-w-0">
+                                {c.title}
+                              </h4>
+                              <span className="ml-auto text-2xl font-medium">
+                                #{c.rank}
+                              </span>
+                            </div>
+                            <div className="flex w-full text-sm text-muted-foreground">
+                              <span className="truncate flex-1 min-w-0">
+                                {c.views.toLocaleString("en-US")} วิว
+                              </span>
+                              <Link
+                                className="ml-auto"
+                                href={`https://youtu.be/${c.id}?ref=${siteConfig.links.celebration}?ref=shared-recap-2026`}
+                                target="_blank"
+                              >
+                                <ArrowUpRightIcon
+                                  className="mr-1.5"
+                                  size={14}
+                                  weight="bold"
+                                />
+                                ไปยังวิดีโอ
+                              </Link>
+                            </div>
+                            <div className="w-full flex gap-1 h-1.5 rounded-full">
+                              <div
+                                className="bg-primary h-full rounded-full"
+                                style={{ width: `${ratio}%` }}
+                              />
+                              <div className="min-w-0 flex-1 bg-muted h-full rounded-full" />
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </TabsContent>
+                );
+              })}
+            </TabsContents>
+          </Tabs>
         </div>
       </div>
     </section>

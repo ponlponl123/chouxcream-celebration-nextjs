@@ -151,6 +151,22 @@ function Page() {
       window.addEventListener("resize", updateSnapCache, { passive: true });
       ScrollTrigger.addEventListener("refresh", updateSnapCache);
 
+      let refreshTimer: number | null = null;
+      const contentEl = document.getElementById("recap-content");
+      const resizeObserver = contentEl
+        ? new ResizeObserver(() => {
+            if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(() => {
+              ScrollTrigger.refresh();
+              updateSnapCache();
+            }, 120);
+          })
+        : null;
+
+      if (contentEl && resizeObserver) {
+        resizeObserver.observe(contentEl);
+      }
+
       const onWheel = (e: WheelEvent) => {
         e.preventDefault();
         if (isSnapping) return;
@@ -219,6 +235,8 @@ function Page() {
       });
 
       return () => {
+        if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+        resizeObserver?.disconnect();
         window.removeEventListener("wheel", onWheel);
         window.removeEventListener("resize", updateSnapCache);
         ScrollTrigger.removeEventListener("refresh", updateSnapCache);
@@ -275,7 +293,7 @@ function Page() {
           เลื่อนลงเพื่อดูสถิติและความทรงจำดีๆ ในปีนี้!
         </motion.span>
       </motion.main>
-      <div key="content">
+      <div key="content" id="recap-content">
         <div aria-label="First Impression" id="section-1">
           <Section1 />
         </div>
@@ -285,11 +303,7 @@ function Page() {
         <div aria-label="Quote &amp; Meme Board" className="z-1" id="section-3">
           <Section3 />
         </div>
-        <div
-          aria-label="Growth Comparison"
-          className="[content-visibility:auto] [contain-intrinsic-size:112dvh]"
-          id="section-4"
-        >
+        <div aria-label="Growth Comparison" id="section-4">
           <Section4 />
         </div>
         <div
