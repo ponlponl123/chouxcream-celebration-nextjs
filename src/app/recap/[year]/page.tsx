@@ -27,7 +27,7 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
           <RecapSelector />
           <span className="text-sm text-foreground/20 mt-3">หรือ</span>
           <div className="flex flex-col items-center justify-center mt-3 gap-3">
-            <Link href="/" className="no-underline">
+            <Link className="no-underline" href="/">
               <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                 <HouseIcon className="mr-2" size={16} weight="fill" />
                 กลับหน้าแรก
@@ -69,7 +69,7 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
             <span className="text-sm text-foreground/20">(เวลาประเทศไทย)</span>
           </p>
           <div className="flex flex-col items-center justify-center mt-6 gap-3">
-            <Link href="/" className="no-underline">
+            <Link className="no-underline" href="/">
               <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
                 <TimerIcon className="mr-2" size={16} weight="fill" />
                 นับถอยหลัง
@@ -94,7 +94,7 @@ async function Page({ params }: { params: Promise<{ year: string }> }) {
           )}
         </p>
         <div className="flex flex-col items-center justify-center mt-6 gap-3">
-          <Link href="/" className="no-underline">
+          <Link className="no-underline" href="/">
             <button className="px-4 py-2 bg-amber-400 text-white flex items-center rounded-full hover:bg-amber-500 active:scale-95 apply-default-transition active:duration-75!">
               <HouseIcon className="mr-2" size={16} weight="fill" />
               กลับหน้าแรก

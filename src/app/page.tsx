@@ -4,18 +4,15 @@ import Countdown from "react-countdown";
 import { AnimatePresence, motion } from "framer-motion";
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { gsap } from "gsap";
+import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
 
 import RecapPage from "./recap/2026/page";
 
 import CountdownRenderer from "@/app/countdown";
-import { dateBuilder } from "@/lib/utils";
-import {
-  debugDate,
-  getBangkokYear,
-  getNextCelebrationDate,
-} from "@/config/date";
+import { getBangkokYear } from "@/config/date";
+import { siteConfig } from "@/config/site";
+import { getCountdownTargetMs } from "@/lib/utils";
 import GhostFibers from "@/components/GhostFibers";
-import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
 
 function Page() {
   const [mounted, setMounted] = React.useState(false);
@@ -53,13 +50,7 @@ function Page() {
         applyTarget(data.targetTime, estimatedServerNow - t1);
       })
       .catch(() => {
-        const fallbackTarget =
-          process.env.NODE_ENV === "development" &&
-          process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
-            ? dateBuilder(getBangkokYear(), debugDate).getTime()
-            : getNextCelebrationDate().getTime();
-
-        applyTarget(fallbackTarget, 0);
+        applyTarget(getCountdownTargetMs(Date.now()), 0);
       });
 
     return () => {
@@ -141,10 +132,7 @@ function Page() {
             />
           </motion.div>
           <div className="flex flex-col w-full max-w-2xl text-center items-center justify-center gap-1">
-            <AnimatePresence
-              key="countdown-timer-container"
-              initial={true}
-            >
+            <AnimatePresence key="countdown-timer-container" initial={true}>
               {timeleft > 60 * 1000 && (
                 <>
                   <motion.div
@@ -189,7 +177,7 @@ function Page() {
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-3 countdown-text"
                       data-apply-default-transitions="false"
-                      href="https://ponl.link/chouxcream-youtube?ref=choux-countdown"
+                      href={`${siteConfig.links.youtube}?ref=choux-countdown`}
                       initial={{ opacity: 0, y: -12 }}
                       layoutId="countdown-link"
                       rel="noopener noreferrer"
@@ -239,7 +227,7 @@ function Page() {
                     <a
                       className="mt-3 countdown-text"
                       data-apply-default-transitions="false"
-                      href="https://ponl.link/how-to-use-gpu-on-browser?ref=choux-countdown"
+                      href={`${siteConfig.links.gpuGuide}?ref=choux-countdown`}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -321,7 +309,7 @@ function Page() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-3"
                     data-apply-default-transitions="false"
-                    href="https://ponl.link/chouxcream-disgd?ref=choux-countdown"
+                    href={`${siteConfig.links.discord}?ref=choux-countdown`}
                     initial={{ opacity: 0, y: -12 }}
                     layoutId="countdown-group-link"
                     rel="noopener noreferrer"

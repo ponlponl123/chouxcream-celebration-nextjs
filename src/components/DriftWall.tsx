@@ -100,6 +100,21 @@ const DriftWall = ({
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
   const [reduced, setReduced] = useState(false);
+  const inViewRef = useRef(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry?.isIntersecting ?? true;
+        if (inViewRef.current) lastTsRef.current = null;
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -160,6 +175,10 @@ const DriftWall = ({
 
   useEffect(() => {
     const animate = (ts: number) => {
+      if (!inViewRef.current) {
+        rafRef.current = requestAnimationFrame(animate);
+        return;
+      }
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
       lastTsRef.current = ts;
@@ -265,10 +284,14 @@ const DriftWall = ({
         '--dw-edge': `${Math.max(0, (1 - fade) * 100)}%`,
         perspective: `${perspective}px`,
         perspectiveOrigin: '50% 50%',
-        WebkitMaskImage: maskStyle,
-        maskImage: maskStyle,
-        WebkitMaskComposite: 'source-in',
-        maskComposite: 'intersect',
+        ...(fade > 0
+          ? {
+              WebkitMaskImage: maskStyle,
+              maskImage: maskStyle,
+              WebkitMaskComposite: 'source-in',
+              maskComposite: 'intersect'
+            }
+          : {}),
         ...style
       }) as CSSProperties,
     [tileWidth, tileHeight, gap, radius, lift, dim, grayscale, overlayColor, fade, perspective, maskStyle, style]
@@ -289,9 +312,9 @@ const DriftWall = ({
   );
   const imgClass = cx(
     'block h-full w-full select-none object-cover',
-    '[filter:grayscale(var(--dw-gray))_saturate(0.92)]',
-    'transition-[filter] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
-    'group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.05)] group-focus-visible/tile:[filter:grayscale(0)_saturate(1.05)]'
+    grayscale && '[filter:grayscale(var(--dw-gray))_saturate(0.92)]',
+    grayscale && 'transition-[filter] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+    grayscale && 'group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.05)] group-focus-visible/tile:[filter:grayscale(0)_saturate(1.05)]'
   );
   const overlayClass = cx(
     'pointer-events-none absolute inset-0 bg-[var(--dw-overlay)] opacity-[0.42]',
@@ -305,8 +328,8 @@ const DriftWall = ({
         <img
           src={item.image}
           alt={item.title ?? ''}
-          loading="lazy"
           decoding="async"
+          referrerPolicy="no-referrer"
           draggable={false}
           className={imgClass}
         />

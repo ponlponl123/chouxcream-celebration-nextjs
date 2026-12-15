@@ -133,7 +133,7 @@ function Mail({
         if (!isActive) return;
         setIsMailClosingWritten(true);
         onMailClosing && onMailClosing();
-      } catch (e) {
+      } catch {
         // swallow animation errors when component unmounts
       }
     };
@@ -146,7 +146,7 @@ function Mail({
         dearSplit?.revert();
         thankSplit?.revert();
         closingSplit?.revert();
-      } catch (e) {
+      } catch {
         // noop
       }
     };

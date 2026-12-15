@@ -4,8 +4,6 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
-import DriftWall from "@/components/DriftWall";
 import {
   Tabs,
   TabsList,
@@ -18,10 +16,12 @@ import {
 import { Link } from "@heroui/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 
-gsap.registerPlugin(ScrollTrigger);
+import DriftWall from "@/components/DriftWall";
+import { THUMB_BASE } from "@/config/media";
+import { siteConfig } from "@/config/site";
+import { animateParallaxY, animateTextParallax } from "@/lib/gsap-parallax";
 
-const THUMB_BASE =
-  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg";
+gsap.registerPlugin(ScrollTrigger);
 
 export const top2026Highlights = {
   shorts: [
@@ -319,64 +319,14 @@ export function Section6() {
   useGSAP(
     () => {
       const section = sectionRef.current;
+
       if (!section) return;
 
-      const titleEl = section.querySelector<HTMLElement>(".section6-title");
-      if (titleEl) {
-        gsap.fromTo(
-          titleEl,
-          { y: 164 },
-          {
-            y: -164,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
-
-      const descEl = section.querySelector<HTMLElement>(".section6-desc");
-      if (descEl) {
-        gsap.fromTo(
-          descEl,
-          { y: 120 },
-          {
-            y: -120,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
-
-      const contentEl = section.querySelector<HTMLElement>(".section6-content");
-      if (contentEl) {
-        gsap.fromTo(
-          contentEl,
-          { y: 512 },
-          {
-            y: -512,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
+      animateTextParallax(section, ".section6-title", ".section6-desc", {
+        titleY: 164,
+        descY: 120,
+      });
+      animateParallaxY(section, ".section6-content", 512);
 
       ScrollTrigger.refresh();
     },
@@ -388,19 +338,19 @@ export function Section6() {
       ref={sectionRef}
       className="w-dvw h-dvh mt-[3dvh] flex p-16 items-center justify-center gap-6 relative"
     >
-      <div className="absolute inset-0 mask-t-from-0 mask-b-from-0 pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <DriftWall
           columns={11}
           depth={120}
           dim={0.55}
           direction="up"
-          fade={0.6}
+          fade={0}
           gap={18}
           grayscale={false}
-          items={items}
+          items={items.slice(0, 18)}
           lift={64}
           overlayColor="#060010"
-          parallax={0.6}
+          parallax={0}
           pauseOnHover={false}
           perspective={1200}
           radius={14}
@@ -411,6 +361,15 @@ export function Section6() {
           tilt={16}
           turn={-14}
           variance={0.45}
+          className="opacity-20 blur-[2px]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_78%_82%_at_50%_46%,transparent_35%,var(--background)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-b from-background via-transparent to-background"
         />
       </div>
       <div className="section6-content w-full h-full min-w-0 flex-3 p-12 rounded-xl">
@@ -458,6 +417,7 @@ export function Section6() {
                         className={`h-full rounded-md object-cover ${
                           tab === "shorts" ? "aspect-[9/16]" : "aspect-video"
                         }`}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         src={c.image}
                       />
@@ -474,7 +434,7 @@ export function Section6() {
                           </span>
                           <Link
                             className="ml-auto"
-                            href={`https://youtu.be/${c.id}?ref=https://ponl.link/chouxcream-celebration?ref=shared-recap-${new Date().getFullYear()}`}
+                            href={`https://youtu.be/${c.id}?ref=${siteConfig.links.celebration}?ref=shared-recap-${new Date().getFullYear()}`}
                             target="_blank"
                           >
                             <ArrowUpRightIcon

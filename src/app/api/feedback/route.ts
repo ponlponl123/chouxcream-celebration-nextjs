@@ -6,24 +6,30 @@ const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 function getClientIp(req: NextRequest): string {
   const forwarded = req.headers.get("x-forwarded-for");
+
   if (forwarded) return forwarded.split(",")[0].trim();
+
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+
   if (rateLimitMap.size > 1000) {
     for (const [key, entry] of rateLimitMap.entries()) {
       if (entry.resetAt <= now) rateLimitMap.delete(key);
     }
   }
   const entry = rateLimitMap.get(ip);
+
   if (!entry || entry.resetAt <= now) {
     rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+
     return false;
   }
   if (entry.count >= RATE_LIMIT_MAX) return true;
   entry.count += 1;
+
   return false;
 }
 
@@ -37,6 +43,7 @@ function sanitizeText(input: string, maxLen: number): string {
 
 export async function POST(req: NextRequest) {
   const webhookUrl = process.env.DISCORD_FEEDBACK_WEBHOOK_URL;
+
   if (!webhookUrl) {
     return NextResponse.json(
       { error: "Feedback webhook is not configured" },
@@ -46,6 +53,7 @@ export async function POST(req: NextRequest) {
 
   const origin = req.headers.get("origin");
   const host = req.headers.get("host");
+
   if (origin && host) {
     try {
       if (new URL(origin).host !== host) {
@@ -57,6 +65,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
+
   if (isRateLimited(ip)) {
     return NextResponse.json(
       { error: "ส่งคำติชมบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่" },
@@ -71,6 +80,7 @@ export async function POST(req: NextRequest) {
     website?: unknown;
     meta?: Record<string, unknown>;
   };
+
   try {
     body = await req.json();
   } catch {
@@ -83,6 +93,7 @@ export async function POST(req: NextRequest) {
   }
 
   const rating = Number(body.rating);
+
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return NextResponse.json({ error: "Invalid rating" }, { status: 400 });
   }
@@ -99,11 +110,15 @@ export async function POST(req: NextRequest) {
     typeof body.note === "string" ? sanitizeText(body.note, 500) : "";
 
   const m =
-    body.meta && typeof body.meta === "object" ? body.meta : ({} as Record<string, unknown>);
+    body.meta && typeof body.meta === "object"
+      ? body.meta
+      : ({} as Record<string, unknown>);
   const fmtMs = (v: unknown) => {
     const ms = Number(v);
+
     if (!Number.isFinite(ms) || ms < 0) return "-";
     const s = Math.floor(ms / 1000);
+
     return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
   };
   const str = (v: unknown, max = 120) =>
@@ -153,11 +168,27 @@ export async function POST(req: NextRequest) {
         fields: [
           { name: "IP", value: sanitizeText(ip, 64), inline: true },
           { name: "Pathname", value: str(m.pathname, 100), inline: true },
-          { name: "Time (Site / Page)", value: `${fmtMs(m.siteDurationMs)} / ${fmtMs(m.pageDurationMs)}`, inline: true },
+          {
+            name: "Time (Site / Page)",
+            value: `${fmtMs(m.siteDurationMs)} / ${fmtMs(m.pageDurationMs)}`,
+            inline: true,
+          },
           { name: "Path History", value: pathHistory || "-", inline: false },
-          { name: "CPU / RAM", value: `${m.cpuCores ?? "-"} cores / ${m.ramGb ?? "-"} GB`, inline: true },
-          { name: "Screen / Viewport", value: `${str(m.screen, 40)} / ${str(m.viewport, 40)}`, inline: true },
-          { name: "Lang / TZ", value: `${str(m.language, 20)} / ${str(m.timezone, 50)}`, inline: true },
+          {
+            name: "CPU / RAM",
+            value: `${m.cpuCores ?? "-"} cores / ${m.ramGb ?? "-"} GB`,
+            inline: true,
+          },
+          {
+            name: "Screen / Viewport",
+            value: `${str(m.screen, 40)} / ${str(m.viewport, 40)}`,
+            inline: true,
+          },
+          {
+            name: "Lang / TZ",
+            value: `${str(m.language, 20)} / ${str(m.timezone, 50)}`,
+            inline: true,
+          },
           { name: "GPU", value: str(m.gpu, 150), inline: false },
           { name: "User-Agent", value: userAgent, inline: false },
         ],

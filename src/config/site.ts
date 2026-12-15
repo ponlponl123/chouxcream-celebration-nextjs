@@ -10,6 +10,14 @@ export const siteConfig = {
   links: {
     github: "https://github.com/ponlponl123/chouxcream-celebration-nextjs",
     discord: "https://ponl.link/chouxcream-disgd",
+    youtube: "https://ponl.link/chouxcream-youtube",
+    twitter: "https://ponl.link/chouxcream-twitter",
+    tiktok: "https://ponl.link/chouxcream-tiktok",
+    facebook: "https://ponl.link/chouxcream-facebook",
     sponsor: "https://ponl.link/chouxcream-tipme",
+    home: "https://ponl.link",
+    legal: "https://law.ponlponl123.com",
+    gpuGuide: "https://ponl.link/how-to-use-gpu-on-browser",
+    celebration: "https://ponl.link/chouxcream-celebration",
   },
 };

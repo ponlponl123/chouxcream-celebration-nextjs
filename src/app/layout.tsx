@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { Providers } from "./providers";
 
 import { DeviceCheck } from "@/components/device-check";
+import { videoUrl } from "@/config/media";
 import { siteConfig } from "@/config/site";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
 import Footer from "@/components/footer";
@@ -17,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  referrer: "no-referrer",
   title: {
     default: siteConfig.name,
     template: `%s - ${siteConfig.template}`,
@@ -51,7 +53,7 @@ export default function RootLayout({
       <head>
         <link
           as="video"
-          href="https://static.ponlponl123.com/h.264/chouxproject/Comp%203.mp4"
+          href={videoUrl("Comp%203.mp4")}
           rel="preload"
           type="video/mp4"
         />

@@ -10,7 +10,7 @@ import { celebrationDate } from "@/config/date";
 
 export async function generateMetadata(
   _props: { params: Promise<any> },
-  parent: ResolvingMetadata,
+  _parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const header = await headers();
   const pathname = header.get("x-current-path");

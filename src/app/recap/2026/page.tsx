@@ -21,6 +21,14 @@ import "@/styles/recap-2026.css";
 import Link from "next/link";
 import { ConfettiIcon } from "@phosphor-icons/react/dist/ssr/Confetti";
 import { MouseScrollIcon } from "@phosphor-icons/react/dist/ssr/MouseScroll";
+import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic";
+import { StarIcon } from "@phosphor-icons/react/dist/ssr/Star";
+import {
+  CopyButton,
+  CopyButtonIcon,
+} from "@animate-ui/react/primitives/buttons/copy";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { ShareFatIcon } from "@phosphor-icons/react/dist/ssr/ShareFat";
 
 import Mail from "./components/mail";
 import HeroLanding from "./components/hero-landing";
@@ -30,10 +38,9 @@ import { Section3 } from "./components/section3";
 import { Section4 } from "./components/section4";
 import { Section5 } from "./components/section5";
 import { Section6 } from "./components/section6";
-import { FireworksBackground } from "@/components/animate-ui/backgrounds/fireworks";
-import { Magnetic } from "@animate-ui/react/primitives/effects/magnetic";
 import { Section7 } from "./components/section7";
-import { StarIcon } from "@phosphor-icons/react/dist/ssr/Star";
+
+import { FireworksBackground } from "@/components/animate-ui/backgrounds/fireworks";
 import HelpfulRating from "@/components/kokonutui/helpful-rating";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
@@ -41,22 +48,39 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Button as UiButton } from "@/components/ui/button";
-import {
-  CopyButton,
-  CopyButtonIcon,
-} from "@animate-ui/react/primitives/buttons/copy";
-import { CopyIcon } from "@phosphor-icons/react/dist/ssr/Copy";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
-import { ShareIcon } from "@phosphor-icons/react/dist/ssr/Share";
-import { ShareFatIcon } from "@phosphor-icons/react/dist/ssr/ShareFat";
+import { LazySection } from "@/components/lazy-section";
+import { siteConfig } from "@/config/site";
+import { calcGrowthPercent } from "@/lib/utils";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
   const [isContentReady, setIsContentReady] = React.useState(false);
+  const [showSections, setShowSections] = React.useState(false);
   const [isMailHovered, setIsMailHovered] = React.useState(false);
   const [isRatingOpen, setIsRatingOpen] = React.useState(false);
-  const pageEnteredAtRef = useRef<number>(Date.now());
+  const pageEnteredAtRef = useRef<number>(0);
+
+  React.useEffect(() => {
+    if (!isContentReady || showSections) return;
+    const unlock = () => {
+      React.startTransition(() => {
+        setShowSections(true);
+      });
+    };
+    const id = window.setTimeout(unlock, 6400);
+
+    window.addEventListener("wheel", unlock, { once: true, passive: true });
+    window.addEventListener("touchstart", unlock, {
+      once: true,
+      passive: true,
+    });
+
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("wheel", unlock);
+      window.removeEventListener("touchstart", unlock);
+    };
+  }, [isContentReady, showSections]);
 
   React.useEffect(() => {
     pageEnteredAtRef.current = Date.now();
@@ -67,6 +91,7 @@ function Page() {
       const raw = sessionStorage.getItem("cc_path_history");
       const history: string[] = raw ? JSON.parse(raw) : [];
       const currentPath = window.location.pathname;
+
       if (history[history.length - 1] !== currentPath) {
         history.push(currentPath);
         sessionStorage.setItem(
@@ -79,10 +104,6 @@ function Page() {
   const [hearts, setHearts] = React.useState<
     { id: number; x: number; color: string }[]
   >([]);
-  const [selectedMemory, setSelectedMemory] = React.useState<{
-    name: string;
-    img: string;
-  } | null>(null);
 
   const colors = React.useMemo(
     () => [
@@ -257,35 +278,49 @@ function Page() {
             </motion.span>
           </motion.main>
         )}
-        {isContentReady && (
+        {showSections && (
           <div key="content">
             <div aria-label="First Impression" id="section-1">
-              <Section1 />
+              <LazySection delayMs={100} minHeight="100dvh">
+                <Section1 />
+              </LazySection>
             </div>
             <div aria-label="Special Moments" id="section-2">
-              <Section2 />
+              <LazySection delayMs={350} minHeight="300dvh">
+                <Section2 />
+              </LazySection>
             </div>
             <div
               aria-label="Quote &amp; Meme Board"
               className="z-1"
               id="section-3"
             >
-              <Section3 />
+              <LazySection delayMs={650} minHeight="480dvh">
+                <Section3 />
+              </LazySection>
             </div>
             <div aria-label="Growth Comparison" id="section-4">
-              <Section4 />
+              <LazySection delayMs={1000} minHeight="112dvh">
+                <Section4 />
+              </LazySection>
             </div>
             <div aria-label="Content Mix" id="section-5">
-              <Section5 />
+              <LazySection delayMs={1300} minHeight="112dvh">
+                <Section5 />
+              </LazySection>
             </div>
             <div
               aria-label="Top 2026 Highlights by Views / Stream Length"
               id="section-6"
             >
-              <Section6 />
+              <LazySection delayMs={1600} minHeight="100dvh">
+                <Section6 />
+              </LazySection>
             </div>
             <div aria-label="test" id="section-7">
-              <Section7 />
+              <LazySection delayMs={2000} minHeight="100dvh">
+                <Section7 />
+              </LazySection>
             </div>
             <section
               key="section-stats"
@@ -388,11 +423,12 @@ function Page() {
                           }).format(stat.value.after)}
                           {stat.unit}+
                           {(() => {
-                            const pct =
-                              ((stat.value.after - stat.value.before) /
-                                stat.value.before) *
-                              100;
+                            const pct = calcGrowthPercent(
+                              stat.value.before,
+                              stat.value.after,
+                            );
                             const up = pct >= 0;
+
                             return (
                               <span
                                 className={twMerge(
@@ -473,24 +509,29 @@ function Page() {
                       const now = Date.now();
                       let siteStart = now;
                       let pathHistory: string[] = [window.location.pathname];
+
                       try {
                         siteStart = Number(
                           sessionStorage.getItem("cc_site_start") || now,
                         );
                         const raw = sessionStorage.getItem("cc_path_history");
+
                         if (raw) pathHistory = JSON.parse(raw);
                       } catch {}
 
                       let gpu = "unknown";
+
                       try {
                         const canvas = document.createElement("canvas");
                         const gl =
                           canvas.getContext("webgl") ||
                           canvas.getContext("experimental-webgl");
+
                         if (gl && gl instanceof WebGLRenderingContext) {
                           const dbg = gl.getExtension(
                             "WEBGL_debug_renderer_info",
                           );
+
                           gpu = dbg
                             ? String(
                                 gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL),
@@ -527,8 +568,10 @@ function Page() {
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ ...feedback, meta }),
                       });
+
                       if (!res.ok) {
                         const data = await res.json().catch(() => ({}));
+
                         throw new Error(data?.error || "ส่งไม่สำเร็จ กรุณาลองใหม่");
                       }
                     }}
@@ -548,7 +591,7 @@ function Page() {
                   </Tooltip>
                   <a
                     className="mx-auto text-[11px] text-zinc-500 underline-offset-4 transition-colors hover:text-zinc-300 hover:underline"
-                    href="https://law.ponlponl123.com"
+                    href={siteConfig.links.legal}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
@@ -579,7 +622,7 @@ function Page() {
                     as={Link}
                     className="no-underline"
                     color="warning"
-                    href="https://github.com/ponlponl123/chouxcream-celebration-nextjs"
+                    href={siteConfig.links.github}
                     radius="full"
                     rel="noreferrer"
                     size="md"
@@ -618,16 +661,16 @@ function Page() {
             </section>
             <div className="w-dvw p-6 flex items-center justify-center">
               <CopyButton
+                aria-label="Copy"
                 className="py-3 px-5 bg-primary text-primary-foreground rounded-4xl flex items-center justify-center gap-3 text-sm"
                 content={
                   "https://ponl.link/chouxcream-celebration?ref=shared-recap-" +
                   new Date().getFullYear()
                 }
-                aria-label="Copy"
               >
                 <CopyButtonIcon
-                  icon={<ShareFatIcon size={18} weight="bold" />}
                   copiedIcon={<CheckIcon size={18} weight="bold" />}
+                  icon={<ShareFatIcon size={18} weight="bold" />}
                 />
                 แชร์ ChouxCreamii Recap {new Date().getFullYear()}
               </CopyButton>

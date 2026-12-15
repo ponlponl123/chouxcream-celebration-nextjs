@@ -3,6 +3,7 @@
 import { AreaChart } from "@/components/ui/area-chart";
 import { BarChart } from "@/components/ui/bar-chart";
 import { ChartSeries } from "@/lib/cojeev/chart-geometry";
+import { calcGrowthPercent } from "@/lib/utils";
 
 const series: ChartSeries[] = [
   { key: "y2025", label: "2025", color: "blue" },
@@ -171,14 +172,15 @@ export function Section4() {
         </h1>
         <span className="text-lg block">
           จาก 3,230 ผู้ติดตามในปี 2025 เติบโตสู่ 4,930 ผู้ติดตาม (+52.6%)
-          พร้อมยอดรับชมรวมทะลุ 240,936 ครั้ง (+246.3%) กับ 139 ไลฟ์สตรีมรวมกว่า
-          398.7 ชั่วโมงตลอดปี 2026
+          พร้อมยอดรับชมรวมทะลุ 240,936 ครั้ง (+246.3%) กับ 139 ไลฟ์สตรีมรวมกว่า 398.7
+          ชั่วโมงตลอดปี 2026
         </span>
       </div>
       <div className="w-full flex flex-wrap gap-2">
         {[...data2, ...data].map((item) => {
-          const pct = ((item.y2026 - item.y2025) / item.y2025) * 100;
+          const pct = calcGrowthPercent(item.y2025, item.y2026);
           const up = pct >= 0;
+
           return (
             <span
               key={item.label}
@@ -207,8 +209,8 @@ export function Section4() {
               caption=""
               className="min-h-0 flex-1"
               data={data}
-              showTable={false}
               series={series}
+              showTable={false}
             />
           </div>
           <div className="flex-1 min-w-0" data-chart-mode="grouped">
@@ -216,8 +218,8 @@ export function Section4() {
               caption=""
               className="min-h-0 flex-1"
               data={data2}
-              showTable={false}
               series={series}
+              showTable={false}
             />
           </div>
           <div className="flex-1 min-w-0" data-chart-mode="grouped">
@@ -225,8 +227,8 @@ export function Section4() {
               caption=""
               className="min-h-0 flex-1"
               data={data3}
-              showTable={false}
               series={series}
+              showTable={false}
             />
           </div>
         </div>

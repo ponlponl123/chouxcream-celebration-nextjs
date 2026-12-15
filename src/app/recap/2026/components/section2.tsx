@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+import { animateTextParallax } from "@/lib/gsap-parallax";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTIONS = [
@@ -48,7 +50,7 @@ const SECTIONS = [
         from: { x: 128, y: 48, rotateZ: -90 },
         to: { x: 82, y: 72, rotateZ: -3 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260414-aJpBj\_cTgoI-vid-237.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260414-aJpBj_cTgoI-vid-237.jpg",
         aspect: "square",
         scale: 0.9,
       },
@@ -103,7 +105,7 @@ const SECTIONS = [
         from: { x: 128, y: 73, rotateZ: -44 },
         to: { x: 56, y: 76, rotateZ: 6 },
         image:
-          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-4F4-eB5\_EAQ-live-1280.jpg",
+          "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg/20260913-4F4-eB5_EAQ-live-1280.jpg",
         aspect: "video",
         scale: 1.4,
       },
@@ -125,48 +127,17 @@ export function Section2() {
   useGSAP(
     () => {
       const sections = gsap.utils.toArray<HTMLElement>(".section2-item");
-      sections.forEach((section) => {
-        const titleEl = section.querySelector<HTMLElement>(".section2-title");
-        if (titleEl) {
-          gsap.fromTo(
-            titleEl,
-            { y: 164 },
-            {
-              y: -164,
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.2,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        }
 
-        const descEl = section.querySelector<HTMLElement>(".section2-desc");
-        if (descEl) {
-          gsap.fromTo(
-            descEl,
-            { y: 128 },
-            {
-              y: -128,
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.2,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        }
+      sections.forEach((section) => {
+        animateTextParallax(section, ".section2-title", ".section2-desc", {
+          titleY: 164,
+          descY: 128,
+        });
 
         const polaroids =
           section.querySelectorAll<HTMLElement>(".section2-polaroid");
-        polaroids.forEach((el, pi) => {
+
+        polaroids.forEach((el) => {
           const fromX = Number(el.dataset.fromX ?? 120);
           const toX = Number(el.dataset.toX ?? 50);
           const fromY = Number(el.dataset.fromY ?? 140);

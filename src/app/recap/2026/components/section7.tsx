@@ -1,6 +1,5 @@
 "use client";
 
-import DriftWall from "@/components/DriftWall";
 import HalftoneReveal from "@/components/HalftoneReveal";
 
 export function Section7() {
@@ -18,28 +17,28 @@ export function Section7() {
       </div>
       <div className="w-full h-full min-w-0 flex-1 bg-muted rounded-xl relative">
         <HalftoneReveal
-          src="https://static.ponlponl123.com/images/private/chouxcreamii/webp/46d2fa66-ff03-44ca-8f47-8fb1f05643082.webp"
-          mode="mono"
-          shape="dot"
-          cellSize={3.6}
-          angle={45}
-          inkColor="#f4f1ea"
-          paperColor="transparent"
-          revealRadius={256}
-          dotScale={0.32}
-          contrast={1}
-          brightness={0}
-          invert={false}
-          roughness={0.6}
-          misregistration={0.4}
-          fit="contain"
-          accentColor="#eab308"
-          softness={1}
-          linger={1.6}
-          reverse={false}
-          wander={false}
           clickBurst
           intro
+          accentColor="#eab308"
+          angle={45}
+          brightness={0}
+          cellSize={3.6}
+          contrast={1}
+          dotScale={0.32}
+          fit="contain"
+          inkColor="#f4f1ea"
+          invert={false}
+          linger={1.6}
+          misregistration={0.4}
+          mode="mono"
+          paperColor="transparent"
+          revealRadius={256}
+          reverse={false}
+          roughness={0.6}
+          shape="dot"
+          softness={1}
+          src="https://static.ponlponl123.com/images/private/chouxcreamii/webp/46d2fa66-ff03-44ca-8f47-8fb1f05643082.webp"
+          wander={false}
         />
       </div>
     </section>

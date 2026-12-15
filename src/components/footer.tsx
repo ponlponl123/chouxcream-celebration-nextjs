@@ -14,28 +14,27 @@ import { twMerge } from "tailwind-merge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 import { Dock, DockIcon } from "@/components/ui/dock";
-import {
-  debugDate,
-  getBangkokYear,
-  getNextCelebrationDate,
-} from "@/config/date";
-import { dateBuilder } from "@/lib/utils";
+import { getBangkokYear } from "@/config/date";
+import { siteConfig } from "@/config/site";
+import { getCountdownTargetMs } from "@/lib/utils";
 
 export const RecapSelector = () => {
   const pathname = usePathname();
   const isRecapPage = pathname.startsWith("/recap/");
-  const currentYear = getBangkokYear();
-  const envTime = process.env.NEXT_PUBLIC_COUNTDOWN_TIME;
-  const activeTarget = envTime
-    ? new Date(envTime).getTime()
-    : process.env.NODE_ENV === "development" &&
-        process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
-      ? dateBuilder(currentYear, debugDate).getTime()
-      : getNextCelebrationDate().getTime();
-  const latestRecapYear =
-    Date.now() >= activeTarget
-      ? currentYear + 1
-      : Math.max(currentYear, getBangkokYear(activeTarget));
+  const [{ currentYear, latestRecapYear }] = React.useState(() => {
+    const nowMs = Date.now();
+    const current = getBangkokYear(nowMs);
+    const activeTarget = getCountdownTargetMs(
+      nowMs,
+      process.env.NEXT_PUBLIC_COUNTDOWN_TIME,
+    );
+    const latest =
+      nowMs >= activeTarget
+        ? current + 1
+        : Math.max(current, getBangkokYear(activeTarget));
+
+    return { currentYear: current, latestRecapYear: latest };
+  });
   const RecapYear = isRecapPage
     ? pathname.split("/recap/")[1]
     : pathname === "/"
@@ -66,16 +65,15 @@ function Footer() {
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 100) {
-        setVisible(true);
-      } else {
-        setVisible(false);
-      }
-    });
+    const handleScroll = () => {
+      setVisible(window.scrollY > 100);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", () => {});
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -101,7 +99,7 @@ function Footer() {
           <Link
             isExternal
             className="flex items-center gap-1 text-current text-lg"
-            href="https://ponl.link/chouxcream-youtube?ref=choux-footer"
+            href={`${siteConfig.links.youtube}?ref=choux-footer`}
             title="ChouxCreamii YouTube channel"
           >
             <img
@@ -115,7 +113,7 @@ function Footer() {
           <Link
             isExternal
             className="flex items-center gap-1 text-current/60 text-xs opacity-40"
-            href="https://ponl.link/?ref=choux-footer"
+            href={`${siteConfig.links.home}/?ref=choux-footer`}
             title="ponlponl123.com homepage"
           >
             <span className="text-default-400">Made with 💛 by</span>
@@ -129,27 +127,27 @@ function Footer() {
           <Dock className="m-0 border-0 p-0" direction="middle">
             {[
               {
-                href: "https://ponl.link/chouxcream-disgd?ref=choux-footer",
+                href: `${siteConfig.links.discord}?ref=choux-footer`,
                 title: "ChouxCreamii Discord server",
                 icon: <DiscordLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-twitter?ref=choux-footer",
+                href: `${siteConfig.links.twitter}?ref=choux-footer`,
                 title: "ChouxCreamii Twitter",
                 icon: <XLogoIcon size={24} weight="regular" />,
               },
               {
-                href: "https://ponl.link/chouxcream-tiktok?ref=choux-footer",
+                href: `${siteConfig.links.tiktok}?ref=choux-footer`,
                 title: "ChouxCreamii TikTok",
                 icon: <TiktokLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-facebook?ref=choux-footer",
+                href: `${siteConfig.links.facebook}?ref=choux-footer`,
                 title: "ChouxCreamii Facebook",
                 icon: <FacebookLogoIcon size={24} weight="fill" />,
               },
               {
-                href: "https://ponl.link/chouxcream-youtube?ref=choux-footer",
+                href: `${siteConfig.links.youtube}?ref=choux-footer`,
                 title: "ChouxCreamii YouTube channel",
                 icon: <YoutubeLogoIcon size={24} weight="fill" />,
               },

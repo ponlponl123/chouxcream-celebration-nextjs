@@ -8,11 +8,7 @@ import {
 } from "framer-motion";
 
 import MorphSlider from "@/components/MorphSlider";
-
-const THUMB_BASE =
-  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg";
-const EVENT_BASE =
-  "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/events";
+import { EVENT_BASE, THUMB_BASE } from "@/config/media";
 
 const items = [
   {

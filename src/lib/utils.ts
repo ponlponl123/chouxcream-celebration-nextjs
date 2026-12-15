@@ -1,7 +1,12 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-import { celebrationDate } from "@/config/date";
+import {
+  celebrationDate,
+  debugDate,
+  getBangkokYear,
+  getNextCelebrationDate,
+} from "@/config/date";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -23,6 +28,25 @@ export function dateBuilder(y: number, d: typeof celebrationDate) {
   )}:${dateNumberBuilder(d.second)}+07:00`;
 
   return new Date(buildString);
+}
+
+export function calcGrowthPercent(before: number, after: number): number {
+  return before === 0 ? 0 : ((after - before) / before) * 100;
+}
+
+export function getCountdownTargetMs(nowMs: number, envTime?: string): number {
+  if (envTime) {
+    return new Date(envTime).getTime();
+  }
+
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_PUBLIC_DEBUG_DATE === "true"
+  ) {
+    return dateBuilder(getBangkokYear(nowMs), debugDate).getTime();
+  }
+
+  return getNextCelebrationDate(nowMs).getTime();
 }
 
 export function formatRemaining(now: Date, deadline: Date) {
