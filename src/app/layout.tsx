@@ -1,14 +1,16 @@
 import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import clsx from "clsx";
 
 import { Providers } from "./providers";
 
 import { DeviceCheck } from "@/components/device-check";
-import { siteConfig } from "@/config/site";
+import { getBangkokYear, getNextCelebrationDate } from "@/config/date";
 import { fontJapanese, fontSans, fontThai } from "@/config/fonts";
 import Footer from "@/components/footer";
+import { buildAnniversaryMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -16,17 +18,17 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-export const metadata: Metadata = {
-  referrer: "no-referrer",
-  title: {
-    default: siteConfig.name,
-    template: `%s - ${siteConfig.template}`,
-  },
-  description: siteConfig.description,
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await headers();
+  const activeYear = getBangkokYear(getNextCelebrationDate().getTime());
+
+  return {
+    metadataBase: new URL("https://chouxcream.ponlponl123.com"),
+    referrer: "no-referrer",
+    icons: { icon: "/favicon.ico" },
+    ...buildAnniversaryMetadata(activeYear),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [

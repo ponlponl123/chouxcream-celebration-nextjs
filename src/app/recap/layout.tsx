@@ -7,6 +7,7 @@ import DefaultPage from "./[year]/page";
 
 import { dateBuilder } from "@/lib/utils";
 import { celebrationDate } from "@/config/date";
+import { buildAnniversaryMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(
   _props: { params: Promise<any> },
@@ -20,11 +21,7 @@ export async function generateMetadata(
     return {};
   }
 
-  return {
-    title: `${year}`,
-    description:
-      "A celebratory gift for ChouxCream シュークリーム " + year + ".",
-  };
+  return buildAnniversaryMetadata(Number(year), { shortTitle: true });
 }
 
 async function RecapLayout({ children }: { children: React.ReactNode }) {
