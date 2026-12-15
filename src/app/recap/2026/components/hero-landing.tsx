@@ -113,9 +113,23 @@ const HERO_POLAROIDS = [
   },
 ] as const;
 
+export type HeroEndingPhase = "idle" | "exit-polaroids" | "next-chapter";
+
+const EXIT_RANDOMS = HERO_POLAROIDS.map((_, i) => ({
+  delay: ((i * 7 + 3) % 12) * 0.04,
+  rotateDelta: ((i * 5) % 2 === 0 ? 1 : -1) * (10 + ((i * 3) % 14)),
+  xDelta: ((i * 11) % 7) - 3,
+}));
+
 gsap.registerPlugin(SplitText);
 
-function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
+function HeroLanding({
+  onContentReady,
+  endingPhase = "idle",
+}: {
+  onContentReady?: () => void;
+  endingPhase?: HeroEndingPhase;
+}) {
   const skipIntro =
     process.env.NODE_ENV === "development" &&
     process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true";
@@ -351,61 +365,124 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
                   "url('/2026/pattern-3371709_1280.jpg') center/cover no-repeat",
               }}
             />
-            {HERO_POLAROIDS.map((item, index) => (
-              <motion.div
-                key={"polaroid-" + index}
-                animate={
-                  isIntroPlayed
-                    ? {
-                        opacity: 1,
-                        scale: "scale" in item ? item.scale : 1,
-                        x: item.to.x + "vw",
-                        y: item.to.y + "vh",
-                        rotateZ: item.to.rotateZ,
-                      }
-                    : {
-                        opacity: 0,
-                        scale: 1.1,
-                        x: item.from.x + "vw",
-                        y: item.from.y + "vh",
-                        rotateZ: item.from.rotateZ,
-                      }
-                }
-                className={twMerge(
-                  "absolute top-0 left-0 pointer-events-none bg-zinc-200 p-3 pb-16 shadow-lg -translate-1/2 will-change-transform transform-gpu",
-                  item.aspect === "video" &&
-                    "sm:w-[26vw] max-sm:min-w-sm sm:min-w-md aspect-video",
-                  item.aspect === "square" && "min-w-48 sm:w-[13vw] max-w-80",
-                )}
-                data-apply-default-transitions="false"
-                initial={{
-                  opacity: 0,
-                  scale: 1.1,
-                  x: item.from.x + "vw",
-                  y: item.from.y + "vh",
-                  rotateZ: item.from.rotateZ,
-                }}
-                transition={{
-                  duration: 1.6,
-                  delay: 0.72 + index * 0.36,
-                  ease: "easeInOut",
-                  type: "tween",
-                }}
-              >
-                <img
-                  alt={`Polaroid #${index}`}
+            {HERO_POLAROIDS.map((item, index) => {
+              const isExiting = endingPhase !== "idle";
+              const exitRand = EXIT_RANDOMS[index];
+
+              return (
+                <motion.div
+                  key={"polaroid-" + index}
+                  animate={
+                    isExiting
+                      ? {
+                          opacity: 0,
+                          scale: "scale" in item ? item.scale : 1,
+                          x: item.to.x + exitRand.xDelta + "vw",
+                          y: "-45vh",
+                          rotateZ: item.to.rotateZ + exitRand.rotateDelta,
+                        }
+                      : isIntroPlayed
+                        ? {
+                            opacity: 1,
+                            scale: "scale" in item ? item.scale : 1,
+                            x: item.to.x + "vw",
+                            y: item.to.y + "vh",
+                            rotateZ: item.to.rotateZ,
+                          }
+                        : {
+                            opacity: 0,
+                            scale: 1.1,
+                            x: item.from.x + "vw",
+                            y: item.from.y + "vh",
+                            rotateZ: item.from.rotateZ,
+                          }
+                  }
                   className={twMerge(
-                    "w-full h-full object-cover bg-black",
-                    item.aspect === "video" && "aspect-video",
-                    item.aspect === "square" && "aspect-square",
+                    "absolute top-0 left-0 pointer-events-none bg-zinc-200 p-3 pb-16 shadow-lg -translate-1/2 will-change-transform transform-gpu",
+                    item.aspect === "video" &&
+                      "sm:w-[26vw] max-sm:min-w-sm sm:min-w-md aspect-video",
+                    item.aspect === "square" && "min-w-48 sm:w-[13vw] max-w-80",
                   )}
-                  decoding="async"
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  src={item.image}
-                />
-              </motion.div>
-            ))}
+                  data-apply-default-transitions="false"
+                  initial={{
+                    opacity: 0,
+                    scale: 1.1,
+                    x: item.from.x + "vw",
+                    y: item.from.y + "vh",
+                    rotateZ: item.from.rotateZ,
+                  }}
+                  transition={
+                    isExiting
+                      ? {
+                          duration: 1.15,
+                          delay: exitRand.delay,
+                          ease: [0.4, 0, 0.2, 1],
+                          type: "tween",
+                        }
+                      : {
+                          duration: 1.6,
+                          delay: 0.72 + index * 0.36,
+                          ease: "easeInOut",
+                          type: "tween",
+                        }
+                  }
+                >
+                  <img
+                    alt={`Polaroid #${index}`}
+                    className={twMerge(
+                      "w-full h-full object-cover bg-black",
+                      item.aspect === "video" && "aspect-video",
+                      item.aspect === "square" && "aspect-square",
+                    )}
+                    decoding="async"
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    src={item.image}
+                  />
+                </motion.div>
+              );
+            })}
+            {endingPhase === "next-chapter" &&
+              HERO_POLAROIDS.map((item, index) => (
+                <motion.div
+                  key={"blank-polaroid-" + index}
+                  animate={{
+                    opacity: 1,
+                    scale: "scale" in item ? item.scale : 1,
+                    x: item.to.x + "vw",
+                    y: item.to.y + "vh",
+                    rotateZ: item.to.rotateZ,
+                  }}
+                  className={twMerge(
+                    "absolute top-0 left-0 pointer-events-none bg-zinc-200 p-3 pb-16 shadow-lg -translate-1/2 will-change-transform transform-gpu",
+                    item.aspect === "video" &&
+                      "sm:w-[26vw] max-sm:min-w-sm sm:min-w-md aspect-video",
+                    item.aspect === "square" && "min-w-48 sm:w-[13vw] max-w-80",
+                  )}
+                  data-apply-default-transitions="false"
+                  initial={{
+                    opacity: 0,
+                    scale: 1.1,
+                    x: item.from.x + "vw",
+                    y: item.from.y + "vh",
+                    rotateZ: item.from.rotateZ,
+                  }}
+                  transition={{
+                    duration: 1.2,
+                    delay: index * 0.08,
+                    ease: "easeInOut",
+                    type: "tween",
+                  }}
+                >
+                  <div
+                    className={twMerge(
+                      "w-full h-full bg-zinc-900/95",
+                      item.aspect === "video" && "aspect-video",
+                      item.aspect === "square" && "aspect-square",
+                    )}
+                  />
+                </motion.div>
+              ))}
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-black/45 backdrop-blur-[2px]" />
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-radial to-black/60 from-white/25" />
             <div className="absolute top-0 right-[27vw] translate-1/2 w-[64vw] h-[32vh] -rotate-32 pointer-events-none bg-radial to-transparent from-amber-500/50 blur-3xl transform-gpu" />

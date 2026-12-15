@@ -32,7 +32,7 @@ import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { ShareFatIcon } from "@phosphor-icons/react/dist/ssr/ShareFat";
 import { Shine } from "@animate-ui/react/primitives/effects/shine";
 
-import HeroLanding from "./components/hero-landing";
+import HeroLanding, { type HeroEndingPhase } from "./components/hero-landing";
 import Mail from "./components/mail";
 import { Section1 } from "./components/section1";
 import { Section2 } from "./components/section2";
@@ -61,10 +61,75 @@ import { MessageSquareHeart } from "@/components/animate-ui/icons/hugeicons/mess
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
   const [isContentReady, setIsContentReady] = React.useState(false);
+  const [endingPhase, setEndingPhase] = React.useState<HeroEndingPhase>("idle");
+  const [hideScrollHint, setHideScrollHint] = React.useState(false);
+  const [hideHeroText, setHideHeroText] = React.useState(false);
   const [isMailHovered, setIsMailHovered] = React.useState(false);
   const [isRatingOpen, setIsRatingOpen] = React.useState(false);
   const [showEndOverlay, setShowEndOverlay] = React.useState(false);
   const pageEnteredAtRef = useRef<number>(0);
+  const isScrollLockedRef = useRef(false);
+  const endingTimersRef = useRef<number[]>([]);
+  const nextChapterRef = useRef<HTMLParagraphElement>(null);
+
+  const nextChapterGraphemes = React.useMemo(() => {
+    const text = "พร้อมเปิดบทต่อไปด้วยกันหรือยัง?";
+
+    if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+      const seg = new Intl.Segmenter("th", { granularity: "grapheme" });
+
+      return Array.from(seg.segment(text), (s) => s.segment);
+    }
+
+    return Array.from(text);
+  }, []);
+
+  React.useEffect(() => {
+    if (endingPhase !== "next-chapter" || !nextChapterRef.current) return;
+    const chars =
+      nextChapterRef.current.querySelectorAll<HTMLElement>(".next-char");
+
+    if (!chars.length) return;
+    const tween = gsap.fromTo(
+      chars,
+      {
+        x: 12,
+        autoAlpha: 0,
+        filter: "blur(6px)",
+      },
+      {
+        duration: 0.8,
+        x: 0,
+        autoAlpha: 1,
+        filter: "blur(0px)",
+        stagger: 0.08,
+        ease: "power2.out",
+      },
+    );
+
+    return () => {
+      tween.kill();
+    };
+  }, [endingPhase]);
+
+  const clearEndingTimers = React.useCallback(() => {
+    endingTimersRef.current.forEach((id) => window.clearTimeout(id));
+    endingTimersRef.current = [];
+  }, []);
+
+  const resetEnding = React.useCallback(() => {
+    clearEndingTimers();
+    isScrollLockedRef.current = false;
+    document.documentElement.style.overflow = "";
+    document.body.style.overflowY = "auto";
+    document.body.style.overflowX = "hidden";
+    setShowEndOverlay(false);
+    setEndingPhase("idle");
+    setHideScrollHint(false);
+    setHideHeroText(false);
+  }, [clearEndingTimers]);
+
+  React.useEffect(() => () => clearEndingTimers(), [clearEndingTimers]);
 
   React.useEffect(() => {
     pageEnteredAtRef.current = Date.now();
@@ -169,7 +234,7 @@ function Page() {
 
       const onWheel = (e: WheelEvent) => {
         e.preventDefault();
-        if (isSnapping) return;
+        if (isScrollLockedRef.current || isSnapping) return;
         if (!gsap.isTweening(window)) targetY = window.scrollY;
 
         const maxScroll = cachedMaxScroll;
@@ -249,6 +314,7 @@ function Page() {
     <div className={twMerge("contents", isMailHovered && "mailcard-hovered")}>
       <HeroLanding
         key="hero-intro"
+        endingPhase={endingPhase}
         onContentReady={() => setIsContentReady(true)}
       />
       <motion.main
@@ -258,36 +324,85 @@ function Page() {
         initial={{ opacity: 0 }}
         transition={{ duration: 0.64 }}
       >
-        {isContentReady && <Fireworks key="fireworks" onInit={onInitHandler} />}
+        {isContentReady && !hideHeroText && (
+          <Fireworks key="fireworks" onInit={onInitHandler} />
+        )}
         <motion.h1
-          animate={isContentReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          animate={
+            isContentReady && !hideHeroText
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: hideHeroText ? -10 : 6 }
+          }
           className="text-2xl font-semibold text-hbd-title"
           initial={{ opacity: 0, y: 6 }}
-          transition={{ duration: 0.64 }}
+          transition={{ duration: hideHeroText ? 0.5 : 0.64 }}
         >
           🎂 Happy birthday 🎉
         </motion.h1>
         <motion.h2
-          animate={isContentReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          animate={
+            isContentReady && !hideHeroText
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: hideHeroText ? -10 : 6 }
+          }
           className="text-8xl text-center text-chouxcream-title"
           initial={{ opacity: 0, y: 6 }}
-          transition={{ duration: 0.64, delay: 0.16 }}
+          transition={{
+            duration: hideHeroText ? 0.5 : 0.64,
+            delay: hideHeroText ? 0 : 0.16,
+          }}
         >
           シュークリーム
         </motion.h2>
         <motion.span
-          animate={isContentReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          animate={
+            isContentReady && !hideHeroText
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: hideHeroText ? -10 : 6 }
+          }
           className="text-chouxcream-aniversary"
           initial={{ opacity: 0, y: 6 }}
-          transition={{ duration: 0.64, delay: 0.32 }}
+          transition={{
+            duration: hideHeroText ? 0.5 : 0.64,
+            delay: hideHeroText ? 0 : 0.32,
+          }}
         >
           {new Date().getFullYear() - 2023} Year&apos;s Anniversary
         </motion.span>
+        <AnimatePresence>
+          {endingPhase === "next-chapter" && (
+            <motion.p
+              key="next-chapter-prompt"
+              ref={nextChapterRef}
+              animate={{ opacity: 1 }}
+              className="absolute inset-x-0 px-6 text-center text-4xl sm:text-5xl font-medium text-white drop-shadow-lg pointer-events-none"
+              exit={{ opacity: 0, filter: "blur(6px)" }}
+              initial={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              {nextChapterGraphemes.map((ch, idx) => (
+                <span
+                  key={idx}
+                  className="next-char inline-block opacity-0 invisible"
+                >
+                  {ch === " " ? "\u00A0" : ch}
+                </span>
+              ))}
+            </motion.p>
+          )}
+        </AnimatePresence>
         <motion.span
-          animate={isContentReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          animate={
+            isContentReady && !hideScrollHint
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 6 }
+          }
           className="absolute bottom-6 flex items-center gap-1 text-sm text-muted-foreground animate-bounce"
           initial={{ opacity: 0, y: 6 }}
-          transition={{ duration: 1, delay: isContentReady ? 8 : 0 }}
+          transition={{
+            duration: hideScrollHint ? 0.45 : 1,
+            delay: isContentReady && !hideScrollHint ? 8 : 0,
+          }}
         >
           <MouseScrollIcon size={20} weight="fill" />
           เลื่อนลงเพื่อดูสถิติและความทรงจำดีๆ ในปีนี้!
@@ -486,12 +601,39 @@ function Page() {
                 size="lg"
                 variant="bordered"
                 onPress={() => {
+                  clearEndingTimers();
                   gsap.to(window, {
                     scrollTo: { y: 0, autoKill: true },
                     duration: 8.6,
                     ease: "power2.inOut",
                     onComplete: () => {
-                      setTimeout(() => setShowEndOverlay(true), 960);
+                      const t1 = window.setTimeout(() => {
+                        isScrollLockedRef.current = true;
+                        document.documentElement.style.overflow = "hidden";
+                        document.body.style.overflow = "hidden";
+                        setHideScrollHint(true);
+                        setEndingPhase("exit-polaroids");
+
+                        const t2 = window.setTimeout(() => {
+                          setHideHeroText(true);
+
+                          const t3 = window.setTimeout(() => {
+                            setEndingPhase("next-chapter");
+
+                            const t4 = window.setTimeout(() => {
+                              setShowEndOverlay(true);
+                            }, 3600);
+
+                            endingTimersRef.current.push(t4);
+                          }, 1360);
+
+                          endingTimersRef.current.push(t3);
+                        }, 1300);
+
+                        endingTimersRef.current.push(t2);
+                      }, 360);
+
+                      endingTimersRef.current.push(t1);
                     },
                   });
                 }}
@@ -729,7 +871,7 @@ function Page() {
               radius="full"
               size="sm"
               variant="flat"
-              onPress={() => setShowEndOverlay(false)}
+              onPress={resetEnding}
             >
               ✕
             </Button>
