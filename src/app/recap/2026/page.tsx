@@ -51,6 +51,7 @@ import {
 import { LazySection } from "@/components/lazy-section";
 import { siteConfig } from "@/config/site";
 import { calcGrowthPercent } from "@/lib/utils";
+import { Shine } from "@animate-ui/react/primitives/effects/shine";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
@@ -58,6 +59,7 @@ function Page() {
   const [showSections, setShowSections] = React.useState(false);
   const [isMailHovered, setIsMailHovered] = React.useState(false);
   const [isRatingOpen, setIsRatingOpen] = React.useState(false);
+  const [showEndOverlay, setShowEndOverlay] = React.useState(false);
   const pageEnteredAtRef = useRef<number>(0);
 
   React.useEffect(() => {
@@ -473,9 +475,37 @@ function Page() {
                 💛
               </Button>
             </section>
+            <section className="relative mt-96 mb-[48dvh] flex flex-col items-center justify-center w-dvw min-h-[50dvh]">
+              <Magnetic range={480} strength={0.12}>
+                <Shine asChild loop loopDelay={500}>
+                  <Button
+                    className="bg-zinc-900/80 text-lg py-4 h-max border-0 text-white hover:bg-zinc-800"
+                    radius="full"
+                    size="lg"
+                    variant="bordered"
+                    onPress={() => {
+                      gsap.to(window, {
+                        scrollTo: { y: 0, autoKill: true },
+                        duration: 8.6,
+                        ease: "power2.inOut",
+                        onComplete: () => {
+                          setTimeout(() => setShowEndOverlay(true), 1360);
+                        },
+                      });
+                    }}
+                  >
+                    <ConfettiIcon className="mr-2" size={24} weight="fill" />
+                    สิ้นสุดปี 2026
+                  </Button>
+                </Shine>
+              </Magnetic>
+              <p className="text-muted mt-6">
+                กดปุ่มนี้เพื่อย้อนกลับไปยังจุดเริ่มต้น และสิ้นสุดปีนี้อย่างสมบูรณ์
+              </p>
+            </section>
             <section
               key="section-forcontributions"
-              className="relative w-dvw min-h-[50dvh] mt-96 p-12 z-10 apply-default-transition"
+              className="relative w-dvw min-h-[50dvh] p-12 z-10 apply-default-transition"
             >
               <div className="absolute inset-0 mask-t-from-0 -z-1">
                 <FireworksBackground
@@ -658,24 +688,136 @@ function Page() {
                   </Button>
                 </div>
               </Magnetic>
+              <div className="w-full p-6 flex items-center justify-center">
+                <CopyButton
+                  aria-label="Copy"
+                  className="py-3 px-5 bg-primary text-primary-foreground rounded-4xl flex items-center justify-center gap-3 text-sm"
+                  content={
+                    "https://ponl.link/chouxcream-celebration?ref=shared-recap-" +
+                    new Date().getFullYear()
+                  }
+                >
+                  <CopyButtonIcon
+                    copiedIcon={<CheckIcon size={18} weight="bold" />}
+                    icon={<ShareFatIcon size={18} weight="bold" />}
+                  />
+                  แชร์ ChouxCreamii Recap {new Date().getFullYear()}
+                </CopyButton>
+              </div>
             </section>
-            <div className="w-dvw p-6 flex items-center justify-center">
-              <CopyButton
-                aria-label="Copy"
-                className="py-3 px-5 bg-primary text-primary-foreground rounded-4xl flex items-center justify-center gap-3 text-sm"
-                content={
-                  "https://ponl.link/chouxcream-celebration?ref=shared-recap-" +
-                  new Date().getFullYear()
-                }
-              >
-                <CopyButtonIcon
-                  copiedIcon={<CheckIcon size={18} weight="bold" />}
-                  icon={<ShareFatIcon size={18} weight="bold" />}
-                />
-                แชร์ ChouxCreamii Recap {new Date().getFullYear()}
-              </CopyButton>
-            </div>
           </div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {showEndOverlay && (
+          <motion.div
+            key="end-overlay-backdrop"
+            animate={{ opacity: 1 }}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 backdrop-blur-md p-8"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Button
+              isIconOnly
+              aria-label="ปิด"
+              className="fixed top-6 right-6 z-50 bg-zinc-900/80 text-white"
+              radius="full"
+              size="sm"
+              variant="flat"
+              onPress={() => setShowEndOverlay(false)}
+            >
+              ✕
+            </Button>
+            <motion.div
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              className="flex flex-col items-center gap-6 w-full max-w-4xl"
+              exit={{ opacity: 0, y: 24, scale: 0.98, filter: "blur(4px)" }}
+              initial={{ opacity: 0, y: 36, scale: 0.97, filter: "blur(6px)" }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Button
+                className="bg-linear-60 from-amber-400 to-amber-500"
+                onPress={() => setIsRatingOpen(true)}
+              >
+                <StarIcon size={16} weight="fill" />
+                ให้คะแนนความพึงพอใจ และข้อเสนอแนะ
+              </Button>
+              <Link
+                className="text-xs text-zinc-400 underline-offset-4 hover:text-zinc-200 hover:underline"
+                href="/api/recap/2026"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                ดู ChouxCreamii Recap 2026 สำหรับเด็กเนิร์ด
+              </Link>
+              <Magnetic
+                className="h-max mx-auto justify-items-center w-max py-6 mt-6 mb-4 grid! grid-cols-1 md:grid-cols-2 z-10"
+                range={640}
+                strength={0.02}
+              >
+                <div className="w-full max-w-sm p-8 flex flex-col items-start justify-start gap-4 bg-zinc-900 rounded-2xl max-md:rounded-b-none md:rounded-r-none">
+                  <GitMergeIcon size={32} weight="fill" />
+                  <h2 className="text-lg font-medium">
+                    มีส่วนร่วมในการสร้าง ChouxCream Celebration ในปีหน้า! 🎉
+                  </h2>
+                  <p className="-mt-2 text-sm text-foreground/60">
+                    เรากำลังพัฒนา ChouxCream Recap ปี 2027 อยู่เลย, หากมีไอเดียเจ๋งๆ
+                    อย่าลังเลที่จะแชร์กับเรา!
+                  </p>
+                  <Button
+                    as={Link}
+                    className="no-underline"
+                    color="warning"
+                    href={siteConfig.links.github}
+                    radius="full"
+                    rel="noreferrer"
+                    size="md"
+                    target="_blank"
+                  >
+                    Fork เลย!
+                  </Button>
+                </div>
+                <div className="w-full max-w-sm p-8 flex flex-col items-start justify-start gap-4 bg-muted rounded-2xl max-md:rounded-t-none md:-ml-7">
+                  <ConfettiIcon size={32} weight="fill" />
+                  <h2 className="text-lg font-medium">
+                    ย้อนกลับไปดู ChouxCream Celebration 2025
+                  </h2>
+                  <p className="-mt-2 text-sm text-foreground/60">
+                    เราได้สร้าง Recap ของปี 2025 ไว้แล้ว,
+                    หากคุณอยากย้อนกลับไปดูความทรงจำดีๆ สามารถเข้าไปดูได้เลย!
+                  </p>
+                  <Button
+                    as={Link}
+                    className="no-underline"
+                    color="warning"
+                    href={"/recap/2025"}
+                    radius="full"
+                    size="md"
+                    variant="flat"
+                  >
+                    ไปเลย!
+                  </Button>
+                </div>
+              </Magnetic>
+              <div className="w-full p-2 flex items-center justify-center">
+                <CopyButton
+                  aria-label="Copy"
+                  className="py-3 px-5 bg-primary text-primary-foreground rounded-4xl flex items-center justify-center gap-3 text-sm"
+                  content={
+                    "https://ponl.link/chouxcream-celebration?ref=shared-recap-" +
+                    new Date().getFullYear()
+                  }
+                >
+                  <CopyButtonIcon
+                    copiedIcon={<CheckIcon size={18} weight="bold" />}
+                    icon={<ShareFatIcon size={18} weight="bold" />}
+                  />
+                  แชร์ ChouxCreamii Recap {new Date().getFullYear()}
+                </CopyButton>
+              </div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
       <AnimatePresence>

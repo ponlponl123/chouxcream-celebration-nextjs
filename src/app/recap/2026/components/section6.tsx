@@ -381,7 +381,7 @@ export function Section6() {
                   className="w-full p-3 text-center data-active:text-primary-foreground"
                   value="shorts"
                 >
-                  Shorts
+                  คลิปสั้น (Shorts)
                 </TabsTrigger>
               </TabsHighlightItem>
               <TabsHighlightItem className="flex-1" value="streamsAndVideos">
@@ -389,7 +389,7 @@ export function Section6() {
                   className="w-full p-3 text-center data-active:text-primary-foreground"
                   value="streamsAndVideos"
                 >
-                  Streams And Videos
+                  ไลฟ์ &amp; วิดีโอ
                 </TabsTrigger>
               </TabsHighlightItem>
               <TabsHighlightItem className="flex-1" value="marathons">
@@ -397,63 +397,85 @@ export function Section6() {
                   className="w-full p-3 text-center data-active:text-primary-foreground"
                   value="marathons"
                 >
-                  Marathons
+                  ไลฟ์มาราธอน
                 </TabsTrigger>
               </TabsHighlightItem>
             </TabsList>
           </TabsHighlight>
           <TabsContents className="mt-6">
             {(["shorts", "streamsAndVideos", "marathons"] as const).map(
-              (tab) => (
-                <TabsContent
-                  key={tab}
-                  className="gap-3 p-3 flex flex-col"
-                  value={tab}
-                >
-                  {top2026Highlights[tab].map((c, i) => (
-                    <div key={c.id} className="w-full h-32 flex">
-                      <img
-                        alt={`${c.title} ${i + 1}`}
-                        className={`h-full rounded-md object-cover ${
-                          tab === "shorts" ? "aspect-[9/16]" : "aspect-video"
-                        }`}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        src={c.image}
-                      />
-                      <div className="flex flex-col flex-1 min-w-0 p-3 gap-3">
-                        <div className="flex w-full">
-                          <h3 className="text-xl truncate flex-1 min-w-0">
-                            {c.title}
-                          </h3>
-                          <span className="ml-auto text-3xl">#{c.rank}</span>
+              (tab) => {
+                const list = top2026Highlights[tab];
+                const parseMetric = (m: string) =>
+                  Number(m.replace(/,/g, "").match(/[\d.]+/)?.[0] ?? 0);
+                const maxVal = Math.max(
+                  1,
+                  ...list.map((item) => parseMetric(item.metric)),
+                );
+
+                return (
+                  <TabsContent
+                    key={tab}
+                    className="gap-3 p-3 flex flex-col"
+                    value={tab}
+                  >
+                    {list.map((c, i) => {
+                      const ratio = Math.max(
+                        4,
+                        Math.min(100, (parseMetric(c.metric) / maxVal) * 100),
+                      );
+
+                      return (
+                        <div key={c.id} className="w-full h-32 flex">
+                          <img
+                            alt={`${c.title} ${i + 1}`}
+                            className={`h-full rounded-md object-cover ${
+                              tab === "shorts" ? "aspect-[9/16]" : "aspect-video"
+                            }`}
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            src={c.image}
+                          />
+                          <div className="flex flex-col flex-1 min-w-0 p-3 gap-3">
+                            <div className="flex w-full">
+                              <h3 className="text-xl truncate flex-1 min-w-0">
+                                {c.title}
+                              </h3>
+                              <span className="ml-auto text-3xl">
+                                #{c.rank}
+                              </span>
+                            </div>
+                            <div className="flex w-full text-muted-foreground">
+                              <span className="text-base truncate flex-1 min-w-0">
+                                {c.metric}
+                              </span>
+                              <Link
+                                className="ml-auto"
+                                href={`https://youtu.be/${c.id}?ref=${siteConfig.links.celebration}?ref=shared-recap-${new Date().getFullYear()}`}
+                                target="_blank"
+                              >
+                                <ArrowUpRightIcon
+                                  className="mr-2"
+                                  size={16}
+                                  weight="bold"
+                                />{" "}
+                                ไปยังวิดีโอ
+                              </Link>
+                            </div>
+                            <div className="w-full flex gap-1 h-2 rounded-full">
+                              <div
+                                className="bg-primary h-full rounded-full"
+                                style={{ width: `${ratio}%` }}
+                              />
+                              <div className="min-w-0 flex-1 bg-muted h-full rounded-full" />
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex w-full text-muted-foreground">
-                          <span className="text-base truncate flex-1 min-w-0">
-                            {c.metric}
-                          </span>
-                          <Link
-                            className="ml-auto"
-                            href={`https://youtu.be/${c.id}?ref=${siteConfig.links.celebration}?ref=shared-recap-${new Date().getFullYear()}`}
-                            target="_blank"
-                          >
-                            <ArrowUpRightIcon
-                              className="mr-2"
-                              size={16}
-                              weight="bold"
-                            />{" "}
-                            ไปยังวิดีโอ
-                          </Link>
-                        </div>
-                        <div className="w-full flex gap-1 h-2 rounded-full">
-                          <div className="w-1/2 bg-primary h-full rounded-full" />
-                          <div className="min-w-0 flex-1 bg-muted h-full rounded-full" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </TabsContent>
-              ),
+                      );
+                    })}
+                  </TabsContent>
+                );
+              },
             )}
           </TabsContents>
         </Tabs>
