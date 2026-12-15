@@ -41,7 +41,7 @@ export function getNextCelebrationDate(nowMs = Date.now()): Date {
 export const debugDate: typeof celebrationDate = {
   day: 15,
   month: 12,
-  hour: 15,
-  minute: 34,
+  hour: 16,
+  minute: 54,
   second: 20,
 };

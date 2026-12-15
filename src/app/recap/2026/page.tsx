@@ -52,6 +52,7 @@ import { LazySection } from "@/components/lazy-section";
 import { siteConfig } from "@/config/site";
 import { calcGrowthPercent } from "@/lib/utils";
 import { Shine } from "@animate-ui/react/primitives/effects/shine";
+import { MessageSquareHeart } from "@/components/animate-ui/icons/hugeicons/message-square-heart";
 
 function Page() {
   const controller = useRef<TConductorInstance | null>(null);
@@ -476,7 +477,7 @@ function Page() {
               </Button>
             </section>
             <section className="relative mt-96 mb-[48dvh] flex flex-col items-center justify-center w-dvw min-h-[50dvh]">
-              <Magnetic range={480} strength={0.12}>
+              <Magnetic range={1080} strength={0.12}>
                 <Shine asChild loop loopDelay={500}>
                   <Button
                     className="bg-zinc-900/80 text-lg py-4 h-max border-0 text-white hover:bg-zinc-800"
@@ -489,7 +490,7 @@ function Page() {
                         duration: 8.6,
                         ease: "power2.inOut",
                         onComplete: () => {
-                          setTimeout(() => setShowEndOverlay(true), 1360);
+                          setTimeout(() => setShowEndOverlay(true), 960);
                         },
                       });
                     }}
@@ -515,6 +516,12 @@ function Page() {
                 />
               </div>
               <div className="mx-auto flex flex-col items-center gap-3 w-max mt-56">
+                <h2 className="text-5xl font-medium">
+                  ร่วมเติมเต็มความทรงจำในปีหน้า
+                </h2>
+                <p className="text-lg mb-12 text-muted-foreground text-center max-w-xl">
+                  คำติชมของคุณจะช่วยปรับปรุง Recap ปีถัดไปให้น่าประทับใจยิ่งขึ้น
+                </p>
                 <Button
                   className="bg-linear-60 from-amber-400 to-amber-500"
                   onPress={() => setIsRatingOpen(true)}
@@ -723,6 +730,9 @@ function Page() {
               color={"white"}
               population={1}
             />
+            <span className="opacity-40 absolute bottom-6 text-sm">
+              Made with 💛 by Ponlponl123
+            </span>
             <Button
               isIconOnly
               aria-label="ปิด"
@@ -741,6 +751,13 @@ function Page() {
               initial={{ opacity: 0, y: 36, scale: 0.97, filter: "blur(6px)" }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
+              <MessageSquareHeart animate loop loopDelay={1000} size={64} />
+              <h2 className="text-5xl -mt-3 font-medium">
+                ร่วมเติมเต็มความทรงจำในปีหน้า
+              </h2>
+              <p className="text-lg -mt-3 text-muted-foreground text-center max-w-xl">
+                คำติชมของคุณจะช่วยปรับปรุง Recap ปีถัดไปให้น่าประทับใจยิ่งขึ้น
+              </p>
               <Button
                 className="bg-linear-60 from-amber-400 to-amber-500"
                 onPress={() => setIsRatingOpen(true)}
