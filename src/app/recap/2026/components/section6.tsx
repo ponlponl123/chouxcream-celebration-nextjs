@@ -6,11 +6,136 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 import DriftWall from "@/components/DriftWall";
+import {
+  Tabs,
+  TabsList,
+  TabsContent,
+  TabsContents,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsTrigger,
+} from "@animate-ui/react/primitives/tabs";
+import { Link } from "@heroui/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const THUMB_BASE =
   "https://static.ponlponl123.com/images/private/chouxcreamii/recap/2026/thumbnails/jpg";
+
+export const top2026Highlights = {
+  shorts: [
+    {
+      rank: 1,
+      id: "hsJ2-7GdMDA",
+      title: "สมัครเมมมีมี่อิ่มใจ เดือนพ.ค. รับไฟล์รูปชูชุดเมดพร้อมลายเซนต์ไปเบย",
+      metric: "40,576 วิว",
+      image: `${THUMB_BASE}/20260527-hsJ2-7GdMDA-short-40576.jpg`,
+    },
+    {
+      rank: 2,
+      id: "RWL0xMp6lSA",
+      title: "การข้ามถนน ญี่ปุ่น vs ไทย",
+      metric: "33,389 วิว",
+      image: `${THUMB_BASE}/20260812-RWL0xMp6lSA-short-33389.jpg`,
+    },
+    {
+      rank: 3,
+      id: "YwjqQqn1EvE",
+      title: '"สีเขียว" #ภาษาญี่ปุ่น',
+      metric: "30,446 วิว",
+      image: `${THUMB_BASE}/20260524-YwjqQqn1EvE-short-30446.jpg`,
+    },
+    {
+      rank: 4,
+      id: "CBLuq-OA5wE",
+      title: "แผ่นดินไหว ญี่ปุ่น VS ไทย",
+      metric: "29,030 วิว",
+      image: `${THUMB_BASE}/20260731-CBLuq-OA5wE-short-29030.jpg`,
+    },
+    {
+      rank: 5,
+      id: "4fM6N3mcTlE",
+      title: "ลูกค้าชื่ออะไรนะคะ #kuukiyomi",
+      metric: "8,726 วิว",
+      image: `${THUMB_BASE}/20260125-4fM6N3mcTlE-short-8726.jpg`,
+    },
+  ],
+  streamsAndVideos: [
+    {
+      rank: 1,
+      id: "sJGtTP-IT5c",
+      title: "เจ้าหญิงทรราช - Daughter Of Evil Thai ver.【ChouxCream】",
+      metric: "1,865 วิว (Cover MV)",
+      image: `${THUMB_BASE}/20260110-sJGtTP-IT5c-vid-1865.jpg`,
+    },
+    {
+      rank: 2,
+      id: "6Si7e7qmgmA",
+      title: "ไก่ทอด กับ ผักชุบแป้งทอดด #EchoriaECR",
+      metric: "1,598 วิว • 2.99 ชม.",
+      image: `${THUMB_BASE}/20260911-6Si7e7qmgmA-live-1598.jpg`,
+    },
+    {
+      rank: 3,
+      id: "thM8EQ1vJ3o",
+      title: "ชูชวนชิม กลับไทยมากิน KFC ไทยแลนด์ 🍗🇹🇭",
+      metric: "1,571 วิว • 1.21 ชม.",
+      image: `${THUMB_BASE}/20261008-thM8EQ1vJ3o-live-1571.jpg`,
+    },
+    {
+      rank: 4,
+      id: "BCy8eNiu314",
+      title: "เปิดตลาด!!! ญี่ปุ่นมาแน้ววววววจ่ะ",
+      metric: "1,490 วิว • 4.09 ชม.",
+      image: `${THUMB_BASE}/20261009-BCy8eNiu314-live-1490.jpg`,
+    },
+    {
+      rank: 5,
+      id: "4F4-eB5_EAQ",
+      title: "OSU! lazer Mania : เปิดห้องเล่นกับมีมี่ (เล่น3ทุ่ม-5ทุ่ม)",
+      metric: "1,280 วิว • 2.31 ชม.",
+      image: `${THUMB_BASE}/20260913-4F4-eB5_EAQ-live-1280.jpg`,
+    },
+  ],
+  marathons: [
+    {
+      rank: 1,
+      id: "WAiq_lyjlXw",
+      title: "SLEEP STREAM นอนยันหว่าง (Member Only)",
+      metric: "11.92 ชม.",
+      image: `${THUMB_BASE}/20260129-WAiq_lyjlXw-live-0.jpg`,
+    },
+    {
+      rank: 2,
+      id: "XcRc9z7X92Y",
+      title: "FreeTalk คุยไปจัดห้องไป",
+      metric: "5.46 ชม. • 236 วิว",
+      image: `${THUMB_BASE}/20260129-XcRc9z7X92Y-live-236.jpg`,
+    },
+    {
+      rank: 3,
+      id: "Kept2PXnBSo",
+      title: "จิ้งโจร คุยไปทำความสะอาดห้องไป~ (Member Only)",
+      metric: "5.39 ชม.",
+      image: `${THUMB_BASE}/20260116-Kept2PXnBSo-live-0.jpg`,
+    },
+    {
+      rank: 4,
+      id: "2qFYsZNLYLw",
+      title: "🥞 HBD Party 🥞 ทำแพนเค้กจิ๋ว สั่งออเดอร์ให้ชูทำแพนเค้กให้ชู",
+      metric: "5.22 ชม. • 196 วิว",
+      image: `${THUMB_BASE}/20260430-2qFYsZNLYLw-live-196.jpg`,
+    },
+    {
+      rank: 5,
+      id: "IDqHF5WZYI0",
+      title: "สุกี้น้ำดำญี่ปุ่น หม่ำๆกัน (Member Only)",
+      metric: "4.92 ชม.",
+      image: `${THUMB_BASE}/20260827-IDqHF5WZYI0-live-0.jpg`,
+    },
+  ],
+};
 
 const items = [
   {
@@ -234,6 +359,25 @@ export function Section6() {
         );
       }
 
+      const contentEl = section.querySelector<HTMLElement>(".section6-content");
+      if (contentEl) {
+        gsap.fromTo(
+          contentEl,
+          { y: 512 },
+          {
+            y: -512,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
+
       ScrollTrigger.refresh();
     },
     { scope: sectionRef, revertOnUpdate: true },
@@ -269,13 +413,100 @@ export function Section6() {
           variance={0.45}
         />
       </div>
-      <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl" />
+      <div className="section6-content w-full h-full min-w-0 flex-3 p-12 rounded-xl">
+        <Tabs defaultValue="shorts">
+          <TabsHighlight className="absolute inset-0 rounded-3xl bg-primary">
+            <TabsList className="flex rounded-3xl bg-muted/30">
+              <TabsHighlightItem className="flex-1" value="shorts">
+                <TabsTrigger
+                  className="w-full p-3 text-center data-active:text-primary-foreground"
+                  value="shorts"
+                >
+                  Shorts
+                </TabsTrigger>
+              </TabsHighlightItem>
+              <TabsHighlightItem className="flex-1" value="streamsAndVideos">
+                <TabsTrigger
+                  className="w-full p-3 text-center data-active:text-primary-foreground"
+                  value="streamsAndVideos"
+                >
+                  Streams And Videos
+                </TabsTrigger>
+              </TabsHighlightItem>
+              <TabsHighlightItem className="flex-1" value="marathons">
+                <TabsTrigger
+                  className="w-full p-3 text-center data-active:text-primary-foreground"
+                  value="marathons"
+                >
+                  Marathons
+                </TabsTrigger>
+              </TabsHighlightItem>
+            </TabsList>
+          </TabsHighlight>
+          <TabsContents className="mt-6">
+            {(["shorts", "streamsAndVideos", "marathons"] as const).map(
+              (tab) => (
+                <TabsContent
+                  key={tab}
+                  className="gap-3 p-3 flex flex-col"
+                  value={tab}
+                >
+                  {top2026Highlights[tab].map((c, i) => (
+                    <div key={c.id} className="w-full h-32 flex">
+                      <img
+                        alt={`${c.title} ${i + 1}`}
+                        className={`h-full rounded-md object-cover ${
+                          tab === "shorts" ? "aspect-[9/16]" : "aspect-video"
+                        }`}
+                        referrerPolicy="no-referrer"
+                        src={c.image}
+                      />
+                      <div className="flex flex-col flex-1 min-w-0 p-3 gap-3">
+                        <div className="flex w-full">
+                          <h3 className="text-xl truncate flex-1 min-w-0">
+                            {c.title}
+                          </h3>
+                          <span className="ml-auto text-3xl">#{c.rank}</span>
+                        </div>
+                        <div className="flex w-full text-muted-foreground">
+                          <span className="text-base truncate flex-1 min-w-0">
+                            {c.metric}
+                          </span>
+                          <Link
+                            className="ml-auto"
+                            href={`https://youtu.be/${c.id}?ref=https://ponl.link/chouxcream-celebration?ref=shared-recap-${new Date().getFullYear()}`}
+                            target="_blank"
+                          >
+                            <ArrowUpRightIcon
+                              className="mr-2"
+                              size={16}
+                              weight="bold"
+                            />{" "}
+                            ไปยังวิดีโอ
+                          </Link>
+                        </div>
+                        <div className="w-full flex gap-1 h-2 rounded-full">
+                          <div className="w-1/2 bg-primary h-full rounded-full" />
+                          <div className="min-w-0 flex-1 bg-muted h-full rounded-full" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </TabsContent>
+              ),
+            )}
+          </TabsContents>
+        </Tabs>
+      </div>
       <div className="min-w-0 flex-2 flex flex-col gap-6">
         <h1 className="section6-title text-6xl will-change-transform">
           ไฮไลท์ยอดนิยมประจำปี 2026 ตามจำนวนการดู
         </h1>
         <span className="section6-desc text-lg block will-change-transform">
-          คลิปและสตรีมที่มีมี่แวะเวียนกลับมาดูซ้ำมากที่สุดในปีนี้
+          ปี 2026 มียอดรับชมรวมพุ่งทะลุ 240,936 วิว (เพิ่มขึ้นกว่า +246% จากปีก่อน) นำทัพโดยคลิป
+          Shorts ไวรัลอย่างชุดเมดและเรื่องเล่าญี่ปุ่น–ไทยที่กวาดยอดวิวหลักหมื่น
+          เคียงข้างไลฟ์ทำอาหาร เล่นเกมกับมีมี่
+          และสตรีมมาราธอนที่นั่งคุยกันยาวข้ามคืนจนกลายเป็นความทรงจำที่ทุกคนแวะกลับมาดูซ้ำบ่อยที่สุด
         </span>
       </div>
     </section>
