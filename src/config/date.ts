@@ -1,5 +1,5 @@
 export const celebrationDate = {
-  day: 16,
+  day: 2, // First debut stream is 2 December 2023
   month: 12,
   hour: 22,
   minute: 50,
@@ -8,7 +8,7 @@ export const celebrationDate = {
 
 export const celebrationDates: Record<number, string> = {
   2025: "2025-12-16T22:50:00+07:00",
-  2026: "2026-12-22T22:50:00+07:00",
+  2026: "2026-12-22T21:33:00+07:00", // 23:33 JST target to 3rd Anniversary
 };
 
 export function getBangkokYear(nowMs = Date.now()): number {
