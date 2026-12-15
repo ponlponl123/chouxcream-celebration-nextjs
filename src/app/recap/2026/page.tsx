@@ -499,8 +499,8 @@ function Page() {
                   </Button>
                 </Shine>
               </Magnetic>
-              <p className="text-muted mt-6">
-                กดปุ่มนี้เพื่อย้อนกลับไปยังจุดเริ่มต้น และสิ้นสุดปีนี้อย่างสมบูรณ์
+              <p className="text-muted-foreground mt-12">
+                ปิดอัลบั้มปีนี้ และกลับไปฉลองวันเกิดด้วยกันอีกครั้ง
               </p>
             </section>
             <section
@@ -718,6 +718,11 @@ function Page() {
             initial={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
+            <FireworksBackground
+              className="absolute inset-0 -z-1 pointer-events-none"
+              color={"white"}
+              population={1}
+            />
             <Button
               isIconOnly
               aria-label="ปิด"

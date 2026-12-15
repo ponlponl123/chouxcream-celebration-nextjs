@@ -57,7 +57,7 @@ export function Section1() {
   return (
     <section ref={sectionRef} className="w-dvw h-dvh mb-[16vh]">
       <h3 className="mx-auto text-center mt-[50vh] mb-[14vh] text-7xl">
-        เปิดต้นปีด้วย
+        บทแรกของปี 2026
       </h3>
       <div className="flex p-6 items-center justify-center gap-6 w-dvw h-dvh">
         <div className="w-full h-full min-w-0 flex-3 bg-muted rounded-xl">
