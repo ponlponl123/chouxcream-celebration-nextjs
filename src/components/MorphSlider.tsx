@@ -3,7 +3,6 @@
 import type { CSSProperties } from "react";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Renderer, Triangle, Program, Mesh, Texture } from "ogl";
 import { gsap } from "gsap";
 
 export type MorphTransition = "melt" | "ripple" | "shear" | "swirl";
@@ -48,7 +47,7 @@ interface EngineOptions {
   loop: boolean;
 }
 
-type GL = Renderer["gl"];
+type GL = WebGLRenderingContext | WebGL2RenderingContext;
 
 const TRANSITIONS: Record<MorphTransition, number> = {
   melt: 0,
@@ -82,10 +81,9 @@ const DEFAULT_ITEMS: MorphItem[] = [
 
 const vertexShader = `
 attribute vec2 position;
-attribute vec2 uv;
 varying vec2 vUv;
 void main() {
-  vUv = uv;
+  vUv = position * 0.5 + 0.5;
   gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
@@ -141,7 +139,7 @@ float noise(vec2 p) {
 float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 3; i++) {
     v += a * noise(p);
     p *= 2.0;
     a *= 0.5;
@@ -243,7 +241,10 @@ void main() {
 }
 `;
 
-function makeFallbackTexture(gl: GL): Texture {
+function makeFallbackTexture(gl: GL): WebGLTexture | null {
+  const tex = gl.createTexture();
+
+  if (!tex) return null;
   const size = 4;
   const data = new Uint8Array(size * size * 4);
 
@@ -253,14 +254,44 @@ function makeFallbackTexture(gl: GL): Texture {
     data[i * 4 + 2] = 28;
     data[i * 4 + 3] = 255;
   }
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    size,
+    size,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    data,
+  );
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-  return new Texture(gl, {
-    image: data,
-    width: size,
-    height: size,
-    generateMipmaps: false,
-  });
+  return tex;
 }
+
+const UNIFORM_NAMES = [
+  "tCurrent",
+  "tNext",
+  "uResolution",
+  "uCurrentSize",
+  "uNextSize",
+  "uProgress",
+  "uDir",
+  "uMode",
+  "uIntensity",
+  "uScale",
+  "uAberration",
+  "uDrift",
+  "uTime",
+  "uReduce",
+  "uPointer",
+  "uOverlay",
+] as const;
 
 function hexToRgb(hex: string): [number, number, number] {
   let h = (hex || "#000000").replace("#", "");
@@ -299,13 +330,36 @@ class MorphEngine {
   private shownIndex: number;
   private tween: gsap.core.Tween | null = null;
 
-  private renderer: Renderer;
   private gl: GL;
   private canvas: HTMLCanvasElement;
-  private geometry: Triangle;
-  private program: Program;
-  private mesh: Mesh;
-  private textures: Texture[];
+  private dpr: number;
+  private glProgram: WebGLProgram | null = null;
+  private parallelExt: { COMPLETION_STATUS_KHR: number } | null = null;
+  private programReady = false;
+  private programFailed = false;
+  private uniformLocs: Record<string, WebGLUniformLocation | null> = {};
+  private vertexBuffer: WebGLBuffer | null = null;
+  private program: {
+    uniforms: {
+      tCurrent: { value: WebGLTexture | null };
+      tNext: { value: WebGLTexture | null };
+      uResolution: { value: [number, number] };
+      uCurrentSize: { value: [number, number] };
+      uNextSize: { value: [number, number] };
+      uProgress: { value: number };
+      uDir: { value: number };
+      uMode: { value: number };
+      uIntensity: { value: number };
+      uScale: { value: number };
+      uAberration: { value: number };
+      uDrift: { value: number };
+      uTime: { value: number };
+      uReduce: { value: number };
+      uPointer: { value: [number, number] };
+      uOverlay: { value: [number, number, number] };
+    };
+  };
+  private textures: (WebGLTexture | null)[];
   private sizes: [number, number][];
   private resizeObserver: ResizeObserver;
   private intersectionObserver: IntersectionObserver;
@@ -324,29 +378,73 @@ class MorphEngine {
     this.reducedMotion = config.reducedMotion;
     this.current = config.startIndex;
     this.shownIndex = config.startIndex;
+    this.dpr = Math.min(window.devicePixelRatio || 1, config.dprCap, 1.5);
 
-    this.renderer = new Renderer({
-      alpha: false,
-      antialias: false,
-      dpr: Math.min(window.devicePixelRatio || 1, config.dprCap, 1.5),
-    });
-    this.gl = this.renderer.gl;
-    this.gl.clearColor(0.05, 0.05, 0.06, 1);
-
-    this.canvas = this.gl.canvas as HTMLCanvasElement;
+    this.canvas = document.createElement("canvas");
     this.canvas.className = "block w-full h-full";
     container.appendChild(this.canvas);
 
-    this.geometry = new Triangle(this.gl);
+    const ctx =
+      this.canvas.getContext("webgl2", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        preserveDrawingBuffer: false,
+      }) ||
+      this.canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        preserveDrawingBuffer: false,
+      });
+
+    if (!ctx) {
+      throw new Error("WebGL unavailable");
+    }
+    this.gl = ctx;
+    this.gl.clearColor(0.05, 0.05, 0.06, 1);
+
+    this.parallelExt = this.gl.getExtension("KHR_parallel_shader_compile") as {
+      COMPLETION_STATUS_KHR: number;
+    } | null;
+
+    const vs = this.gl.createShader(this.gl.VERTEX_SHADER);
+    const fs = this.gl.createShader(this.gl.FRAGMENT_SHADER);
+    const prog = this.gl.createProgram();
+
+    if (vs && fs && prog) {
+      this.gl.shaderSource(vs, vertexShader);
+      this.gl.compileShader(vs);
+      this.gl.shaderSource(fs, fragmentShader);
+      this.gl.compileShader(fs);
+      this.gl.attachShader(prog, vs);
+      this.gl.attachShader(prog, fs);
+      this.gl.bindAttribLocation(prog, 0, "position");
+      this.gl.linkProgram(prog);
+      this.gl.deleteShader(vs);
+      this.gl.deleteShader(fs);
+      this.glProgram = prog;
+    }
+
+    this.vertexBuffer = this.gl.createBuffer();
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.vertexBuffer);
+    this.gl.bufferData(
+      this.gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      this.gl.STATIC_DRAW,
+    );
+    this.gl.enableVertexAttribArray(0);
+    this.gl.vertexAttribPointer(0, 2, this.gl.FLOAT, false, 0, 0);
 
     this.textures = this.items.map(() => makeFallbackTexture(this.gl));
     this.sizes = this.items.map(() => [1, 1] as [number, number]);
 
     const opts = this.getOptions();
 
-    this.program = new Program(this.gl, {
-      vertex: vertexShader,
-      fragment: fragmentShader,
+    this.lastOverlayHex = opts.overlayColor;
+    this.program = {
       uniforms: {
         tCurrent: { value: this.textures[this.current] },
         tNext: { value: this.textures[this.current] },
@@ -365,12 +463,7 @@ class MorphEngine {
         uPointer: { value: [0.5, 0.5] },
         uOverlay: { value: hexToRgb(opts.overlayColor) },
       },
-    });
-
-    this.mesh = new Mesh(this.gl, {
-      geometry: this.geometry,
-      program: this.program,
-    });
+    };
 
     this.boundContextLost = this.onContextLost.bind(this);
     this.canvas.addEventListener(
@@ -419,13 +512,48 @@ class MorphEngine {
       img.decoding = "async";
       img.src = item.image;
       img.onload = () => {
-        const texture = new Texture(this.gl, { generateMipmaps: false });
+        const tex = this.gl.createTexture();
 
-        texture.image = img;
-        this.textures[index] = texture;
+        if (!tex) return;
+        this.gl.bindTexture(this.gl.TEXTURE_2D, tex);
+        this.gl.pixelStorei(this.gl.UNPACK_FLIP_Y_WEBGL, true);
+        this.gl.texImage2D(
+          this.gl.TEXTURE_2D,
+          0,
+          this.gl.RGBA,
+          this.gl.RGBA,
+          this.gl.UNSIGNED_BYTE,
+          img,
+        );
+        this.gl.pixelStorei(this.gl.UNPACK_FLIP_Y_WEBGL, false);
+        this.gl.texParameteri(
+          this.gl.TEXTURE_2D,
+          this.gl.TEXTURE_MIN_FILTER,
+          this.gl.LINEAR,
+        );
+        this.gl.texParameteri(
+          this.gl.TEXTURE_2D,
+          this.gl.TEXTURE_MAG_FILTER,
+          this.gl.LINEAR,
+        );
+        this.gl.texParameteri(
+          this.gl.TEXTURE_2D,
+          this.gl.TEXTURE_WRAP_S,
+          this.gl.CLAMP_TO_EDGE,
+        );
+        this.gl.texParameteri(
+          this.gl.TEXTURE_2D,
+          this.gl.TEXTURE_WRAP_T,
+          this.gl.CLAMP_TO_EDGE,
+        );
+
+        const prev = this.textures[index];
+
+        if (prev) this.gl.deleteTexture(prev);
+        this.textures[index] = tex;
         this.sizes[index] = [img.naturalWidth || 1, img.naturalHeight || 1];
         if (index === this.current) {
-          this.program.uniforms.tCurrent.value = texture;
+          this.program.uniforms.tCurrent.value = tex;
           this.program.uniforms.uCurrentSize.value = this.sizes[index];
         }
       };
@@ -433,17 +561,80 @@ class MorphEngine {
     });
   }
 
+  private checkProgramReady(): boolean {
+    if (this.programReady) return true;
+    if (this.programFailed || !this.glProgram) return false;
+    if (
+      this.parallelExt &&
+      !this.gl.getProgramParameter(
+        this.glProgram,
+        this.parallelExt.COMPLETION_STATUS_KHR,
+      )
+    ) {
+      return false;
+    }
+    if (!this.gl.getProgramParameter(this.glProgram, this.gl.LINK_STATUS)) {
+      this.programFailed = true;
+
+      return false;
+    }
+    for (const name of UNIFORM_NAMES) {
+      this.uniformLocs[name] = this.gl.getUniformLocation(this.glProgram, name);
+    }
+    this.programReady = true;
+
+    return true;
+  }
+
+  private renderFrame(): void {
+    if (!this.glProgram || !this.checkProgramReady()) return;
+    const gl = this.gl;
+    const u = this.program.uniforms;
+    const loc = this.uniformLocs;
+
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.useProgram(this.glProgram);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, u.tCurrent.value);
+    gl.uniform1i(loc.tCurrent, 0);
+
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, u.tNext.value);
+    gl.uniform1i(loc.tNext, 1);
+
+    gl.uniform2fv(loc.uResolution, u.uResolution.value);
+    gl.uniform2fv(loc.uCurrentSize, u.uCurrentSize.value);
+    gl.uniform2fv(loc.uNextSize, u.uNextSize.value);
+    gl.uniform1f(loc.uProgress, u.uProgress.value);
+    gl.uniform1f(loc.uDir, u.uDir.value);
+    gl.uniform1i(loc.uMode, u.uMode.value);
+    gl.uniform1f(loc.uIntensity, u.uIntensity.value);
+    gl.uniform1f(loc.uScale, u.uScale.value);
+    gl.uniform1f(loc.uAberration, u.uAberration.value);
+    gl.uniform1f(loc.uDrift, u.uDrift.value);
+    gl.uniform1f(loc.uTime, u.uTime.value);
+    gl.uniform1f(loc.uReduce, u.uReduce.value);
+    gl.uniform2fv(loc.uPointer, u.uPointer.value);
+    gl.uniform3fv(loc.uOverlay, u.uOverlay.value);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.vertexBuffer);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
   private resize(): void {
     const rect = this.container.getBoundingClientRect();
-    const w = Math.max(rect.width, 1);
-    const h = Math.max(rect.height, 1);
+    const w = Math.max(1, Math.round(rect.width * this.dpr));
+    const h = Math.max(1, Math.round(rect.height * this.dpr));
 
-    this.renderer.setSize(w, h);
-    this.program.uniforms.uResolution.value = [
-      this.gl.canvas.width,
-      this.gl.canvas.height,
-    ];
-    this.renderer.render({ scene: this.mesh });
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    this.program.uniforms.uResolution.value = [w, h];
+    this.renderFrame();
   }
 
   private syncOptions(): void {
@@ -478,7 +669,7 @@ class MorphEngine {
     if (!this.visible || document.hidden) return;
     this.program.uniforms.uTime.value = t * 0.001;
     if (!this.dragging && !this.animating) this.syncOptions();
-    this.renderer.render({ scene: this.mesh });
+    this.renderFrame();
     this.raf = requestAnimationFrame(this.boundLoop);
   }
 
@@ -638,10 +829,10 @@ class MorphEngine {
     document.removeEventListener("visibilitychange", this.boundVisibility);
     this.canvas.removeEventListener("webglcontextlost", this.boundContextLost);
     this.textures.forEach((tex) => {
-      if (tex && tex.texture) this.gl.deleteTexture(tex.texture);
+      if (tex) this.gl.deleteTexture(tex);
     });
-    if (this.program && this.program.program)
-      this.gl.deleteProgram(this.program.program);
+    if (this.vertexBuffer) this.gl.deleteBuffer(this.vertexBuffer);
+    if (this.glProgram) this.gl.deleteProgram(this.glProgram);
     const ext = this.gl.getExtension("WEBGL_lose_context");
 
     if (ext) ext.loseContext();

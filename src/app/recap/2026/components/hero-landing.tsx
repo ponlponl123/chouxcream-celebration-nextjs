@@ -116,13 +116,21 @@ const HERO_POLAROIDS = [
 gsap.registerPlugin(SplitText);
 
 function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
-  const introTlRef = useRef<any>(null);
+  const skipIntro =
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true";
+  const introTlRef = useRef<gsap.core.Timeline | null>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
   const [isIntroPlaying, setIsIntroPlaying] = React.useState(false);
-  const [isIntroPlayed, setIsIntroPlayed] = React.useState(false);
-  const [isContentReady, setIsContentReady] = React.useState(false);
+  const [isIntroPlayed, setIsIntroPlayed] = React.useState(skipIntro);
+  const [isContentReady, setIsContentReady] = React.useState(skipIntro);
   const [isIntroVideoFailed, setIsIntroVideoFailed] = React.useState(false);
   const hasTransitionedRef = useRef(false);
+  const onContentReadyRef = useRef(onContentReady);
+
+  useEffect(() => {
+    onContentReadyRef.current = onContentReady;
+  }, [onContentReady]);
 
   useEffect(() => {
     HERO_POLAROIDS.forEach((item) => {
@@ -136,70 +144,92 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
   }, []);
 
   useEffect(() => {
+    const prevRestoration = window.history.scrollRestoration;
+
+    const scrollToTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    const unlockScroll = () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflowY = "auto";
+      document.body.style.overflowX = "hidden";
+    };
+
+    if (skipIntro) {
+      unlockScroll();
+      queueMicrotask(() => {
+        setIsIntroPlayed(true);
+        setIsContentReady(true);
+        onContentReadyRef.current?.();
+      });
+
+      return;
+    }
+
     const introVideo = introVideoRef.current;
 
     if (!introVideo) {
       setIsIntroVideoFailed(true);
+      unlockScroll();
 
       return;
     }
+
+    window.history.scrollRestoration = "manual";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    scrollToTop();
+
+    const rafId = window.requestAnimationFrame(scrollToTop);
+    let readyTimeoutId: number | null = null;
 
     introTlRef.current = gsap.timeline();
 
-    if (
-      process.env.NODE_ENV === "development" &&
-      process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true"
-    ) {
-      introVideo.classList.add("hidden");
-      introTlRef.current?.to("body", {
-        overflowY: "auto",
-        overflowX: "hidden",
-        duration: 0,
-      });
-      queueMicrotask(() => {
-        setIsIntroPlayed(true);
-        setIsContentReady(true);
-        onContentReady && onContentReady();
-      });
-
-      return;
-    }
-
-    introTlRef.current.to("body", { overflow: "hidden", duration: 0 });
-
-    introVideo.play().catch(() => {
-      setIsIntroVideoFailed(true);
-    });
-
-    introVideo.addEventListener("playing", () => {
+    const handlePlaying = () => {
+      scrollToTop();
       setIsIntroPlaying(true);
-    });
+    };
 
     const handleIntroEnded = () => {
       if (hasTransitionedRef.current) return;
       hasTransitionedRef.current = true;
+      scrollToTop();
       queueMicrotask(() => setIsIntroPlayed(true));
 
-      introVideo.classList.add("hidden");
-      setTimeout(() => {
-        introTlRef.current?.to("body", {
-          overflowY: "auto",
-          overflowX: "hidden",
-          duration: 0,
-        });
+      readyTimeoutId = window.setTimeout(() => {
+        scrollToTop();
+        unlockScroll();
         setIsContentReady(true);
-        onContentReady && onContentReady();
+        onContentReadyRef.current?.();
       }, 3000);
     };
 
+    introVideo.addEventListener("playing", handlePlaying);
     introVideo.addEventListener("ended", handleIntroEnded);
 
+    if (!introVideo.paused && introVideo.readyState >= 2) {
+      handlePlaying();
+    } else {
+      introVideo.play().catch(() => {
+        setIsIntroVideoFailed(true);
+        unlockScroll();
+      });
+    }
+
     return () => {
+      window.cancelAnimationFrame(rafId);
+      if (readyTimeoutId !== null) window.clearTimeout(readyTimeoutId);
+      introVideo.removeEventListener("playing", handlePlaying);
       introVideo.removeEventListener("ended", handleIntroEnded);
       introTlRef.current?.kill?.();
       introTlRef.current = null;
+      unlockScroll();
+      window.history.scrollRestoration = prevRestoration;
     };
-  }, []);
+  }, [skipIntro]);
 
   useEffect(() => {
     if (isContentReady) {
@@ -246,7 +276,7 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
     <>
       {isIntroVideoFailed && (
         <AlertDialog open={true}>
-          <AlertDialogContent className="rounded-lg">
+          <AlertDialogContent className="rounded-lg z-[110]">
             <AlertDialogHeader>
               <AlertDialogMedia className="rounded-md bg-amber-400/10">
                 <WarningIcon className="text-amber-400" />
@@ -268,36 +298,41 @@ function HeroLanding({ onContentReady }: { onContentReady?: () => void }) {
           </AlertDialogContent>
         </AlertDialog>
       )}
-      <div
-        key="video-container"
-        className="absolute w-dvw h-screen pointer-events-none z-50"
-      >
-        <video
-          key="background-video-intro"
-          ref={introVideoRef}
-          muted
-          playsInline
-          className="absolute top-0 left-0 size-full object-cover z-50 bg-black"
+      {!skipIntro && !isContentReady && !isIntroVideoFailed && (
+        <div
+          key="intro-fixed-overlay"
+          className="fixed inset-0 w-dvw h-dvh z-[100] pointer-events-none"
         >
-          <source
-            src="https://static.ponlponl123.com/h.264/chouxproject/Comp%203.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
-        {!(
-          process.env.NODE_ENV === "development" &&
-          process.env.NEXT_PUBLIC_DEVELOPMENT_SKIP_INTRO === "true"
-        ) && (
+          <video
+            key="background-video-intro"
+            ref={introVideoRef}
+            muted
+            playsInline
+            className={twMerge(
+              "fixed inset-0 size-full object-cover z-[101] bg-black",
+              isIntroPlayed && "hidden",
+            )}
+          >
+            <source
+              src="https://static.ponlponl123.com/h.264/chouxproject/Comp%203.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
           <div
             className={twMerge(
-              "absolute top-0 left-0 w-full h-full z-40 transition-opacity duration-[3s]",
-              isIntroPlaying && "bg-white",
-              isIntroPlayed && "opacity-0 pointer-events-none",
+              "fixed inset-0 size-full z-[100] transition-opacity duration-[3s] pointer-events-none",
+              isIntroPlaying ? "bg-white" : "bg-black",
+              isIntroPlayed && "opacity-0",
             )}
           />
-        )}
-        <div className="hero-bg-parallax absolute inset-0 z-30 overflow-hidden pointer-events-none">
+        </div>
+      )}
+      <div
+        key="video-container"
+        className="absolute top-0 left-0 w-dvw h-screen pointer-events-none z-30"
+      >
+        <div className="hero-bg-parallax absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             key="polaroids-intro-container"
             animate={isIntroPlayed ? { scale: 1 } : { scale: 1.32 }}
