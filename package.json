@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@animate-ui/react": "^2.5.1",
+    "@base-ui/react": "^1.9.0",
     "@eslint/compat": "^2.1.1",
     "@gsap/react": "^2.1.2",
     "@heroui/accordion": "2.2.29",
