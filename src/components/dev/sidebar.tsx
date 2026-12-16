@@ -9,6 +9,7 @@ import {
   HouseIcon,
   ListIcon,
 } from "@phosphor-icons/react/dist/ssr";
+import { UserIcon } from "@phosphor-icons/react/dist/ssr/User";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import React from "react";
@@ -24,16 +25,17 @@ export function SidebarActiveButton({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const targetPath = href.split(/[?#]/)[0] || "/";
+  const isActive = pathname === targetPath;
 
   return (
     <Link className="contents" href={href}>
       <button
         className={twMerge(
-          "text-foreground/80 rounded-lg px-3 py-2 text-sm flex items-center justify-start w-full gap-2 apply-default-transition",
-          "hover:bg-foreground/10",
-          "active:bg-foreground/10 active:text-amber-400 active:scale-95 active:duration-75!",
-          isActive && "bg-amber-400 hover:bg-amber-400 text-white",
+          "text-primary/50 font-cojeev-text! rounded-xl px-3 py-2 text-xs flex items-center justify-start w-full gap-2 apply-default-transition",
+          "hover:bg-primary/10 hover:text-primary",
+          "active:bg-primary/10 active:scale-95 active:duration-75!",
+          isActive && "bg-primary/15 text-primary",
           className,
         )}
         data-active={isActive}
@@ -63,37 +65,49 @@ function Sidebar() {
       </button>
       <div
         className={twMerge(
-          "bg-foreground/5 w-48 h-[calc(100vh-3.5rem)] flex flex-col items-center overflow-y-auto gap-2 p-2 m-2 rounded-xl sticky top-2 z-50 max-md:backdrop-blur-3xl",
+          "border-r-1 w-56 flex flex-col items-center overflow-y-auto gap-1 px-1.5 py-3 sticky z-50 max-md:backdrop-blur-3xl",
           "max-md:hidden max-md:fixed",
-          visible && "max-md:flex",
+          visible && "max-md:flex h-dvh",
         )}
       >
-        <div />
-        <div className="flex flex-row w-full items-center justify-center gap-1">
-          <span className="text-xs text-foreground/10">Dev Workspace</span>
-          <div className="flex-1 min-w-0 h-0.5 bg-foreground/10" />
-        </div>
+        <Link
+          href={"/debug/workspace" + refQuery}
+          className="w-full no-underline hover:text-foreground"
+        >
+          <button className="flex items-center gap-1 my-0 p-2 -m-0.5 rounded-xl hover:bg-primary/10 transition-all active:scale-95">
+            <img
+              alt="dev portal logo"
+              className="size-6 grayscale"
+              src="/favicon.ico"
+            />
+            <h1 className="text-base font-cojeev-display! tracking-normal!">
+              Choux Developers
+            </h1>
+          </button>
+        </Link>
+        <span className="mt-4 px-2.5 w-full text-xs text-foreground/40 font-light font-cojeev-text! uppercase">
+          Dev Workspace
+        </span>
         <SidebarActiveButton
           className="w-full"
           href={"/debug/workspace" + refQuery}
         >
-          <HouseIcon size={16} weight="fill" />
-          หน้าแรก
+          <HouseIcon size={18} weight="fill" />
+          Assignments
         </SidebarActiveButton>
         <SidebarActiveButton
           className="w-full"
           href={"/debug/contributors" + refQuery}
         >
-          <HandHeartIcon size={16} weight="fill" />
-          ผู้มีส่วนร่วม
+          <HandHeartIcon size={18} weight="fill" />
+          Contributors
         </SidebarActiveButton>
-        <div className="flex flex-row w-full items-center justify-center gap-1">
-          <span className="text-xs text-foreground/10">Components</span>
-          <div className="flex-1 min-w-0 h-0.5 bg-foreground/10" />
-        </div>
+        <span className="mt-4 px-2.5 w-full text-xs text-foreground/40 font-light font-cojeev-text! uppercase">
+          Components
+        </span>
         <div
           className={twMerge(
-            "flex flex-col gap-2 w-full",
+            "flex flex-col gap-1 w-full",
             process.env.NODE_ENV !== "development" &&
               "pointer-events-none p-1 relative",
           )}
@@ -109,40 +123,38 @@ function Sidebar() {
             className="w-full"
             href={"/debug/flying-heart" + refQuery}
           >
-            <HeartIcon size={16} weight="fill" />
+            <HeartIcon size={18} weight="fill" />
             Flying Heart
           </SidebarActiveButton>
           <SidebarActiveButton
             className="w-full"
             href={"/debug/2026-intro" + refQuery}
           >
-            <AirplaneLandingIcon size={16} weight="fill" />
+            <AirplaneLandingIcon size={18} weight="fill" />
             2026 Intro
           </SidebarActiveButton>
           <SidebarActiveButton
             className="w-full"
             href={"/debug/2026-mail" + refQuery}
           >
-            <EnvelopeSimpleOpenIcon size={16} weight="fill" />
+            <EnvelopeSimpleOpenIcon size={18} weight="fill" />
             2026 Mail
           </SidebarActiveButton>
         </div>
         <div className="mt-auto" />
         <SidebarActiveButton className="w-full" href={"/"}>
-          <CaretLeftIcon size={16} weight="bold" />
-          กลับหน้าแรก
+          <CaretLeftIcon size={18} weight="bold" />
+          Exit Developers
         </SidebarActiveButton>
-        <button
-          className={twMerge(
-            "text-foreground/80 rounded-lg px-4 py-2 text-sm flex items-center justify-start w-full gap-2 apply-default-transition",
-            "hover:bg-foreground/10",
-            "active:bg-foreground/10 active:text-amber-400 active:scale-95 active:duration-75!",
-          )}
-          onClick={() => window.location.reload()}
-        >
-          <ArrowClockwiseIcon size={16} weight="bold" />
-          รีเฟรช
-        </button>
+        <div className="hover:bg-primary/10 transition-all rounded-xl p-1 w-full flex items-center gap-2 *:font-cojeev-display!">
+          <div className="bg-muted size-8 rounded-full items-center justify-center flex">
+            <UserIcon />
+          </div>
+          <span className="text-xs">Anonymous</span>
+          <span className="bg-linear-60 from-indigo-600/10 to-blue-600/10 text-muted-foreground px-1.5 py-1 ml-auto rounded-lg text-xs">
+            DEV
+          </span>
+        </div>
       </div>
     </>
   );

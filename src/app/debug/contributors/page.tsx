@@ -41,9 +41,9 @@ function Page() {
 
   return (
     <>
-      <div className="w-full flex flex-col gap-3 items-center justify-center mt-3">
-        <HandHeartIcon className="text-amber-300" size={48} weight="fill" />
-        <h1 className="text-2xl md:text-3xl font-bold -mt-2 text-center text-amber-400">
+      <div className="w-full flex flex-col gap-3 items-center justify-center mt-24">
+        <HandHeartIcon size={48} weight="fill" />
+        <h1 className="text-2xl md:text-3xl font-bold -mt-2 text-center">
           ขอขอบคุณ
         </h1>
         <span className="text-foreground/40 text-sm text-center">

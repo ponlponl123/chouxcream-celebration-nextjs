@@ -99,26 +99,26 @@ function Page() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold mt-4">พื้นที่ทำงานสำหรับนักพัฒนา</h1>
-      <span className="text-foreground/40 text-sm">
+      <h1 className="text-3xl font-medium mt-4">พื้นที่ทำงานสำหรับนักพัฒนา</h1>
+      <span className="text-foreground/60 text-lg">
         นี่คือรายการงานที่คุณต้องทำก่อนถึงกำหนดส่ง
       </span>
-      <div className="w-full gap-4 mt-4 grid grid-cols-1 md:grid-cols-3">
-        <div className="flex flex-col gap-1 p-3 border-2 border-emerald-400/10 rounded-lg bg-emerald-400/10 w-full">
+      <div className="w-full gap-1 mt-4 grid grid-cols-1 md:grid-cols-3">
+        <div className="flex flex-col gap-1 p-4 rounded-lg bg-emerald-400/10 w-full">
           <h1>วันนี้</h1>
           <span>
             {now.toLocaleDateString("th-TH", { dateStyle: "long" })} (
             {now.toLocaleDateString()})
           </span>
         </div>
-        <div className="flex flex-col gap-1 p-3 border-2 border-rose-400/10 rounded-lg bg-rose-400/10 w-full">
+        <div className="flex flex-col gap-1 p-4 rounded-lg bg-rose-400/10 w-full">
           <h1>กำหนดเวลา</h1>
           <span>
             {deadline.toLocaleDateString("th-TH", { dateStyle: "long" })} (
             {deadline.toLocaleDateString()})
           </span>
         </div>
-        <div className="flex flex-col gap-1 p-3 border-2 border-amber-400/10 rounded-lg bg-amber-400/10 w-full">
+        <div className="flex flex-col gap-1 p-4 rounded-lg bg-amber-400/10 w-full">
           <h1>เหลืออีก</h1>
           <span>{formatRemaining(now, deadline)}</span>
         </div>
