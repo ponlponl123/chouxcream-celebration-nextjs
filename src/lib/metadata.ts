@@ -1,9 +1,28 @@
 import type { Metadata } from "next";
 
-import { EVENT_BASE } from "@/config/media";
 import { siteConfig } from "@/config/site";
 
-const BANNER_2026 = `${EVENT_BASE}/YOUTUBE_28.png`;
+export interface YearMetadataConfig {
+  shortTitle?: string;
+  title?: string;
+  description: string;
+  image?: {
+    url: string;
+    width?: number;
+    height?: number;
+    alt?: string;
+  };
+}
+
+const DISCORD_SITE_NAME = "Made with 💛 by Ponlponl123";
+
+const YEAR_METADATA: Partial<Record<number, YearMetadataConfig>> = {
+  2026: {
+    shortTitle: "2026 (3rd Anniversary Recap)",
+    description:
+      "ฉลองครบรอบ 3 ปี ChouxCream (シュークリーム) — รวมโมเมนต์ ความทรงจำ สถิติไลฟ์สตรีม และเรื่องราวดีๆ ตลอดปี 2026",
+  },
+};
 
 function ordinal(n: number): string {
   const mod100 = n % 100;
@@ -26,56 +45,44 @@ export function buildAnniversaryMetadata(
   options: { shortTitle?: boolean } = {},
 ): Metadata {
   const anniversary = Math.max(1, year - 2023);
-  const fullTitle = `ChouxCream シュークリーム ${year} Celebration — ${ordinal(anniversary)} Anniversary`;
+  const override = YEAR_METADATA[year];
 
-  if (year === 2026) {
-    const description =
-      "ฉลองครบรอบ 3 ปี ChouxCream (シュークリーム) — รวมโมเมนต์ ความทรงจำ สถิติไลฟ์สตรีม และเรื่องราวดีๆ ตลอดปี 2026";
-    const image = {
-      url: BANNER_2026,
-      width: 1280,
-      height: 720,
-      alt: "ChouxCream 3rd Anniversary 2026 Celebration",
-    };
-
-    return {
-      title: options.shortTitle
-        ? "2026 (3rd Anniversary Recap)"
-        : { default: fullTitle, template: `%s - ${siteConfig.template}` },
-      description,
-      openGraph: {
-        type: "website",
-        title: fullTitle,
-        description,
-        siteName: siteConfig.template,
-        images: [image],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: fullTitle,
-        description,
-        images: [BANNER_2026],
-      },
-    };
-  }
-
-  const description = `ฉลองครบรอบ ${anniversary} ปี ChouxCream (シュークリーム) — ของขวัญและความทรงจำพิเศษประจำปี ${year}`;
+  const fullTitle =
+    override?.title ??
+    `ChouxCream シュークリーム ${year} Celebration — ${ordinal(anniversary)} Anniversary`;
+  const description =
+    override?.description ??
+    `ฉลองครบรอบ ${anniversary} ปี ChouxCream (シュークリーム) — ของขวัญและความทรงจำพิเศษประจำปี ${year}`;
+  const image = override?.image;
 
   return {
     title: options.shortTitle
-      ? `${year}`
+      ? (override?.shortTitle ?? `${year}`)
       : { default: fullTitle, template: `%s - ${siteConfig.template}` },
     description,
     openGraph: {
       type: "website",
       title: fullTitle,
       description,
-      siteName: siteConfig.template,
+      siteName: DISCORD_SITE_NAME,
+      ...(image
+        ? {
+            images: [
+              {
+                url: image.url,
+                width: image.width ?? 1280,
+                height: image.height ?? 720,
+                alt: image.alt ?? fullTitle,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
-      card: "summary",
+      card: image ? "summary_large_image" : "summary",
       title: fullTitle,
       description,
+      ...(image ? { images: [image.url] } : {}),
     },
   };
 }
